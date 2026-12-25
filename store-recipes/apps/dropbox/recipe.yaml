@@ -1,0 +1,11 @@
+id: com.dropbox.Client
+name: Dropbox
+summary_vi: Ứng dụng đồng bộ đám mây Dropbox bản Native Linux chính thức, tự động đồng bộ thư mục cục bộ.
+category: utilities
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.dropbox.Client"

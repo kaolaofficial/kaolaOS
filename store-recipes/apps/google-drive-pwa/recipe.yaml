@@ -1,0 +1,11 @@
+id: vn.kaola.community.google-drive
+name: Google Drive
+summary_vi: Truy cập và quản lý tệp lưu trữ trên Google Drive trong cửa sổ ứng dụng độc lập (PWA), hỗ trợ gắn ổ đĩa qua rclone.
+category: utilities
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://drive.google.com"

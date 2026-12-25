@@ -39,15 +39,21 @@ fi
 cp /usr/local/bin/syft "${BUILDER_DIR}/usr/local/bin/syft"
 chmod +x "${BUILDER_DIR}/usr/local/bin/syft"
 
-echo "[KaolaOS] Syncing iso-build + 6 Kaola .deb packages into builder workspace..."
+echo "[KaolaOS] Syncing iso-build + Kaola .deb packages (preserving packages.chroot cache only)..."
+mkdir -p "${BUILDER_DIR}/lb-pkg-cache"
+if [ -d "${WORK_DIR}/cache/packages.chroot" ]; then
+    cp -an "${WORK_DIR}/cache/packages.chroot/"* "${BUILDER_DIR}/lb-pkg-cache/" 2>/dev/null || true
+fi
 rm -rf "${WORK_DIR}"
 cp -r /root/kaolaos-build/iso-build "${WORK_DIR}"
+mkdir -p "${WORK_DIR}/cache/packages.chroot"
+cp -a "${BUILDER_DIR}/lb-pkg-cache/"* "${WORK_DIR}/cache/packages.chroot/" 2>/dev/null || true
 chmod +x "${WORK_DIR}/build-iso.sh"
 
-echo "[KaolaOS] Running Debian Bookworm live-build (kaolaos-0.6-alpha-amd64.iso)..."
-chroot "${BUILDER_DIR}" /bin/bash -c "cd /workspace && KAOLA_VERSION=0.6-alpha ./build-iso.sh"
+echo "[KaolaOS] Running Debian Bookworm live-build (kaolaos-0.7-alpha-amd64.iso)..."
+chroot "${BUILDER_DIR}" /bin/bash -c "cd /workspace && KAOLA_VERSION=0.7-alpha ./build-iso.sh"
 
 mkdir -p "${OUT_WIN}"
-cp "${WORK_DIR}"/kaolaos-0.6-alpha-amd64.iso* "${OUT_WIN}/"
+cp "${WORK_DIR}"/kaolaos-0.7-alpha-amd64.iso* "${OUT_WIN}/"
 echo "[KaolaOS] ISO build finished and copied to ${OUT_WIN}:"
-ls -lh "${OUT_WIN}"/kaolaos-0.6-alpha-amd64.iso*
+ls -lh "${OUT_WIN}"/kaolaos-0.7-alpha-amd64.iso*

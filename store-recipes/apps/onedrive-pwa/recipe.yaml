@@ -1,0 +1,11 @@
+id: vn.kaola.community.onedrive
+name: Microsoft OneDrive
+summary_vi: Truy cập dữ liệu OneDrive từ hệ sinh thái Microsoft 365 trong cửa sổ ứng dụng riêng biệt (PWA).
+category: utilities
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://onedrive.live.com"

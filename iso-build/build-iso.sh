@@ -6,14 +6,14 @@ set -euo pipefail
 # ==============================================================================
 
 DISTRO_NAME="kaolaos"
-DISTRO_VERSION="${KAOLA_VERSION:-0.6-alpha}"
+DISTRO_VERSION="${KAOLA_VERSION:-0.7-alpha}"
 DEBIAN_SUITE="${DEBIAN_SUITE:-bookworm}"
 ARCH="amd64"
 MIRROR_URL="${KAOLA_MIRROR:-http://deb.debian.org/debian}"
 SECURITY_MIRROR="${KAOLA_SECURITY_MIRROR:-http://security.debian.org/debian-security}"
 
-echo "[KaolaOS] Cleaning previous build artifacts..."
-lb clean --purge || true
+echo "[KaolaOS] Cleaning previous build artifacts (keeping package cache)..."
+lb clean || true
 
 echo "[KaolaOS] Configuring Debian live-build..."
 lb config \

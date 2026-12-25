@@ -2,8 +2,10 @@
 # KaolaOS Desktop Edition - Core Package List (Phase 1)
 # ==============================================================================
 
-# 1. Kernel & Hardware Firmware (Hỗ trợ phần cứng mới + Wi-Fi giá rẻ VN)
+# 1. Kernel & Hardware Firmware (Hỗ trợ phần cứng mới + Wi-Fi giá rẻ VN + MacBook Intel Broadcom)
 linux-image-amd64
+linux-headers-amd64
+broadcom-sta-dkms
 firmware-linux
 firmware-linux-nonfree
 firmware-realtek
@@ -43,11 +45,12 @@ ntfs-3g
 calamares
 calamares-settings-debian
 
-# 5. App Store Backends (Flatpak + APT)
+# 5. App Store Backends (Flatpak + APT + Cloud Mount)
 flatpak
 ca-certificates
 gnupg
 curl
+rclone
 
 # 6. Tiện ích văn phòng & Đa phương tiện thiết yếu (Kaola Office cài qua hook + gói kaola-office)
 firefox-esr
