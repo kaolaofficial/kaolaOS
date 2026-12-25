@@ -1,0 +1,5 @@
+usr/bin/kaola-welcome /usr/bin/
+usr/bin/kaola-layout-apply /usr/bin/
+usr/share/applications/kaola-welcome.desktop /usr/share/applications/
+etc/xdg/autostart/kaola-welcome.desktop /etc/xdg/autostart/
+usr/share/kaola-welcome/dist /usr/share/kaola-welcome/

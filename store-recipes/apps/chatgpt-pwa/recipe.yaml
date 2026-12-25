@@ -1,0 +1,11 @@
+id: vn.kaola.community.chatgpt
+name: ChatGPT
+summary_vi: Trợ lý AI của OpenAI hỗ trợ soạn thảo văn bản, phân tích số liệu và lập trình (đóng gói cửa sổ PWA).
+category: ai
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://chatgpt.com"

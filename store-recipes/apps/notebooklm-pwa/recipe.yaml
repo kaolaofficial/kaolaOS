@@ -1,0 +1,11 @@
+id: vn.kaola.community.notebooklm
+name: Google NotebookLM
+summary_vi: Trợ lý đọc hiểu tài liệu, báo cáo PDF và tạo tóm tắt theo nguồn tài liệu nội bộ của bạn (cửa sổ PWA).
+category: ai
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://notebooklm.google.com"

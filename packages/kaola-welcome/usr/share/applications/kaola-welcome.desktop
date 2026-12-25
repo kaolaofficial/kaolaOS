@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Welcome
+Name[vi]=Thiết lập KaolaOS (Giao diện & Ứng dụng)
+Comment=Chọn giao diện Windows 11/10, chế độ Sáng/Tối và cài đặt ứng dụng
+Exec=/usr/bin/kaola-welcome
+Icon=/usr/share/kaola/kaola-logo.svg
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

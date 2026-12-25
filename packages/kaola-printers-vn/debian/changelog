@@ -1,0 +1,5 @@
+kaola-printers-vn (0.1.0-1) bookworm; urgency=medium
+
+  * Initial Phase 1 package for VN printer drivers and Canon LBP 2900 udev auto-setup.
+
+ -- KaolaOS Engineering <dev@kaolaos.vn>  Tue, 22 Dec 2026 08:30:00 +0700

@@ -1,0 +1,43 @@
+name: Build KaolaOS Core .deb Packages
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+  push:
+    branches: [ main ]
+    paths:
+      - 'packages/**'
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Debian packaging tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends debhelper dpkg-dev build-essential lintian
+
+      - name: Build all Kaola .deb packages
+        run: |
+          mkdir -p dist-debs
+          for pkg in packages/kaola-*; do
+            if [ -d "$pkg/debian" ]; then
+              echo "=== Building $pkg ==="
+              chmod +x "$pkg/debian/rules"
+              (cd "$pkg" && dpkg-buildpackage -us -uc -b)
+            fi
+          done
+          mv packages/*.deb dist-debs/
+          ls -lh dist-debs/
+
+      - name: Upload built .deb artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaolaos-core-debs
+          path: dist-debs/*.deb

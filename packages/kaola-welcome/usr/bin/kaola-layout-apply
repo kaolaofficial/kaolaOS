@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ==============================================================================
+# KaolaOS Live Layout & Theme Switcher (Fluent Windows 11 / Windows 10)
+# ==============================================================================
+
+PRESET="${1:-win11}"
+THEME="${2:-light}"
+WALLPAPER="${3:-auto-24h}"
+
+if [ "${WALLPAPER}" = "auto-24h" ]; then
+    gsettings set org.cinnamon.desktop.background.slideshow slideshow-enabled true || true
+    gsettings set org.cinnamon.desktop.background.slideshow delay 1440 || true
+    gsettings set org.cinnamon.desktop.background.slideshow image-source 'directory:///usr/share/kaola/wallpapers' || true
+else
+    gsettings set org.cinnamon.desktop.background.slideshow slideshow-enabled false || true
+    gsettings set org.cinnamon.desktop.background picture-uri "file:///usr/share/kaola/wallpapers/${WALLPAPER}" || true
+fi
+
+if [ "${THEME}" = "dark" ]; then
+    gsettings set org.cinnamon.desktop.interface gtk-theme 'Fluent-round-teal-Dark' || true
+    gsettings set org.cinnamon.desktop.wm.preferences theme 'Fluent-round-teal-Dark' || true
+    gsettings set org.cinnamon.theme name 'Fluent-round-teal-Dark' || true
+    gsettings set org.cinnamon.desktop.interface icon-theme 'Win11-dark' || true
+else
+    gsettings set org.cinnamon.desktop.interface gtk-theme 'Fluent-round-teal-Light' || true
+    gsettings set org.cinnamon.desktop.wm.preferences theme 'Fluent-round-teal-Light' || true
+    gsettings set org.cinnamon.theme name 'Fluent-round-teal-Light' || true
+    gsettings set org.cinnamon.desktop.interface icon-theme 'Win11' || true
+fi
+
+if [ "${PRESET}" = "win11" ]; then
+    gsettings set org.cinnamon panels-height "['1:46']" || true
+    gsettings set org.cinnamon enabled-applets "['panel1:center:0:menu@cinnamon.org:0', 'panel1:center:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:xapp-status@cinnamon.org:3', 'panel1:right:2:network@cinnamon.org:4', 'panel1:right:3:sound@cinnamon.org:5', 'panel1:right:4:power@cinnamon.org:6', 'panel1:right:5:calendar@cinnamon.org:7', 'panel1:right:6:show-desktop@cinnamon.org:8']" || true
+elif [ "${PRESET}" = "win10" ]; then
+    gsettings set org.cinnamon panels-height "['1:42']" || true
+    gsettings set org.cinnamon enabled-applets "['panel1:left:0:menu@cinnamon.org:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:xapp-status@cinnamon.org:3', 'panel1:right:2:network@cinnamon.org:4', 'panel1:right:3:sound@cinnamon.org:5', 'panel1:right:4:power@cinnamon.org:6', 'panel1:right:5:calendar@cinnamon.org:7', 'panel1:right:6:show-desktop@cinnamon.org:8']" || true
+else
+    gsettings set org.cinnamon panels-height "['1:44']" || true
+    gsettings set org.cinnamon enabled-applets "['panel1:center:0:menu@cinnamon.org:0', 'panel1:center:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:calendar@cinnamon.org:7']" || true
+fi

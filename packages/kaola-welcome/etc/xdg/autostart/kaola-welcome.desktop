@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Welcome First Boot
+Exec=/usr/bin/kaola-welcome --autostart
+Icon=/usr/share/kaola/kaola-logo.svg
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

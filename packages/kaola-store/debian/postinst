@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    chmod +x /usr/bin/kaola-store || true
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database /usr/share/applications || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

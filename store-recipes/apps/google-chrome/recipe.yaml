@@ -1,0 +1,11 @@
+id: com.google.Chrome
+name: Google Chrome
+summary_vi: Trình duyệt web phổ biến nhất, đồng bộ dấu trang, mật khẩu và tiện ích mở rộng từ tài khoản Google.
+category: utilities
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.google.Chrome"

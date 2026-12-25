@@ -1,0 +1,54 @@
+name: Validate Kaola Store Recipes
+
+on:
+  pull_request:
+    paths:
+      - 'store-recipes/**'
+  push:
+    branches: [ main ]
+    paths:
+      - 'store-recipes/**'
+
+jobs:
+  validate-recipes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install schema validator
+        run: pip install pyyaml jsonschema
+
+      - name: Validate all recipe.yaml files against JSON schema
+        run: |
+          python3 - << 'EOF'
+          import glob, json, sys, yaml
+          from jsonschema import validate, ValidationError
+
+          with open("store-recipes/schema/recipe.schema.json", "r", encoding="utf-8") as f:
+              schema = json.load(f)
+
+          recipes = glob.glob("store-recipes/apps/*/recipe.yaml")
+          if not recipes:
+              print("No recipes found.")
+              sys.exit(0)
+
+          failed = False
+          for path in recipes:
+              with open(path, "r", encoding="utf-8") as f:
+                  data = yaml.safe_load(f)
+              try:
+                  validate(instance=data, schema=schema)
+                  print(f"[OK] {path} ({data['id']} | tier={data['trust_tier']})")
+              except ValidationError as e:
+                  print(f"[FAIL] {path}: {e.message}")
+                  failed = True
+
+          if failed:
+              sys.exit(1)
+          EOF

@@ -1,0 +1,68 @@
+# ==============================================================================
+# KaolaOS Desktop Edition - Core Package List (Phase 1)
+# ==============================================================================
+
+# 1. Kernel & Hardware Firmware (Hỗ trợ phần cứng mới + Wi-Fi giá rẻ VN)
+linux-image-amd64
+firmware-linux
+firmware-linux-nonfree
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+network-manager
+network-manager-gnome
+
+# 2. Desktop Environment (Cinnamon trên X11 - nhẹ, giống Windows 10)
+xorg
+xserver-xorg-video-vmware
+spice-vdagent
+locales
+lightdm
+slick-greeter
+cinnamon-core
+cinnamon-l10n
+papirus-icon-theme
+arc-theme
+nemo
+nemo-fileroller
+gnome-terminal
+gnome-system-monitor
+gnome-screenshot
+xdg-desktop-portal-gtk
+
+# 3. Filesystem, Rollback & Security Baseline
+btrfs-progs
+snapper
+cryptsetup
+apparmor
+apparmor-utils
+ufw
+ntfs-3g
+
+# 4. Installer (Calamares)
+calamares
+calamares-settings-debian
+
+# 5. App Store Backends (Flatpak + APT)
+flatpak
+ca-certificates
+gnupg
+curl
+
+# 6. Tiện ích văn phòng & Đa phương tiện thiết yếu (Kaola Office cài qua hook + gói kaola-office)
+firefox-esr
+firefox-esr-l10n-vi
+thunderbird
+thunderbird-l10n-vi
+kdeconnect
+vlc
+p7zip-full
+unzip
+
+# 7. Các gói đặc thù Kaola (Sẽ được kéo từ repo.kaolaos.vn sau khi build)
+# kaola-i18n-vi
+# kaola-printers-vn
+# kaola-gov-pki
+# kaola-desktop-cinnamon
+# kaola-security-baseline
+# kaola-ecosystem-connector

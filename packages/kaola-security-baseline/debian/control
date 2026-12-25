@@ -1,0 +1,16 @@
+Source: kaola-security-baseline
+Section: admin
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-security-baseline
+Architecture: all
+Depends: ${misc:Depends},
+         apparmor,
+         apparmor-utils,
+         ufw
+Description: B2G-ready security baseline and kernel hardening for KaolaOS
+ Applies zero-telemetry defaults, strict network sysctl hardening, AppArmor
+ enforcement, and default-deny inbound firewall rules.

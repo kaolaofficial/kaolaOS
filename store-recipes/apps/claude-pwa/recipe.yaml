@@ -1,0 +1,11 @@
+id: vn.kaola.community.claude
+name: Claude AI
+summary_vi: Trợ lý AI chuyên sâu về soạn thảo văn bản dài, phân tích hợp đồng và viết mã nguồn (cửa sổ PWA).
+category: ai
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://claude.ai"

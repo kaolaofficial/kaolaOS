@@ -1,0 +1,11 @@
+id: vn.kaola.community.gemini
+name: Google Gemini
+summary_vi: Trợ lý AI của Google hỗ trợ tiếng Việt mượt mà, tổng hợp tài liệu và nghiên cứu công việc (cửa sổ PWA).
+category: ai
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://gemini.google.com"

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kaola Store App Recipe",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "summary_vi",
+    "category",
+    "format",
+    "trust_tier",
+    "license",
+    "maintainer",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{2,64}$",
+      "description": "Định danh duy nhất dạng reverse-DNS hoặc slug (vd: vn.kaola.zalo-pwa)"
+    },
+    "name": { "type": "string", "minLength": 2 },
+    "summary_vi": { "type": "string", "minLength": 5, "maxLength": 160 },
+    "category": {
+      "type": "string",
+      "enum": ["ai", "office", "business", "communication", "gov-finance", "developer", "education", "utilities", "media"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["flatpak", "pwa", "deb", "appimage"]
+    },
+    "trust_tier": {
+      "type": "string",
+      "enum": ["official", "verified", "community"]
+    },
+    "license": { "type": "string" },
+    "maintainer": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["flathub", "pwa_url", "git_build", "upstream_deb"] },
+        "ref": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string" }
+      }
+    }
+  }
+}

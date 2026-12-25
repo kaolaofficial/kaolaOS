@@ -1,0 +1,11 @@
+id: vn.kaola.crm
+name: Kaola CRM (Quản lý Khách hàng Offline)
+summary_vi: Quản lý khách hàng, lịch sử giao dịch, công nợ và nhắc lịch chăm sóc lưu trực tiếp trên máy (tùy chọn đồng bộ Kaola Cloud).
+category: business
+format: deb
+trust_tier: official
+license: Kaola-Offline-Free
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/pool/main/k/kaola-crm/kaola-crm_1.0.0_amd64.deb"

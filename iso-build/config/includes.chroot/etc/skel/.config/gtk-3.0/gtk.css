@@ -1,0 +1,23 @@
+# ==============================================================================
+# KaolaOS Custom GTK3 Styles (Kaola Blue #20498B + Giãn cách hàng thoáng)
+# ==============================================================================
+
+/* Giãn cách hàng thanh bên File Manager (Nemo) & tô màu Kaola Blue #20498B */
+.nemo-window .sidebar row,
+.nemo-window treeview.view {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.nemo-window .sidebar row:selected,
+.nemo-window treeview.view:selected,
+.nemo-window .path-bar button:checked,
+.nemo-window .path-bar button.current-dir {
+    border-bottom-color: #20498B;
+    color: #20498B;
+}
+
+.nemo-window notebook > header tabs tab:checked {
+    border-bottom: 2px solid #20498B;
+    color: #20498B;
+}

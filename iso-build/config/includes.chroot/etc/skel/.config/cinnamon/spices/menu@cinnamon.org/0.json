@@ -1,0 +1,31 @@
+{
+  "section1": {
+    "type": "section",
+    "description": "Appearance"
+  },
+  "menu-custom": {
+    "type": "switch",
+    "default": false,
+    "value": true
+  },
+  "menu-icon": {
+    "type": "iconfilechooser",
+    "default": "cinnamon-symbolic",
+    "value": "/usr/share/kaola/kaola-logo.svg"
+  },
+  "menu-icon-size": {
+    "type": "spinbutton",
+    "default": 24,
+    "value": 28
+  },
+  "menu-label": {
+    "type": "entry",
+    "default": "Menu",
+    "value": ""
+  },
+  "show-places": {
+    "type": "switch",
+    "default": true,
+    "value": true
+  }
+}

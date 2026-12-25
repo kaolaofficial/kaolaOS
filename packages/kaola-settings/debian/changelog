@@ -1,0 +1,5 @@
+kaola-settings (0.1.0-1) bookworm; urgency=medium
+
+  * Initial Windows 11-style Kaola Settings center for KaolaOS.
+
+ -- KaolaOS Engineering <dev@kaolaos.vn>  Fri, 25 Dec 2026 14:30:00 +0700

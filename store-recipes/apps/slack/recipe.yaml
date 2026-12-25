@@ -1,0 +1,11 @@
+id: com.slack.Slack
+name: Slack
+summary_vi: Không gian giao tiếp nội bộ theo kênh chuyên nghiệp cho doanh nghiệp và đội ngũ kỹ thuật.
+category: communication
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.slack.Slack"

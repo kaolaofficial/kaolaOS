@@ -1,0 +1,11 @@
+id: org.mozilla.thunderbird
+name: Thunderbird Mail & Calendar
+summary_vi: Ứng dụng Email, Lịch và Danh bạ tập trung thay thế Microsoft Outlook, hỗ trợ IMAP/Exchange.
+category: communication
+format: flatpak
+trust_tier: verified
+license: MPL-2.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.mozilla.Thunderbird"

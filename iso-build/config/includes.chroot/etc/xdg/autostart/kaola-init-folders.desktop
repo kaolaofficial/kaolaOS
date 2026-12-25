@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Init Vietnamese Folders
+Exec=/usr/bin/kaola-init-folders
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

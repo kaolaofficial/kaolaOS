@@ -1,0 +1,16 @@
+[package]
+name = "kaola-store"
+version = "0.1.0"
+description = "Kaola Store - Kho ứng dụng thống nhất & cộng đồng cho KaolaOS"
+authors = ["KaolaOS Engineering <dev@kaolaos.vn>"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+toml = "0.8"

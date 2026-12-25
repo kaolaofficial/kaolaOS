@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Fcitx5 Vietnamese Input
+Exec=fcitx5 -d --replace
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

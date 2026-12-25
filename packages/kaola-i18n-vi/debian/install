@@ -1,0 +1,2 @@
+etc/environment.d/90-kaola-im.conf /etc/environment.d/
+etc/fonts/conf.d/65-kaola-ms-compat.conf /etc/fonts/conf.d/

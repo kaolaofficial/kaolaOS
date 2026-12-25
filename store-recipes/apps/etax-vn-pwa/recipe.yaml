@@ -1,0 +1,11 @@
+id: vn.kaola.community.etax
+name: Thuế điện tử (eTax)
+summary_vi: Cổng dịch vụ Thuế điện tử của Tổng cục Thuế đóng gói dạng ứng dụng cửa sổ PWA độc lập.
+category: gov-finance
+format: pwa
+trust_tier: community
+license: Public-Portal
+maintainer: "Cộng đồng Kế toán Linux VN <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://thuedientu.gdt.gov.vn"

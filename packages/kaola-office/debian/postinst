@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    chmod +x /usr/bin/kaola-office || true
+    # Tự động áp dụng lớp rebrand Kaola Office + Kaola AI Copilot lên ONLYOFFICE Linux nếu đã cài
+    TARGET_DIR="/opt/onlyoffice/desktopeditors"
+    OVERLAY_DIR="/usr/share/kaola-office/overlay"
+    if [ -d "${TARGET_DIR}" ] && [ -d "${OVERLAY_DIR}" ]; then
+        cp -rf "${OVERLAY_DIR}"/* "${TARGET_DIR}/" || true
+    fi
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database /usr/share/applications || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

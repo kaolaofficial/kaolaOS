@@ -1,0 +1,54 @@
+# ==============================================================================
+# KaolaOS 0.6-Alpha — Windows 11 #EEEEEE Taskbar, Kaola Blue #20498B,
+# Auto-Rotate 4 Wallpapers every 24h (1440 min), Trash & This PC on Desktop
+# ==============================================================================
+
+[org.cinnamon]
+panels-height=['1:46']
+enabled-applets=['panel1:center:0:menu@cinnamon.org:0', 'panel1:center:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:xapp-status@cinnamon.org:3', 'panel1:right:2:network@cinnamon.org:4', 'panel1:right:3:sound@cinnamon.org:5', 'panel1:right:4:power@cinnamon.org:6', 'panel1:right:5:calendar@cinnamon.org:7', 'panel1:right:6:show-desktop@cinnamon.org:8']
+
+[org.cinnamon.desktop.background]
+picture-uri='file:///usr/share/kaola/wallpapers/kaola-wallpaper-01.jpg'
+picture-options='zoom'
+
+[org.cinnamon.desktop.background.slideshow]
+slideshow-enabled=true
+delay=1440
+image-source='directory:///usr/share/kaola/wallpapers'
+random-order=false
+
+[org.cinnamon.desktop.interface]
+gtk-theme='Fluent-round-teal-Light'
+icon-theme='Win11'
+cursor-theme='Adwaita'
+clock-use-24h=true
+
+[org.cinnamon.theme]
+name='Fluent-round-teal-Light'
+
+[org.cinnamon.desktop.wm.preferences]
+theme='Fluent-round-teal-Light'
+button-layout=':minimize,maximize,close'
+
+[org.cinnamon.desktop.keybindings.media-keys]
+home=['<Super>e']
+screensaver=['<Super>l']
+area-screenshot-clip=['<Super><Shift>s']
+
+[org.cinnamon.desktop.keybindings.wm]
+show-desktop=['<Super>d']
+
+[org.nemo.preferences]
+show-hidden-files=false
+default-folder-viewer='icon-view'
+tabs-open-position='end'
+
+[org.nemo.window-state]
+start-with-menu-bar=false
+sidebar-width=220
+
+[org.nemo.desktop]
+computer-icon-visible=true
+trash-icon-visible=true
+home-icon-visible=false
+volumes-visible=true

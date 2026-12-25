@@ -1,0 +1,11 @@
+id: md.obsidian.Obsidian
+name: Obsidian
+summary_vi: Ứng dụng ghi chú & xây dựng kho kiến thức cá nhân lưu trữ 100% cục bộ trên máy, bảo mật cao.
+category: office
+format: flatpak
+trust_tier: verified
+license: Proprietary-Free
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "md.obsidian.Obsidian"

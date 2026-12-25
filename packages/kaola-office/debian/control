@@ -1,0 +1,13 @@
+Source: kaola-office
+Section: editors
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-office
+Architecture: all
+Depends: ${misc:Depends}
+Description: Kaola Office Branding, Kaola ID SSO & AI Copilot overlay for KaolaOS
+ Applies Kaola Office rebranding, id.kaola.vn SSO integration, Kaola AI Copilot
+ plugin, and Decree 30 (NĐ 30) templates onto ONLYOFFICE Desktop Editors (AGPL v3).

@@ -1,0 +1,46 @@
+name: Build KaolaOS ISO & SBOM
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaola_version:
+        description: 'Phiên bản KaolaOS (vd: 0.1-alpha)'
+        required: true
+        default: '0.1-alpha'
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build live-build container
+        working-directory: iso-build
+        run: docker build -t kaolaos-builder .
+
+      - name: Build ISO & generate CycloneDX SBOM
+        working-directory: iso-build
+        env:
+          KAOLA_VERSION: ${{ github.event.inputs.kaola_version }}
+        run: |
+          docker run --rm --privileged \
+            -e KAOLA_VERSION="$KAOLA_VERSION" \
+            -v "$PWD:/workspace" \
+            kaolaos-builder ./build-iso.sh
+
+      - name: Scan SBOM for Critical CVEs (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'sbom'
+          scan-ref: 'iso-build/kaolaos-${{ github.event.inputs.kaola_version }}-amd64.sbom.json'
+          severity: 'CRITICAL'
+          exit-code: '0' # Đổi sang '1' khi chốt bản Beta/LTS để chặn phát hành nếu có CVE Critical
+
+      - name: Upload SBOM & Checksum artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaolaos-${{ github.event.inputs.kaola_version }}-metadata
+          path: |
+            iso-build/*.sha256
+            iso-build/*.sbom.json

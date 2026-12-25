@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Store
+Name[vi]=Kaola Store — Kho ứng dụng
+Comment=Kho ứng dụng mở & Chuẩn hóa cho KaolaOS
+Exec=/usr/bin/kaola-store
+Icon=/usr/share/kaola/kaola-logo.svg
+Terminal=false
+Categories=System;Utility;PackageManager;
+StartupNotify=true

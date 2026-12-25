@@ -1,0 +1,5 @@
+kaola-store (0.2.0-1) bookworm; urgency=medium
+
+  * Initial native desktop package for Kaola Store (KaolaOS 0.2-Alpha).
+
+ -- KaolaOS Engineering <dev@kaolaos.vn>  Tue, 22 Dec 2026 11:25:00 +0700

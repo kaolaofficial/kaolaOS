@@ -1,0 +1,20 @@
+Source: kaola-printers-vn
+Section: utils
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-printers-vn
+Architecture: all
+Depends: ${misc:Depends},
+         cups,
+         cups-filters,
+         hplip,
+         printer-driver-brlaser,
+         printer-driver-gutenprint,
+         sane-airscan,
+         system-config-printer
+Description: Common Vietnam printer drivers and Canon LBP 2900 auto-setup for KaolaOS
+ Bundles CUPS drivers for HP, Brother, POS printers, network scanners, and
+ udev auto-registration rules for Canon LBP 2900 CAPT printers.

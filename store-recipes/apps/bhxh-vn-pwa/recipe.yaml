@@ -1,0 +1,11 @@
+id: vn.kaola.community.bhxh
+name: Bảo hiểm xã hội Điện tử (BHXH)
+summary_vi: Cổng Dịch vụ công Bảo hiểm xã hội Việt Nam đóng gói cửa sổ ứng dụng độc lập, tương thích Root CA VN.
+category: gov-finance
+format: pwa
+trust_tier: community
+license: Public-Portal
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://dichvucong.baohiemxahoi.gov.vn"

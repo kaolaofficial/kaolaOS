@@ -1,0 +1,11 @@
+id: vn.kaola.xml-viewer
+name: Kaola XML Invoice Viewer
+summary_vi: Đọc, hiển thị bản thể hiện và xác thực chữ ký số trên tệp hóa đơn điện tử XML chuẩn Thông tư 78.
+category: gov-finance
+format: deb
+trust_tier: official
+license: Apache-2.0
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0_amd64.deb"

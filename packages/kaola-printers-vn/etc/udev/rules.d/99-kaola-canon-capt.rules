@@ -1,0 +1,2 @@
+# Tự động phát hiện máy in Canon LBP 2900 (USB Vendor 04a9, Product 2676)
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="04a9", ATTR{idProduct}=="2676", TAG+="systemd", RUN+="/usr/bin/kaola-canon-autoregister.sh LBP2900"

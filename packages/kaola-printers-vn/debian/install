@@ -1,0 +1,2 @@
+etc/udev/rules.d/99-kaola-canon-capt.rules /etc/udev/rules.d/
+usr/local/bin/kaola-canon-autoregister.sh /usr/bin/

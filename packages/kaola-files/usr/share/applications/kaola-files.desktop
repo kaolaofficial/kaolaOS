@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Files
+Name[vi]=Quản lý tệp (Kaola Files)
+Comment=Trình quản lý tệp đa Tab hiện đại cho KaolaOS
+Exec=/usr/bin/kaola-files
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;FileManager;
+StartupNotify=true

@@ -1,0 +1,18 @@
+Source: kaola-ecosystem-connector
+Section: utils
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-ecosystem-connector
+Architecture: all
+Depends: ${misc:Depends},
+         gnome-keyring,
+         libsecret-tools,
+         ca-certificates,
+         curl
+Description: Kaola ID (OIDC SSO), Kaola Drive, Office and optional MDM connector
+ Provides unified configuration for Kaola ID Cloud and On-Premise (B2G)
+ endpoints, Keyring token integration, and an opt-in MDM enrollment hook
+ disabled by default on personal installations.

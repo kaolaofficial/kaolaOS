@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    if command -v ufw >/dev/null 2>&1; then
+        ufw default deny incoming || true
+        ufw default allow outgoing || true
+        ufw --force enable || true
+    fi
+    if command -v sysctl >/dev/null 2>&1; then
+        sysctl --system || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

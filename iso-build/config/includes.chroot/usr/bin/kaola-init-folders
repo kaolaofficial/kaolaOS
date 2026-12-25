@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ==============================================================================
+# KaolaOS User Folders & Bookmarks Initializer
+# Tạo 5 thư mục chuẩn tiếng Việt (Tài liệu, Tải xuống, Hình ảnh, Nhạc, Phim)
+# và ghim sẵn vào thanh bên File Manager (Nemo)
+# ==============================================================================
+
+HOME_DIR="${HOME:-/home/user}"
+CONF_DIR="${HOME_DIR}/.config"
+BOOKMARKS_FILE="${CONF_DIR}/gtk-3.0/bookmarks"
+USER_DIRS_FILE="${CONF_DIR}/user-dirs.dirs"
+
+mkdir -p "${CONF_DIR}/gtk-3.0" \
+    "${HOME_DIR}/Desktop" \
+    "${HOME_DIR}/Tài liệu" \
+    "${HOME_DIR}/Tải xuống" \
+    "${HOME_DIR}/Hình ảnh" \
+    "${HOME_DIR}/Nhạc" \
+    "${HOME_DIR}/Phim"
+
+cat << 'EOF' > "${USER_DIRS_FILE}"
+XDG_DESKTOP_DIR="$HOME/Desktop"
+XDG_DOWNLOAD_DIR="$HOME/Tải xuống"
+XDG_DOCUMENTS_DIR="$HOME/Tài liệu"
+XDG_MUSIC_DIR="$HOME/Nhạc"
+XDG_PICTURES_DIR="$HOME/Hình ảnh"
+XDG_VIDEOS_DIR="$HOME/Phim"
+EOF
+
+cat << EOF > "${BOOKMARKS_FILE}"
+file://${HOME_DIR}/T%C3%A0i%20li%E1%BB%87u Tài liệu
+file://${HOME_DIR}/T%E1%BA%A3i%20xu%E1%BB%91ng Tải xuống
+file://${HOME_DIR}/H%C3%ACnh%20%E1%BA%A3nh Hình ảnh
+file://${HOME_DIR}/Nh%E1%BA%A1c Nhạc
+file://${HOME_DIR}/Phim Phim
+EOF

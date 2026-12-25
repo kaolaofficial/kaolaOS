@@ -1,0 +1,11 @@
+id: vn.kaola.community.notion
+name: Notion
+summary_vi: Quản lý công việc, tài liệu quy trình và không gian làm việc nhóm linh hoạt (cửa sổ PWA).
+category: office
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://www.notion.so"

@@ -1,0 +1,11 @@
+id: vn.kaola.printers-vn
+name: Bộ Driver Máy in Việt Nam
+summary_vi: Hỗ trợ cắm là chạy cho Canon LBP 2900/6030, HP, Brother, máy in hóa đơn POS và máy scan văn phòng.
+category: utilities
+format: deb
+trust_tier: official
+license: GPL-3.0
+maintainer: "Kaola Hardware Team <hardware@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/pool/main/k/kaola-printers-vn/kaola-printers-vn_0.1.0_all.deb"

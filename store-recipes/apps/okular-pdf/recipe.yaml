@@ -1,0 +1,11 @@
+id: org.kde.okular
+name: Okular PDF & Ký số
+summary_vi: Trình đọc, ghi chú và hỗ trợ ký số trực tiếp lên tài liệu PDF bằng USB Token chữ ký số.
+category: office
+format: flatpak
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.kde.okular"

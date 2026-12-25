@@ -1,0 +1,29 @@
+{
+  "pinned-apps": {
+    "type": "generic",
+    "default": [
+      "kaola-files.desktop",
+      "firefox-esr.desktop",
+      "kaola-store.desktop",
+      "kaola-office.desktop",
+      "kaola-settings.desktop"
+    ],
+    "value": [
+      "kaola-files.desktop",
+      "firefox-esr.desktop",
+      "kaola-store.desktop",
+      "kaola-office.desktop",
+      "kaola-settings.desktop"
+    ]
+  },
+  "group-apps": {
+    "type": "switch",
+    "default": true,
+    "value": true
+  },
+  "show-all-workspaces": {
+    "type": "switch",
+    "default": false,
+    "value": false
+  }
+}

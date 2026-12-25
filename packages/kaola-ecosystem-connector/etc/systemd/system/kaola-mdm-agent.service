@@ -1,0 +1,18 @@
+[Unit]
+Description=Kaola MDM Enterprise Enrollment & Policy Agent (Disabled by default)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/kaola/mdm-enrolled.flag
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kaola-mdm-agent --config /etc/kaola/ecosystem.toml
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

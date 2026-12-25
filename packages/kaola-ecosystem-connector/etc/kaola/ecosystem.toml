@@ -1,0 +1,27 @@
+# ==============================================================================
+# KaolaOS Ecosystem Configuration (Kaola ID / Drive / Office / MDM)
+# Hỗ trợ linh hoạt chế độ Cá nhân (Cloud, tùy chọn) và Doanh nghiệp/B2G (On-Premise)
+# ==============================================================================
+
+[general]
+# Giá trị: "personal" (mặc định, không ép đăng nhập, tắt MDM) hoặc "enterprise"
+mode = "personal"
+telemetry = false
+
+[kaola_id]
+# Đổi sang máy chủ On-Premise của cơ quan/doanh nghiệp khi triển khai B2G
+issuer_url = "https://id.kaola.vn"
+client_id = "kaolaos-desktop-client"
+scopes = ["openid", "profile", "email", "kaola.drive", "kaola.office"]
+allow_offline_login = true
+
+[kaola_drive]
+enabled = false
+mount_point = "~/Kaola Drive"
+on_demand_sync = true
+
+[kaola_mdm]
+# Luôn TẮT mặc định trên bản cá nhân; chỉ bật khi tổ chức thực hiện enrollment
+enabled = false
+server_url = ""
+store_policy = "all" # "all" | "verified_only" | "private_only"

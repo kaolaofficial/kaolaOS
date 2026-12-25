@@ -1,0 +1,5 @@
+kaola-welcome (0.3.0-1) bookworm; urgency=medium
+
+  * Initial Kaola Welcome (OOBE) and live Win11/Win10 layout switcher for KaolaOS 0.3-Alpha.
+
+ -- KaolaOS Engineering <dev@kaolaos.vn>  Fri, 25 Dec 2026 12:43:00 +0700

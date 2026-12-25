@@ -1,0 +1,11 @@
+id: com.microsoft.Edge
+name: Microsoft Edge
+summary_vi: Trình duyệt quen thuộc cho người dùng chuyển từ Windows 10/11, hỗ trợ đồng bộ tài khoản Microsoft.
+category: utilities
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.microsoft.Edge"

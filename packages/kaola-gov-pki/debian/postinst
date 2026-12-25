@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    if command -v update-ca-certificates >/dev/null 2>&1; then
+        update-ca-certificates || true
+    fi
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl enable pcscd.socket || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

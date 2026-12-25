@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>KaolaOS 01</name>
+    <filename>/usr/share/kaola/wallpapers/kaola-wallpaper-01.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>KaolaOS 02</name>
+    <filename>/usr/share/kaola/wallpapers/kaola-wallpaper-02.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>KaolaOS 03</name>
+    <filename>/usr/share/kaola/wallpapers/kaola-wallpaper-03.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>KaolaOS 04</name>
+    <filename>/usr/share/kaola/wallpapers/kaola-wallpaper-04.jpg</filename>
+    <options>zoom</options>
+  </wallpaper>
+</wallpapers>

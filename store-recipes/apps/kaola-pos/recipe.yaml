@@ -1,0 +1,11 @@
+id: vn.kaola.pos
+name: Kaola POS (Bán hàng Offline)
+summary_vi: Phần mềm bán hàng lưu dữ liệu 100% cục bộ trên máy (miễn phí thuê bao), hỗ trợ in bill nhiệt POS và xuất hóa đơn TT78.
+category: business
+format: deb
+trust_tier: official
+license: Kaola-Offline-Free
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/pool/main/k/kaola-pos/kaola-pos_1.0.0_amd64.deb"

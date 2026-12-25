@@ -1,0 +1,11 @@
+id: org.videolan.vlc
+name: VLC Media Player
+summary_vi: Trình phát video và âm thanh mã nguồn mở hỗ trợ hầu hết mọi định dạng đa phương tiện phổ biến.
+category: media
+format: flatpak
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.videolan.VLC"

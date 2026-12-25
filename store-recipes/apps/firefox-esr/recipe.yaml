@@ -1,0 +1,11 @@
+id: org.mozilla.firefox
+name: Mozilla Firefox ESR
+summary_vi: Trình duyệt bảo mật cấu hình sẵn Root CA Quốc gia và tự nhận USB Token chữ ký số PKCS#11.
+category: utilities
+format: deb
+trust_tier: verified
+license: MPL-2.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/debian/pool/main/f/firefox-esr"

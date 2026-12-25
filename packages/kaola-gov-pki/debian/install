@@ -1,0 +1,2 @@
+etc/pkcs11/modules/kaola-vn-tokens.module /etc/pkcs11/modules/
+usr/local/share/ca-certificates/kaola-vn/README.txt /usr/share/ca-certificates/kaola-vn/

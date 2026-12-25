@@ -1,0 +1,23 @@
+Source: kaola-i18n-vi
+Section: localization
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-i18n-vi
+Architecture: all
+Depends: ${misc:Depends},
+         fcitx5,
+         fcitx5-bamboo | fcitx5-unikey,
+         fcitx5-configtool,
+         fcitx5-frontend-gtk3,
+         fcitx5-frontend-gtk4,
+         fcitx5-frontend-qt5,
+         fonts-noto-core,
+         fonts-liberation,
+         fonts-crosextra-carlito,
+         fonts-crosextra-caladea
+Description: Vietnamese localization, input method and MS-compatible fonts for KaolaOS
+ Configures Fcitx5-Bamboo as the default Vietnamese input method and maps
+ common Microsoft Office fonts to metric-compatible open-source fonts.

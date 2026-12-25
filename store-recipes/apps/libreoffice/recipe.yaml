@@ -1,0 +1,11 @@
+id: org.libreoffice.LibreOffice
+name: LibreOffice (Đầy đủ)
+summary_vi: Bộ công cụ văn phòng mã nguồn mở đầy đủ (Writer, Calc, Impress, Draw) hỗ trợ chuẩn ODF & tiếng Việt.
+category: office
+format: deb
+trust_tier: verified
+license: MPL-2.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/debian/pool/main/libr/libreoffice"

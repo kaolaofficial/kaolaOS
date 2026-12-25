@@ -1,0 +1,5 @@
+*.sh text eol=lf
+debian/postinst text eol=lf
+debian/prerm text eol=lf
+debian/postrm text eol=lf
+debian/rules text eol=lf

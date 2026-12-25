@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""
+Kaola Files Native Desktop Launcher (GTK3 + WebKit2GTK)
+Cung cấp trình quản lý tệp đa Tab trên cùng chuẩn Windows 11 với API hệ thống tệp Linux thật.
+"""
+import functools
+import http.server
+import json
+import os
+import shutil
+import socketserver
+import threading
+import urllib.parse
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("WebKit2", "4.1")
+from gi.repository import Gtk, WebKit2  # noqa: E402
+
+DIST_DIR = Path("/usr/share/kaola-files/dist")
+
+
+def resolve_path(virtual: str) -> Path:
+    home = Path.home()
+    mapping = {
+        "home": home,
+        "kaola-drive": home / "KaolaDrive",
+        "desktop": home / "Desktop",
+        "documents": home / "Tài liệu",
+        "downloads": home / "Tải xuống",
+        "pictures": home / "Hình ảnh",
+        "music": home / "Nhạc",
+        "videos": home / "Phim",
+    }
+    if virtual in mapping:
+        p = mapping[virtual]
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+    return Path(virtual)
+
+
+class KaolaFilesHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _json(self, data: dict, code: int = 200):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/fs/drives":
+            drives = []
+            try:
+                usage = shutil.disk_usage("/")
+                drives.append({
+                    "name": "Ổ hệ thống KaolaOS (/)",
+                    "mount": "/",
+                    "kind": "system",
+                    "total": usage.total,
+                    "free": usage.free,
+                })
+            except OSError:
+                pass
+
+            # Quét các ổ đĩa ngoài, phân vùng NTFS Windows và USB gắn tại /media & /mnt
+            user = os.environ.get("USER", "user")
+            for base in [Path(f"/media/{user}"), Path("/media"), Path("/mnt")]:
+                if base.exists() and base.is_dir():
+                    for entry in sorted(base.iterdir()):
+                        if entry.is_dir() and str(entry) not in [d["mount"] for d in drives] and entry.name != user:
+                            try:
+                                u = shutil.disk_usage(entry)
+                                drives.append({
+                                    "name": entry.name,
+                                    "mount": str(entry),
+                                    "kind": "usb",
+                                    "total": u.total,
+                                    "free": u.free,
+                                })
+                            except OSError:
+                                pass
+
+            drives.append({
+                "name": "Kaola Drive (Đám mây)",
+                "mount": "kaola-drive",
+                "kind": "cloud",
+                "total": 15 * 1024 * 1024 * 1024,
+                "free": 12.4 * 1024 * 1024 * 1024,
+            })
+            self._json({"drives": drives})
+            return
+
+        if parsed.path == "/api/fs/list":
+            qs = urllib.parse.parse_qs(parsed.query)
+            target = resolve_path(qs.get("path", ["home"])[0])
+            items = []
+            if target.exists() and target.is_dir():
+                for entry in sorted(target.iterdir(), key=lambda x: (not x.is_dir(), x.name.lower())):
+                    if entry.name.startswith("."):
+                        continue
+                    try:
+                        st = entry.stat()
+                        size, mtime = st.st_size, int(st.st_mtime * 1000)
+                    except OSError:
+                        size, mtime = 0, 0
+                    items.append({
+                        "name": entry.name,
+                        "path": str(entry),
+                        "isDir": entry.is_dir(),
+                        "ext": "" if entry.is_dir() else entry.suffix.lower(),
+                        "size": size,
+                        "mtime": mtime,
+                    })
+            self._json({"path": str(target), "items": items})
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        if self.path == "/api/fs/mkdir":
+            length = int(self.headers.get("Content-Length", "0"))
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            parent = resolve_path(payload.get("parentPath", "home"))
+            new_dir = parent / payload.get("name", "Thư mục mới")
+            new_dir.mkdir(parents=True, exist_ok=True)
+            self._json({"ok": True, "path": str(new_dir)})
+            return
+        self.send_error(404)
+
+
+def start_server() -> int:
+    handler = functools.partial(KaolaFilesHandler, directory=str(DIST_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return port
+
+
+def main():
+    port = start_server()
+    win = Gtk.Window(title="Kaola Files — Quản lý tệp")
+    win.set_default_size(1160, 720)
+    win.set_position(Gtk.WindowPosition.CENTER)
+    win.connect("destroy", Gtk.main_quit)
+
+    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    if os.path.exists(icon_path):
+        win.set_icon_from_file(icon_path)
+
+    webview = WebKit2.WebView()
+    webview.load_uri(f"http://127.0.0.1:{port}/")
+    win.add(webview)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

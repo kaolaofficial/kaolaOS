@@ -1,0 +1,9 @@
+# ==============================================================================
+# KaolaOS PKCS#11 Module Configuration for Vietnam USB Tokens
+# p11-kit sẽ tự nạp thư viện OpenSC chuẩn cho các USB Token tuân thủ PKCS#11.
+# Các module riêng của VNPT-CA / Viettel-CA / BKAV-CA / FPT-CA sẽ được bổ sung
+# sau khi hoàn tất ma trận kiểm thử thực địa ở Sprint 3.
+# ==============================================================================
+module: /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so
+managed: yes
+enable-in: firefox, chromium, libreoffice

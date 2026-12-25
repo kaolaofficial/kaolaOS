@@ -1,0 +1,11 @@
+id: vn.kaola.community.canva
+name: Canva
+summary_vi: Thiết kế slide thuyết trình, poster và ấn phẩm truyền thông văn phòng nhanh chóng (cửa sổ PWA).
+category: office
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://www.canva.com"

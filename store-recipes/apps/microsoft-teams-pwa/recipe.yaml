@@ -1,0 +1,11 @@
+id: vn.kaola.community.teams
+name: Microsoft Teams
+summary_vi: Họp trực tuyến và cộng tác nhóm với đối tác dùng hệ sinh thái Microsoft 365 (đóng gói cửa sổ PWA).
+category: communication
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://teams.microsoft.com"

@@ -1,0 +1,11 @@
+id: org.telegram.desktop
+name: Telegram Desktop
+summary_vi: Ứng dụng nhắn tin siêu nhanh, hỗ trợ gửi tệp dung lượng lớn tới 2 GB và đồng bộ đa thiết bị.
+category: communication
+format: flatpak
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.telegram.desktop"

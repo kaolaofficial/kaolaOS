@@ -1,0 +1,37 @@
+# ISO & Build artifacts
+*.iso
+*.iso.sha256
+*.sbom.json
+iso-build/work/
+iso-build/cache/
+iso-build/chroot/
+iso-build/binary/
+iso-build/.build/
+
+# Debian packaging build outputs
+*.deb
+*.dsc
+*.tar.xz
+*.tar.gz
+*.buildinfo
+*.changes
+*.upload
+packages/**/debian/.debhelper/
+packages/**/debian/files
+packages/**/debian/*.substvars
+packages/**/debian/*.debhelper.log
+
+# Rust / Tauri (Giai đoạn 2+)
+target/
+node_modules/
+dist/
+
+# Website riêng (repo độc lập kaolaofficial/kaolaos-website)
+website/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

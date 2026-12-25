@@ -1,0 +1,11 @@
+id: vn.kaola.community.zalo-web
+name: Zalo (Web App)
+summary_vi: Ứng dụng nhắn tin và làm việc Zalo đóng gói dạng cửa sổ PWA độc lập, có thông báo hệ thống.
+category: communication
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://chat.zalo.me"

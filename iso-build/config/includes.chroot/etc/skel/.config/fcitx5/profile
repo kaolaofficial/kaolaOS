@@ -1,0 +1,16 @@
+[Groups/0]
+# Nhóm mặc định: Tiếng Anh + Bộ gõ Tiếng Việt (Unikey Telex)
+Name=Default
+Default Layout=us
+DefaultIM=unikey
+
+[Groups/0/Items/0]
+Name=keyboard-us
+Layout=
+
+[Groups/0/Items/1]
+Name=unikey
+Layout=
+
+[GroupOrder]
+0=Default

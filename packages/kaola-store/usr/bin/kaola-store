@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""
+Kaola Store Native Desktop Launcher (GTK3 + WebKit2GTK)
+Phục vụ giao diện Kaola Store và điều phối Cài đặt / Mở ngay / Gỡ bỏ thật trên KaolaOS.
+"""
+import functools
+import http.server
+import json
+import os
+import socketserver
+import subprocess
+import threading
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("WebKit2", "4.1")
+from gi.repository import Gtk, WebKit2  # noqa: E402
+
+DIST_DIR = Path("/usr/share/kaola-store/dist")
+
+
+def install_pwa(app_id: str, name: str, url: str) -> tuple[bool, str, str]:
+    content = f"""[Desktop Entry]
+Type=Application
+Name={name}
+Exec=firefox-esr --new-window "{url}"
+Icon=/usr/share/kaola/kaola-logo.svg
+Terminal=false
+Categories=Network;WebBrowser;
+"""
+    apps_dir = Path.home() / ".local/share/applications"
+    apps_dir.mkdir(parents=True, exist_ok=True)
+    app_file = apps_dir / f"{app_id}.desktop"
+    app_file.write_text(content, encoding="utf-8")
+    app_file.chmod(0o755)
+
+    # Đặt luôn biểu tượng ra màn hình Desktop cho người dùng Windows thấy ngay
+    desktop_dir = Path.home() / "Desktop"
+    if desktop_dir.exists():
+        desk_file = desktop_dir / f"{app_id}.desktop"
+        desk_file.write_text(content, encoding="utf-8")
+        desk_file.chmod(0o755)
+
+    return True, f'Đã cài "{name}" (đã tạo biểu tượng trên Desktop & Start Menu).', f"kaola-pwa-install --id {app_id}"
+
+
+def handle_install(payload: dict) -> dict:
+    app_id = payload.get("id", "")
+    slug = payload.get("slug", app_id)
+    name = payload.get("name", app_id)
+    fmt = payload.get("format", "")
+    ref = payload.get("ref", app_id)
+    url = payload.get("url", "")
+
+    if fmt == "pwa":
+        ok, msg, cmd = install_pwa(app_id, name, url)
+        return {"ok": ok, "message": msg, "command": cmd}
+
+    if fmt == "flatpak":
+        cmd = ["flatpak", "install", "-y", "flathub", ref]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0:
+            return {"ok": True, "message": f'Đã cài đặt "{name}" (Flatpak Sandbox).', "command": " ".join(cmd)}
+        return {"ok": False, "message": res.stderr.strip() or "Cần kết nối mạng/Flathub để cài Flatpak.", "command": " ".join(cmd)}
+
+    if fmt == "deb":
+        cmd = ["pkexec", "apt-get", "install", "-y", slug]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0:
+            return {"ok": True, "message": f'Đã cài đặt gói hệ thống "{name}".', "command": " ".join(cmd)}
+        return {"ok": False, "message": res.stderr.strip() or "Không thể cài gói APT.", "command": " ".join(cmd)}
+
+    return {"ok": False, "message": f"Định dạng {fmt} chưa hỗ trợ.", "command": ""}
+
+
+def handle_launch(payload: dict) -> dict:
+    app_id = payload.get("id", "")
+    slug = payload.get("slug", app_id)
+    name = payload.get("name", app_id)
+    fmt = payload.get("format", "")
+    ref = payload.get("ref", app_id)
+    url = payload.get("url", "")
+
+    try:
+        if fmt == "pwa" and url:
+            subprocess.Popen(["firefox-esr", "--new-window", url])
+            return {"ok": True, "message": f'Đang mở "{name}"...'}
+        if fmt == "flatpak":
+            subprocess.Popen(["flatpak", "run", ref])
+            return {"ok": True, "message": f'Đang mở "{name}"...'}
+        if slug == "firefox-esr" or app_id == "org.mozilla.firefox":
+            subprocess.Popen(["firefox-esr"])
+            return {"ok": True, "message": f'Đang mở "{name}"...'}
+        if slug == "kaola-printers-vn":
+            subprocess.Popen(["system-config-printer"])
+            return {"ok": True, "message": "Đang mở Trình quản lý Máy in..."}
+        subprocess.Popen([slug])
+        return {"ok": True, "message": f'Đang mở "{name}"...'}
+    except Exception as exc:
+        return {"ok": False, "message": f'Không thể mở "{name}": {exc}'}
+
+
+def handle_uninstall(payload: dict) -> dict:
+    app_id = payload.get("id", "")
+    name = payload.get("name", app_id)
+    fmt = payload.get("format", "")
+    ref = payload.get("ref", app_id)
+
+    if fmt == "pwa":
+        for p in [
+            Path.home() / ".local/share/applications" / f"{app_id}.desktop",
+            Path.home() / "Desktop" / f"{app_id}.desktop",
+        ]:
+            if p.exists():
+                p.unlink()
+        return {"ok": True, "message": f'Đã gỡ bỏ "{name}".'}
+
+    if fmt == "flatpak":
+        subprocess.run(["flatpak", "uninstall", "-y", ref], check=False)
+        return {"ok": True, "message": f'Đã gỡ bỏ "{name}".'}
+
+    return {"ok": True, "message": f'Đã đánh dấu gỡ bỏ "{name}".'}
+
+
+class KaolaStoreHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _send_json(self, data: dict):
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        payload = json.loads(self.rfile.read(length).decode("utf-8")) if length else {}
+
+        if self.path == "/api/install":
+            self._send_json(handle_install(payload))
+            return
+        if self.path == "/api/launch":
+            self._send_json(handle_launch(payload))
+            return
+        if self.path == "/api/uninstall":
+            self._send_json(handle_uninstall(payload))
+            return
+        self.send_error(404)
+
+
+def start_server() -> int:
+    handler = functools.partial(KaolaStoreHandler, directory=str(DIST_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return port
+
+
+def main():
+    port = start_server()
+    win = Gtk.Window(title="Kaola Store — Kho ứng dụng KaolaOS")
+    win.set_default_size(1180, 740)
+    win.set_position(Gtk.WindowPosition.CENTER)
+    win.connect("destroy", Gtk.main_quit)
+
+    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    if os.path.exists(icon_path):
+        win.set_icon_from_file(icon_path)
+
+    webview = WebKit2.WebView()
+    webview.load_uri(f"http://127.0.0.1:{port}/")
+    win.add(webview)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

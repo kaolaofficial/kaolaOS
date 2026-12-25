@@ -1,0 +1,11 @@
+id: com.github.jeromerobert.pdfarranger
+name: PDF Arranger
+summary_vi: Ghép, tách, xoay và sắp xếp lại trang tài liệu PDF siêu nhanh — cực kỳ hữu ích cho hành chính & kế toán.
+category: office
+format: flatpak
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.github.jeromerobert.pdfarranger"

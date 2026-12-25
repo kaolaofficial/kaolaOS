@@ -1,0 +1,11 @@
+id: com.rustdesk.RustDesk
+name: RustDesk (Hỗ trợ từ xa)
+summary_vi: Thay thế UltraViewer/TeamViewer mã nguồn mở, hỗ trợ tự dựng máy chủ nội bộ tại Việt Nam cho IT & B2G.
+category: utilities
+format: flatpak
+trust_tier: verified
+license: AGPL-3.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.rustdesk.RustDesk"

@@ -1,0 +1,11 @@
+id: vn.kaola.community.google-meet
+name: Google Meet
+summary_vi: Gọi video và họp trực tuyến nhanh gọn của Google trong cửa sổ ứng dụng độc lập.
+category: communication
+format: pwa
+trust_tier: community
+license: Proprietary-Web
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://meet.google.com"

@@ -1,0 +1,11 @@
+id: org.onlyoffice.desktopeditors
+name: ONLYOFFICE Desktop Editors
+summary_vi: Bộ soạn thảo văn phòng tương thích cao với định dạng Microsoft Word, Excel, PowerPoint.
+category: office
+format: flatpak
+trust_tier: verified
+license: AGPL-3.0
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.onlyoffice.desktopeditors"

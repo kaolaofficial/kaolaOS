@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[KaolaOS Hook] Configuring Vietnamese locale (vi_VN UTF-8) & GMT+7 timezone..."
+sed -i 's/^# *vi_VN UTF-8/vi_VN UTF-8/' /etc/locale.gen
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+grep -q '^vi_VN UTF-8' /etc/locale.gen || echo "vi_VN UTF-8" >> /etc/locale.gen
+grep -q '^en_US.UTF-8 UTF-8' /etc/locale.gen || echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen
+update-locale LANG=vi_VN || echo "LANG=vi_VN" > /etc/default/locale
+
+echo "Asia/Ho_Chi_Minh" > /etc/timezone
+ln -sf /usr/share/zoneinfo/Asia/Ho_Chi_Minh /etc/localtime
+
+echo "[KaolaOS Hook] Applying KaolaOS 0.6 Alpha OS Branding..."
+cat << 'EOF' > /etc/os-release
+PRETTY_NAME="KaolaOS 0.6 Alpha"
+NAME="KaolaOS"
+VERSION_ID="0.6"
+VERSION="0.6 (Alpha)"
+VERSION_CODENAME=bookworm
+ID=kaolaos
+ID_LIKE=debian
+HOME_URL="https://kaolaos.vn"
+SUPPORT_URL="https://kaolaos.vn/support"
+BUG_REPORT_URL="https://github.com/kaolaos/kaolaOS/issues"
+EOF
+cp /etc/os-release /usr/lib/os-release || true
+echo "KaolaOS 0.6 Alpha \n \l" > /etc/issue
+
+echo "[KaolaOS Hook] Installing Authentic Windows 11 Theme (Fluent-teal) & Win11 Icon Theme..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends git sassc gtk2-engines-murrine gtk2-engines-pixbuf
+
+mkdir -p /tmp/kaola-themes
+git clone --depth=1 https://github.com/vinceliuice/Fluent-gtk-theme.git /tmp/kaola-themes/fluent
+(cd /tmp/kaola-themes/fluent && ./install.sh -d /usr/share/themes -t teal -c light -c dark --tweaks round) || true
+
+# Đổi toàn bộ màu nhấn #009688 (Teal) sang xanh thương hiệu Kaola #20498B
+find /usr/share/themes/Fluent-round-teal-* -type f -name '*.css' -exec sed -i \
+    -e 's/#009688/#20498B/Ig' \
+    -e 's/#00796b/#18386b/Ig' \
+    -e 's/#26a69a/#2f66bd/Ig' \
+    -e 's/#00897b/#20498B/Ig' \
+    -e 's/0, 150, 136/32, 73, 139/g' {} + || true
+
+# Ép màu nền thanh Taskbar đúng mã #EEEEEE + giãn cách Start Menu thoáng đẹp
+if [ -f /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css ]; then
+cat << 'EOF' >> /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css
+
+/* KaolaOS Custom Taskbar Color (#EEEEEE) & Start Menu Spacing */
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+    background-color: #EEEEEE !important;
+    color: #1E293B !important;
+    border-top: 1px solid #D8D8D8 !important;
+    box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.06) !important;
+}
+.panel-bottom .applet-label,
+.panel-bottom .applet-box,
+.panel-bottom .window-list-item-label {
+    color: #1E293B !important;
+}
+.menu-application-button,
+.menu-application-button-selected,
+.menu-category-button,
+.menu-category-button-selected {
+    padding: 9px 14px !important;
+    margin: 2px 4px !important;
+    border-radius: 8px !important;
+}
+.menu-application-button-selected,
+.menu-category-button-selected {
+    background-color: #20498B !important;
+    color: #FFFFFF !important;
+}
+EOF
+fi
+chmod 755 /usr/bin/kaola-init-folders || true
+
+git clone --depth=1 https://github.com/yeyushengfan258/Win11-icon-theme.git /tmp/kaola-themes/win11-icons
+(cd /tmp/kaola-themes/win11-icons && ./install.sh -d /usr/share/icons -t default) || true
+
+rm -rf /tmp/kaola-themes
+apt-get purge -y -qq git sassc || true
+apt-get autoremove -y -qq || true
+
+# Cấu hình màn hình đăng nhập LightDM Slick Greeter mang hình nền KaolaOS
+mkdir -p /etc/lightdm
+cat << 'EOF' > /etc/lightdm/slick-greeter.conf
+[Greeter]
+background=/usr/share/kaola/wallpapers/kaola-wallpaper-01.jpg
+theme-name=Fluent-round-teal-Light
+icon-theme-name=Win11
+draw-user-backgrounds=false
+show-clock=true
+clock-format=%H:%M
+EOF
+
+# Bật sẵn kho Flathub để Kaola Store & Kaola Welcome cài app Flatpak ngay
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+# Cài đặt lõi ONLYOFFICE Desktop Editors (AGPL v3) cho Kaola Office Offline Native và áp lớp rebrand Kaola
+echo "[KaolaOS Hook] Installing Kaola Office native runtime (ONLYOFFICE AGPL v3 + Kaola Overlay)..."
+if curl -fsSL -o /tmp/onlyoffice-desktopeditors.deb "https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors_amd64.deb"; then
+    apt-get update -qq
+    apt-get install -y -qq /tmp/onlyoffice-desktopeditors.deb || apt-get -f install -y -qq
+    rm -f /tmp/onlyoffice-desktopeditors.deb
+    if [ -d /opt/onlyoffice/desktopeditors ] && [ -d /usr/share/kaola-office/overlay ]; then
+        cp -rf /usr/share/kaola-office/overlay/* /opt/onlyoffice/desktopeditors/ || true
+    fi
+    # Ẩn shortcut ONLYOFFICE gốc để người dùng chỉ thấy Kaola Office thống nhất
+    rm -f /usr/share/applications/onlyoffice-desktopeditors.desktop || true
+fi
+
+# Đặt Kaola Files làm trình quản lý tệp mặc định (Win+E & mở thư mục)
+mkdir -p /etc/skel/.config
+cat << 'EOF' > /etc/skel/.config/mimeapps.list
+[Default Applications]
+inode/directory=kaola-files.desktop
+EOF
+
+echo "[KaolaOS Hook] Setting up Desktop shortcuts (Kaola Store & Cài đặt KaolaOS)..."
+mkdir -p /etc/skel/Desktop
+rm -f /etc/skel/Desktop/install-debian.desktop /usr/share/applications/install-debian.desktop || true
+
+if [ -f /usr/share/applications/kaola-store.desktop ]; then
+    cp /usr/share/applications/kaola-store.desktop /etc/skel/Desktop/kaola-store.desktop
+    chmod 755 /etc/skel/Desktop/kaola-store.desktop
+fi
+
+cat << 'EOF' > /etc/skel/Desktop/install-kaolaos.desktop
+[Desktop Entry]
+Type=Application
+Name=Cài đặt KaolaOS
+Comment=Cài đặt KaolaOS lên ổ cứng (Hỗ trợ Dual-boot & Btrfs)
+Exec=pkexec calamares
+Icon=/usr/share/kaola/kaola-logo.svg
+Terminal=false
+Categories=System;
+EOF
+chmod 755 /etc/skel/Desktop/install-kaolaos.desktop
+
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+    glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
+fi

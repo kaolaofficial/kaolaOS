@@ -1,0 +1,11 @@
+id: vn.kaola.community.dichvucong
+name: Cổng Dịch vụ công Quốc gia
+summary_vi: Truy cập nhanh thủ tục hành chính công trực tuyến với chứng thư số Root CA Việt Nam cấu hình sẵn.
+category: gov-finance
+format: pwa
+trust_tier: community
+license: Public-Portal
+maintainer: "Kaola Community <community@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://dichvucong.gov.vn"

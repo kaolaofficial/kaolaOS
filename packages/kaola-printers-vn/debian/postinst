@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+
+if [ "$1" = "configure" ]; then
+    chmod +x /usr/bin/kaola-canon-autoregister.sh || true
+    if command -v udevadm >/dev/null 2>&1; then
+        udevadm control --reload-rules || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

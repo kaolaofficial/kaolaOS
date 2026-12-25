@@ -1,0 +1,17 @@
+Source: kaola-settings
+Section: utils
+Priority: optional
+Maintainer: KaolaOS Engineering <dev@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-settings
+Architecture: all
+Depends: ${misc:Depends},
+         python3,
+         python3-gi,
+         gir1.2-gtk-3.0,
+         gir1.2-webkit2-4.1
+Description: Kaola Settings - Windows 11-style Control Center for KaolaOS
+ Modern 9-section settings app integrating Personalization, Vietnam Printers,
+ USB Token PKCS#11, Kaola ID, Btrfs Rollback, and B2G MDM Security.

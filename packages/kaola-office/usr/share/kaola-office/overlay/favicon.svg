@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="kaolaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183776"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Background (Matches Kaola Desktop Suite Spec) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" ry="224" fill="url(#kaolaBg)"/>
+
+  <!-- Balanced Desktop Scale (1.28x) matching Kaola-AI-Desktop -->
+  <g transform="translate(512, 512) scale(1.28) translate(-512, -512)">
+    <!-- Folded White Document Sheet -->
+    <path d="M 316 218 L 574 218 L 732 376 L 732 668 Q 732 742 658 742 L 316 742 Q 242 742 242 668 L 242 292 Q 242 218 316 218 Z" fill="#FFFFFF"/>
+
+    <!-- Exact Flush Closed-Polygon Dog-ear Fold Crease (#183776, zero overhang) -->
+    <path d="M 550 218 L 574 218 L 586 230 L 586 344 Q 586 364 606 364 L 720 364 L 732 376 L 732 400 L 606 400 Q 550 400 550 344 Z" fill="#183776"/>
+
+    <!-- Bold Document Lines (#183776) -->
+    <line x1="330" y1="462" x2="606" y2="462" stroke="#183776" stroke-width="42" stroke-linecap="round"/>
+    <line x1="330" y1="554" x2="554" y2="554" stroke="#183776" stroke-width="42" stroke-linecap="round"/>
+    <line x1="330" y1="646" x2="484" y2="646" stroke="#183776" stroke-width="42" stroke-linecap="round"/>
+
+    <!-- Kaola Masterbrand Seal (#FF6B00 + #183776 Ring) -->
+    <circle cx="715" cy="653" r="114" fill="#183776"/>
+    <circle cx="715" cy="653" r="96" fill="#FF6B00"/>
+    <path d="M 710.41 599.35 L 715.11 599.77 L 717.88 601.91 L 728.97 621.96 L 729.40 625.80 L 716.81 645.21 L 712.76 639.67 L 705.08 652.47 L 701.88 653.32 L 695.69 653.32 L 686.31 653.96 L 677.13 658.01 L 676.07 657.80 L 705.51 603.40 L 708.28 600.20 L 710.20 599.56 Z" fill="#FFFFFF"/>
+    <path d="M 748.39 651.40 L 772.49 695.13 L 772.28 698.97 L 769.51 702.39 L 759.91 703.03 L 752.23 703.03 L 748.17 701.11 L 734.09 675.29 L 734.73 671.24 L 748.17 651.61 Z" fill="#FFFFFF"/>
+    <path d="M 762.68 597.00 L 766.73 597.64 L 768.44 600.41 L 768.01 636.47 L 765.88 638.17 L 763.75 638.39 L 755.85 633.91 L 731.53 670.39 L 723.64 678.49 L 715.53 681.48 L 692.71 681.69 L 689.72 684.04 L 681.61 698.97 L 678.84 702.17 L 676.92 703.03 L 666.89 703.03 L 660.71 703.03 L 658.57 702.17 L 656.23 699.61 L 655.59 695.56 L 657.29 691.08 L 670.95 667.61 L 678.84 660.79 L 686.09 657.59 L 689.93 656.73 L 711.05 656.52 L 713.83 655.45 L 737.72 619.83 L 730.47 614.49 L 730.89 610.65 L 762.47 597.21 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

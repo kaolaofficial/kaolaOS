@@ -1,0 +1,11 @@
+id: us.zoom.Zoom
+name: Zoom Workplace
+summary_vi: Nền tảng họp trực tuyến, đào tạo và chia sẻ màn hình phổ biến nhất cho doanh nghiệp & cơ quan.
+category: communication
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "us.zoom.Zoom"
