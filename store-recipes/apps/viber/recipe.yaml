@@ -1,0 +1,11 @@
+id: com.viber.Viber
+name: Viber Desktop
+summary_vi: Ứng dụng nhắn tin & gọi thoại/video miễn phí phổ biến cho văn phòng và doanh nghiệp, đồng bộ tin nhắn tức thì với điện thoại.
+category: communication
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.viber.Viber"
