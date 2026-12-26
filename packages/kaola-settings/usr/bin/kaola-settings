@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """
 Kaola Settings Native Desktop Launcher (GTK3 + WebKit2GTK)
+Includes real local backend for Personalization and Kaola Update (APT + Unattended Upgrades).
 """
 import functools
 import http.server
 import json
 import os
 os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
+import re
 import socketserver
 import subprocess
 import threading
+from datetime import datetime
 from pathlib import Path
 
 import gi
@@ -18,27 +21,227 @@ gi.require_version("WebKit2", "4.1")
 from gi.repository import Gtk, WebKit2  # noqa: E402
 
 DIST_DIR = Path("/usr/share/kaola-settings/dist")
+STATE_DIR = Path.home() / ".local/share/kaola-update"
+LAST_CHECK_FILE = STATE_DIR / "last_check.json"
+KAOLA_LIST_FILE = Path("/etc/apt/sources.list.d/kaolaos.list")
+AUTO_UPGRADE_FILE = Path("/etc/apt/apt.conf.d/20auto-upgrades")
+DEFAULT_REPO_URL = "https://repo.kaola.vn"
+
+
+def read_os_version() -> str:
+    os_release = Path("/etc/os-release")
+    if os_release.exists():
+        for line in os_release.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if line.startswith("PRETTY_NAME="):
+                return line.split("=", 1)[1].strip().strip('"')
+    return "KaolaOS (Debian 12 Bookworm)"
+
+
+def read_repo_url() -> str:
+    if KAOLA_LIST_FILE.exists():
+        for line in KAOLA_LIST_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith("deb "):
+                parts = line.split()
+                for p in parts[1:]:
+                    if p.startswith("http://") or p.startswith("https://"):
+                        return p
+    return DEFAULT_REPO_URL
+
+
+def read_auto_update() -> bool:
+    if AUTO_UPGRADE_FILE.exists():
+        content = AUTO_UPGRADE_FILE.read_text(encoding="utf-8", errors="ignore")
+        return 'Unattended-Upgrade "1"' in content
+    return False
+
+
+def read_last_check() -> dict:
+    if LAST_CHECK_FILE.exists():
+        try:
+            return json.loads(LAST_CHECK_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"checkedAt": None, "packages": []}
+
+
+def save_last_check(packages: list[dict]) -> str:
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%H:%M %d/%m/%Y")
+    LAST_CHECK_FILE.write_text(
+        json.dumps({"checkedAt": ts, "packages": packages}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return ts
+
+
+def parse_upgradable(output: str) -> list[dict]:
+    """Parse `apt list --upgradable` output into structured package entries."""
+    pkgs = []
+    # Example: kaola-chat/bookworm 0.2.0 amd64 [upgradable from: 0.1.0]
+    pattern = re.compile(
+        r"^([^/\s]+)/([^\s]+)\s+([^\s]+)\s+([^\s]+)\s+\[upgradable from:\s+([^\]]+)\]"
+    )
+    for line in output.splitlines():
+        m = pattern.match(line.strip())
+        if m:
+            name, suite, new_ver, arch, cur_ver = m.groups()
+            pkgs.append(
+                {
+                    "name": name,
+                    "suite": suite,
+                    "currentVersion": cur_ver,
+                    "newVersion": new_ver,
+                    "arch": arch,
+                    "isKaola": name.startswith("kaola-"),
+                }
+            )
+    # Sort Kaola ecosystem packages first
+    pkgs.sort(key=lambda x: (not x["isKaola"], x["name"]))
+    return pkgs
+
+
+def run_privileged(cmd: list[str], timeout: int = 300) -> tuple[bool, str]:
+    prefix = [] if os.geteuid() == 0 else ["pkexec"]
+    try:
+        res = subprocess.run(
+            prefix + cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        out = (res.stdout or "") + ("\n" + res.stderr if res.stderr else "")
+        return res.returncode == 0, out.strip()
+    except subprocess.TimeoutExpired:
+        return False, "Quá thời gian chờ lệnh hệ thống (timeout)."
+    except Exception as exc:
+        return False, str(exc)
 
 
 class KaolaSettingsHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def _send_json(self, code: int, data: dict):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0:
+            return {}
+        return json.loads(self.rfile.read(length).decode("utf-8"))
+
+    def do_GET(self):
+        if self.path == "/api/update/status":
+            last = read_last_check()
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "osVersion": read_os_version(),
+                    "repoUrl": read_repo_url(),
+                    "autoUpdate": read_auto_update(),
+                    "checkedAt": last.get("checkedAt"),
+                    "packages": last.get("packages", []),
+                },
+            )
+            return
+        super().do_GET()
+
     def do_POST(self):
         if self.path == "/api/settings/layout":
-            length = int(self.headers.get("Content-Length", "0"))
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            payload = self._read_json()
             layout = payload.get("layout", "win11")
             theme = payload.get("theme", "light")
             wp = payload.get("wallpaper", "auto-24h")
             subprocess.run(["/usr/bin/kaola-layout-apply", layout, theme, wp], check=False)
-            body = json.dumps({"ok": True}).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+            self._send_json(200, {"ok": True})
             return
+
+        if self.path == "/api/update/check":
+            ok, out = run_privileged(["apt-get", "update"], timeout=120)
+            if not ok:
+                self._send_json(200, {"ok": False, "error": out or "Không thể kết nối kho cập nhật."})
+                return
+            res = subprocess.run(
+                ["apt", "list", "--upgradable"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            pkgs = parse_upgradable(res.stdout or "")
+            ts = save_last_check(pkgs)
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "checkedAt": ts,
+                    "packages": pkgs,
+                    "log": out,
+                },
+            )
+            return
+
+        if self.path == "/api/update/upgrade":
+            ok, out = run_privileged(
+                [
+                    "env",
+                    "DEBIAN_FRONTEND=noninteractive",
+                    "apt-get",
+                    "upgrade",
+                    "-y",
+                    "-o",
+                    "Dpkg::Options::=--force-confdef",
+                    "-o",
+                    "Dpkg::Options::=--force-confold",
+                ],
+                timeout=600,
+            )
+            if ok:
+                save_last_check([])
+            self._send_json(200, {"ok": ok, "log": out})
+            return
+
+        if self.path == "/api/update/config":
+            payload = self._read_json()
+            repo_url = (payload.get("repoUrl") or "").strip().rstrip("/")
+            auto_update = bool(payload.get("autoUpdate", False))
+
+            script_lines = ["set -e"]
+            if repo_url and (repo_url.startswith("http://") or repo_url.startswith("https://")):
+                # Use signed-by keyring when present; fallback to trusted=yes for local HTTP LAN test mirrors
+                opts = (
+                    "[signed-by=/usr/share/keyrings/kaolaos.gpg]"
+                    if Path("/usr/share/keyrings/kaolaos.gpg").exists() and repo_url.startswith("https://")
+                    else "[trusted=yes]"
+                )
+                line = f"deb {opts} {repo_url} bookworm main"
+                script_lines.append(f"printf '%s\\n' '{line}' > /etc/apt/sources.list.d/kaolaos.list")
+
+            val = "1" if auto_update else "0"
+            script_lines.append(
+                f"printf 'APT::Periodic::Update-Package-Lists \"{val}\";\\n"
+                f"APT::Periodic::Unattended-Upgrade \"{val}\";\\n' "
+                f"> /etc/apt/apt.conf.d/20auto-upgrades"
+            )
+            ok, out = run_privileged(["bash", "-c", "\n".join(script_lines)], timeout=60)
+            self._send_json(
+                200,
+                {
+                    "ok": ok,
+                    "repoUrl": read_repo_url(),
+                    "autoUpdate": read_auto_update(),
+                    "log": out,
+                },
+            )
+            return
+
         self.send_error(404)
 
 

@@ -1,10 +1,10 @@
-# Hạ tầng Máy chủ Kho gói KaolaOS (`repo.kaolaos.vn`)
+# Hạ tầng Máy chủ Kho gói KaolaOS (`https://repo.kaola.vn`)
 
 Thư mục này chứa bộ **Docker Compose** để triển khai máy chủ kho gói APT chính thức của KaolaOS tại Việt Nam (và cũng dùng nguyên bộ này để triển khai **Mirror nội bộ On-Premise cho cơ quan Nhà nước B2G**).
 
 ## Kiến trúc
 - **`aptly`:** Quản lý kho gói `.deb` (`kaola-main`), tạo snapshot theo từng phiên bản và tự động ký số **GPG** cho tệp mục lục `Packages.gz` & `InRelease`.
-- **`nginx`:** Phục vụ kho gói tĩnh tốc độ cao qua HTTPS (`https://repo.kaolaos.vn/apt/`).
+- **`nginx`:** Phục vụ kho gói tĩnh tốc độ cao qua Cloudflare CDN (`https://repo.kaola.vn`), tự động không cache `/dists/` và cache mạnh `/pool/`.
 
 ## Triển khai nhanh trên máy chủ Linux (3 bước)
 ```bash

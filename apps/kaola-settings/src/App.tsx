@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bell,
   Bluetooth,
@@ -8,6 +8,7 @@ import {
   Clock,
   Cloud,
   Cpu,
+  Download,
   Globe,
   HardDrive,
   Home,
@@ -24,6 +25,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Server,
   Share2,
   Shield,
   ShieldCheck,
@@ -43,7 +45,17 @@ type SectionId =
   | 'apps'
   | 'accounts'
   | 'language'
-  | 'security';
+  | 'security'
+  | 'update';
+
+type UpgradablePkg = {
+  name: string;
+  suite: string;
+  currentVersion: string;
+  newVersion: string;
+  arch: string;
+  isKaola: boolean;
+};
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: React.ReactNode }[] = [
   { id: 'home', label: 'Trang chủ', icon: <Home size={18} /> },
@@ -54,7 +66,8 @@ const NAV_ITEMS: { id: SectionId; label: string; icon: React.ReactNode }[] = [
   { id: 'apps', label: 'Ứng dụng', icon: <LayoutGrid size={18} /> },
   { id: 'accounts', label: 'Tài khoản Kaola ID', icon: <User size={18} /> },
   { id: 'language', label: 'Thời gian & Ngôn ngữ', icon: <Clock size={18} /> },
-  { id: 'security', label: 'Bảo mật & Cập nhật', icon: <ShieldCheck size={18} /> },
+  { id: 'security', label: 'Bảo mật & Riêng tư', icon: <ShieldCheck size={18} /> },
+  { id: 'update', label: 'Cập nhật KaolaOS', icon: <RefreshCw size={18} /> },
 ];
 
 const WALLPAPERS = [
@@ -85,6 +98,97 @@ export default function App() {
   const [firewallOn, setFirewallOn] = useState(true);
   const [mdmB2g, setMdmB2g] = useState(false);
   const [kaolaMode, setKaolaMode] = useState<'offline' | 'cloud' | 'onprem'>('cloud');
+
+  // Kaola Update states
+  const [osVersion, setOsVersion] = useState('KaolaOS 0.8-Alpha (Debian 12 Bookworm)');
+  const [repoUrl, setRepoUrl] = useState('https://repo.kaola.vn');
+  const [autoUpdate, setAutoUpdate] = useState(true);
+  const [lastChecked, setLastChecked] = useState<string | null>(null);
+  const [upgradablePkgs, setUpgradablePkgs] = useState<UpgradablePkg[]>([]);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [updateLog, setUpdateLog] = useState<string>('');
+
+  useEffect(() => {
+    fetch('/api/update/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !data.ok) return;
+        if (data.osVersion) setOsVersion(data.osVersion);
+        if (data.repoUrl) setRepoUrl(data.repoUrl);
+        if (typeof data.autoUpdate === 'boolean') setAutoUpdate(data.autoUpdate);
+        if (data.checkedAt) setLastChecked(data.checkedAt);
+        if (Array.isArray(data.packages)) setUpgradablePkgs(data.packages);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleCheckUpdates = async () => {
+    setCheckingUpdate(true);
+    setUpdateLog('');
+    try {
+      const res = await fetch('/api/update/check', { method: 'POST' });
+      const data = await res.json();
+      if (!data.ok) {
+        setUpdateLog(data.error || 'Không thể kiểm tra cập nhật.');
+        notify('Không thể kết nối kho cập nhật — xem chi tiết nhật ký bên dưới.');
+      } else {
+        setLastChecked(data.checkedAt || null);
+        setUpgradablePkgs(data.packages || []);
+        setUpdateLog(data.log || '');
+        if ((data.packages || []).length > 0) {
+          notify(`Tìm thấy ${data.packages.length} gói cập nhật mới cho KaolaOS!`);
+        } else {
+          notify('KaolaOS của bạn đã ở phiên bản mới nhất.');
+        }
+      }
+    } catch {
+      notify('Chế độ xem trước: Kết nối backend APT chỉ chạy trực tiếp trên KaolaOS.');
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
+  const handleInstallUpdates = async () => {
+    setInstallingUpdate(true);
+    setUpdateLog('Đang tải và cài đặt các bản cập nhật qua APT...');
+    try {
+      const res = await fetch('/api/update/upgrade', { method: 'POST' });
+      const data = await res.json();
+      setUpdateLog(data.log || '');
+      if (data.ok) {
+        setUpgradablePkgs([]);
+        notify('Đã cập nhật KaolaOS thành công!');
+      } else {
+        notify('Quá trình cập nhật gặp lỗi — vui lòng xem nhật ký bên dưới.');
+      }
+    } catch {
+      notify('Không thể gọi trình cài đặt APT trong chế độ xem trước.');
+    } finally {
+      setInstallingUpdate(false);
+    }
+  };
+
+  const handleSaveUpdateConfig = async (nextAuto = autoUpdate, nextRepo = repoUrl) => {
+    try {
+      const res = await fetch('/api/update/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repoUrl: nextRepo, autoUpdate: nextAuto }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (data.repoUrl) setRepoUrl(data.repoUrl);
+        if (typeof data.autoUpdate === 'boolean') setAutoUpdate(data.autoUpdate);
+        notify('Đã lưu cấu hình kho cập nhật KaolaOS.');
+      } else {
+        setUpdateLog(data.log || '');
+        notify('Chưa lưu được cấu hình (cần xác thực quyền quản trị).');
+      }
+    } catch {
+      notify('Đã lưu tạm cấu hình (chế độ xem trước).');
+    }
+  };
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -720,16 +824,183 @@ export default function App() {
                     <span className="row-icon"><Lock size={20} /></span>
                     <div>
                       <div className="row-title">Cập nhật KaolaOS & Hồ sơ SBOM</div>
-                      <div className="row-desc">Kho Mirror Việt Nam (repo.kaolaos.vn) · Phiên bản 0.6 Alpha</div>
+                      <div className="row-desc">Kho Mirror Việt Nam ({repoUrl}) · {osVersion}</div>
                     </div>
                   </div>
                   <button
                     className="btn-kaola"
-                    onClick={() => notify('Hệ thống KaolaOS của bạn đã ở phiên bản mới nhất!')}
+                    onClick={() => setSection('update')}
                   >
-                    Kiểm tra cập nhật
+                    Mở Kaola Update
                   </button>
                 </div>
+              </div>
+            </>
+          )}
+
+          {section === 'update' && (
+            <>
+              <h1 className="page-title">Cập nhật KaolaOS</h1>
+              <div className="card-stack">
+                <div className="setting-row">
+                  <div className="row-left">
+                    <span className="row-icon">
+                      {upgradablePkgs.length > 0 ? (
+                        <Download size={22} color="#20498B" />
+                      ) : (
+                        <CheckCircle2 size={22} color="#16a34a" />
+                      )}
+                    </span>
+                    <div>
+                      <div className="row-title">
+                        {checkingUpdate
+                          ? 'Đang kiểm tra bản cập nhật từ kho KaolaOS...'
+                          : installingUpdate
+                            ? 'Đang tải và cài đặt bản cập nhật...'
+                            : upgradablePkgs.length > 0
+                              ? `Có ${upgradablePkgs.length} bản cập nhật sẵn sàng cài đặt`
+                              : 'Hệ thống KaolaOS đang ở phiên bản mới nhất'}
+                      </div>
+                      <div className="row-desc">
+                        {osVersion}
+                        {lastChecked ? ` · Kiểm tra lần cuối: ${lastChecked}` : ' · Chưa kiểm tra trong phiên này'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="row-right" style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      className="btn-kaola"
+                      disabled={checkingUpdate || installingUpdate}
+                      onClick={handleCheckUpdates}
+                    >
+                      {checkingUpdate ? 'Đang kiểm tra...' : 'Kiểm tra cập nhật'}
+                    </button>
+                    {upgradablePkgs.length > 0 && (
+                      <button
+                        className="btn-kaola"
+                        style={{ backgroundColor: '#16a34a' }}
+                        disabled={checkingUpdate || installingUpdate}
+                        onClick={handleInstallUpdates}
+                      >
+                        {installingUpdate ? 'Đang cài đặt...' : 'Cập nhật ngay'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {upgradablePkgs.length > 0 && (
+                  <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+                    <div className="row-title">Danh sách gói có phiên bản mới ({upgradablePkgs.length})</div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto' }}>
+                      {upgradablePkgs.map((pkg) => (
+                        <div
+                          key={pkg.name}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            padding: '8px 12px',
+                            borderRadius: 8,
+                            background: pkg.isKaola ? 'rgba(32, 73, 139, 0.08)' : 'rgba(0,0,0,0.03)',
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <strong>{pkg.name}</strong>
+                            {pkg.isKaola && (
+                              <span
+                                style={{
+                                  fontSize: 11,
+                                  padding: '2px 8px',
+                                  borderRadius: 999,
+                                  background: '#20498B',
+                                  color: '#fff',
+                                  fontWeight: 600,
+                                }}
+                              >
+                                Kaola Official
+                              </span>
+                            )}
+                          </div>
+                          <div style={{ fontSize: 12, opacity: 0.8 }}>
+                            {pkg.currentVersion} → <strong>{pkg.newVersion}</strong>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="setting-row">
+                  <div className="row-left">
+                    <span className="row-icon"><RefreshCw size={20} color="#20498B" /></span>
+                    <div>
+                      <div className="row-title">Tự động cập nhật nền (Unattended Upgrades)</div>
+                      <div className="row-desc">Tự động kiểm tra và cài đặt bản vá bảo mật & gói Kaola mới mỗi ngày</div>
+                    </div>
+                  </div>
+                  <button
+                    className={`switch ${autoUpdate ? 'on' : ''}`}
+                    onClick={() => {
+                      const next = !autoUpdate;
+                      setAutoUpdate(next);
+                      handleSaveUpdateConfig(next, repoUrl);
+                    }}
+                  />
+                </div>
+
+                <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+                  <div className="row-left">
+                    <span className="row-icon"><Server size={20} color="#20498B" /></span>
+                    <div>
+                      <div className="row-title">Máy chủ kho cập nhật (APT Repo / Mirror nội bộ B2G & LAN)</div>
+                      <div className="row-desc">
+                        Mặc định dùng https://repo.kaola.vn hoặc trỏ về địa chỉ Mirror nội bộ cơ quan / LAN
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <input
+                      type="text"
+                      value={repoUrl}
+                      onChange={(e) => setRepoUrl(e.target.value)}
+                      placeholder="https://repo.kaola.vn"
+                      style={{
+                        flex: 1,
+                        padding: '8px 12px',
+                        borderRadius: 8,
+                        border: '1px solid #cbd5e1',
+                        fontSize: 13,
+                      }}
+                    />
+                    <button
+                      className="btn-kaola"
+                      onClick={() => handleSaveUpdateConfig(autoUpdate, repoUrl)}
+                    >
+                      Lưu nguồn kho
+                    </button>
+                  </div>
+                </div>
+
+                {updateLog && (
+                  <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+                    <div className="row-title">Nhật ký cập nhật (APT Log)</div>
+                    <pre
+                      style={{
+                        margin: 0,
+                        padding: 10,
+                        borderRadius: 8,
+                        background: '#0f172a',
+                        color: '#e2e8f0',
+                        fontSize: 11.5,
+                        maxHeight: 180,
+                        overflow: 'auto',
+                        whiteSpace: 'pre-wrap',
+                      }}
+                    >
+                      {updateLog}
+                    </pre>
+                  </div>
+                )}
               </div>
             </>
           )}

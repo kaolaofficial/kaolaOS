@@ -158,6 +158,13 @@ if [ -f /etc/default/grub ]; then
     grep -q '^GRUB_TIMEOUT_STYLE=' /etc/default/grub || echo 'GRUB_TIMEOUT_STYLE=hidden' >> /etc/default/grub
 fi
 
+# Kích hoạt dịch vụ tối ưu pin & nhiệt độ (TLP + Intel thermald + mbpfan cho MacBook)
+systemctl enable tlp.service 2>/dev/null || true
+systemctl enable thermald.service 2>/dev/null || true
+systemctl enable mbpfan.service 2>/dev/null || true
+systemctl mask power-profiles-daemon.service 2>/dev/null || true
+systemctl mask systemd-rfkill.service systemd-rfkill.socket 2>/dev/null || true
+
 if command -v glib-compile-schemas >/dev/null 2>&1; then
     glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
 fi
