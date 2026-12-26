@@ -62,7 +62,7 @@ curl
 rclone
 unattended-upgrades
 
-# 6. Tiện ích văn phòng & Đa phương tiện thiết yếu (Kaola Office cài qua hook + gói kaola-office)
+# 6. Tiện ích văn phòng & Đa phương tiện thiết yếu (Kaola Office 3.0 Rust cài qua repo.kaola.vn)
 firefox-esr
 firefox-esr-l10n-vi
 thunderbird

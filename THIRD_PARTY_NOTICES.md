@@ -37,11 +37,9 @@ redistribution licenses are preserved verbatim under `/usr/share/doc/*/copyright
 
 - **Kaola Store, Kaola Welcome, Kaola Files, Kaola Settings**: Original KaolaOS
   applications in this repository (MIT License).
-- **Kaola Chat Desktop & Kaola Drive Desktop**: Authored by Kaola Official;
-  distributed as optional `.deb` packages via Kaola APT Repository.
-- **Kaola Office**: Customization overlay for ONLYOFFICE Desktop Editors
-  (AGPL-3.0). When distributing modified builds, full AGPL-3.0 compliance or an
-  appropriate upstream commercial OEM license from Ascensio System SIA applies.
+- **Kaola Chat Desktop, Kaola Drive Desktop & Kaola Office 3.0 (Rust + Tauri v2)**:
+  Authored independently by Kaola Official (zero ONLYOFFICE dependency);
+  distributed as `.deb` packages via `https://repo.kaola.vn`.
 
 ## 5. Software Bill of Materials (SBOM)
 

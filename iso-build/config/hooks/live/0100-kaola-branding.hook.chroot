@@ -110,17 +110,11 @@ if command -v flatpak >/dev/null 2>&1; then
     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
 fi
 
-# Cài đặt lõi ONLYOFFICE Desktop Editors (AGPL v3) cho Kaola Office Offline Native và áp lớp rebrand Kaola
-echo "[KaolaOS Hook] Installing Kaola Office native runtime (ONLYOFFICE AGPL v3 + Kaola Overlay)..."
-if curl -fsSL -o /tmp/onlyoffice-desktopeditors.deb "https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors_amd64.deb"; then
-    apt-get update -qq
-    apt-get install -y -qq /tmp/onlyoffice-desktopeditors.deb || apt-get -f install -y -qq
-    rm -f /tmp/onlyoffice-desktopeditors.deb
-    if [ -d /opt/onlyoffice/desktopeditors ] && [ -d /usr/share/kaola-office/overlay ]; then
-        cp -rf /usr/share/kaola-office/overlay/* /opt/onlyoffice/desktopeditors/ || true
-    fi
-    # Ẩn shortcut ONLYOFFICE gốc để người dùng chỉ thấy Kaola Office thống nhất
-    rm -f /usr/share/applications/onlyoffice-desktopeditors.desktop || true
+# Tích hợp sẵn kho cập nhật chính thức KaolaOS (https://repo.kaola.vn) để hỗ trợ nâng cấp 1 chạm
+echo "[KaolaOS Hook] Configuring official KaolaOS APT Repository (https://repo.kaola.vn)..."
+mkdir -p /usr/share/keyrings /etc/apt/sources.list.d
+if curl -fsSL -o /usr/share/keyrings/kaolaos-archive-keyring.gpg "https://repo.kaola.vn/kaolaos-archive-keyring.gpg"; then
+    echo "deb [signed-by=/usr/share/keyrings/kaolaos-archive-keyring.gpg] https://repo.kaola.vn/apt bookworm main" > /etc/apt/sources.list.d/kaolaos.list
 fi
 
 # Đặt Kaola Files làm trình quản lý tệp mặc định (Win+E & mở thư mục)

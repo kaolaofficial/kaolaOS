@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaolaOS Official Repository — repo.kaola.vn</title>
+  <style>
+    :root { --kaola: #20498B; --bg: #f4f6fa; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card {
+      background: var(--card); max-width: 680px; width: 100%; border-radius: 16px;
+      padding: 36px; box-shadow: 0 12px 36px rgba(32, 73, 139, 0.10); border: 1px solid #e2e8f0;
+    }
+    .header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .badge-icon {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--kaola); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px;
+    }
+    h1 { font-size: 22px; font-weight: 700; color: var(--kaola); }
+    .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: #e0ecff; color: var(--kaola);
+    }
+    .pill.ok { background: #dcfce7; color: #15803d; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px;
+      font-size: 12.5px; line-height: 1.6; overflow-x: auto; margin: 12px 0 20px;
+    }
+    .footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: var(--muted);
+    }
+    a { color: var(--kaola); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="badge-icon">K</div>
+      <div>
+        <h1>KaolaOS Official APT Repository</h1>
+        <div class="sub">Kho cập nhật phần mềm &amp; bản vá bảo mật chính thức cho KaolaOS</div>
+      </div>
+    </div>
+
+    <div class="pills">
+      <span class="pill ok">● Online</span>
+      <span class="pill">Debian 12 Bookworm</span>
+      <span class="pill">GPG 4096-bit Signed</span>
+      <span class="pill">Zero Telemetry</span>
+    </div>
+
+    <p style="font-size: 14px; line-height: 1.6;">
+      Máy chủ này phục vụ cập nhật tự động cho hệ điều hành <strong>KaolaOS</strong> và hệ sinh thái ứng dụng Kaola.
+      Để kết nối máy KaolaOS / Debian 12 vào kho chính thức, chạy lệnh sau:
+    </p>
+
+    <pre>curl -fsSL https://repo.kaola.vn/kaolaos-archive-keyring.gpg | sudo tee /usr/share/keyrings/kaolaos-archive-keyring.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/kaolaos-archive-keyring.gpg] https://repo.kaola.vn/apt bookworm main" | sudo tee /etc/apt/sources.list.d/kaolaos.list
+sudo apt update &amp;&amp; sudo apt upgrade -y</pre>
+
+    <div class="footer">
+      <span><a href="/kaolaos-archive-keyring.gpg">Tải khóa GPG công khai (.gpg)</a></span>
+      <span><a href="https://os.kaola.vn">os.kaola.vn</a> · <a href="https://github.com/kaolaofficial/kaolaOS">GitHub</a></span>
+    </div>
+  </main>
+</body>
+</html>
