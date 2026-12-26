@@ -35,7 +35,7 @@ find /root/kaolaos-build -type f \( \
     -name '*.sh' -o -name 'rules' -o -name 'postinst' -o -name 'control' \
     -o -name 'changelog' -o -name 'install' -o -name '*.chroot' -o -name '*.conf' \
     -o -name '.hidden' -o -name '*.rules' -o -name '*.module' -o -name '*.toml' \
-    -o -name '*.service' -o -name '*.override' -o -name '*.desktop' \
+    -o -name '*.service' -o -name '*.override' -o -name '*.desktop' -o -name '*.desc' \
     -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \
 \) -exec sed -i 's/\r$//' {} +
 find /root/kaolaos-build -type f \( -name '*.sh' -o -name '*.hook.chroot' -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \) -exec chmod 755 {} +

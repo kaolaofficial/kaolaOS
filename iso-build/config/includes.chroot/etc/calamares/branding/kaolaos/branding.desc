@@ -1,0 +1,34 @@
+---
+componentName: kaolaos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+
+strings:
+    productName:         KaolaOS
+    shortProductName:    KaolaOS
+    version:             0.8 Alpha
+    shortVersion:        0.8
+    versionedName:       KaolaOS 0.8 Alpha
+    shortVersionedName:  KaolaOS 0.8
+    bootloaderEntryName: KaolaOS
+    productUrl:          https://kaolaos.vn
+    supportUrl:          https://kaolaos.vn/support
+    knownIssuesUrl:      https://github.com/kaolaos/kaolaOS/issues
+    releaseNotesUrl:     https://kaolaos.vn
+
+images:
+    productLogo:         "/usr/share/kaola/kaola-logo.svg"
+    productIcon:         "/usr/share/kaola/kaola-logo.svg"
+    productWelcome:      "/usr/share/kaola/kaola-logo.svg"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   sidebarBackground:    "#1e293b"
+   sidebarText:          "#f8fafc"
+   sidebarTextSelect:    "#ffffff"
+   sidebarTextHighlight: "#20498B"

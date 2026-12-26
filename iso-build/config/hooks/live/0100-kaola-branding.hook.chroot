@@ -12,12 +12,12 @@ update-locale LANG=vi_VN || echo "LANG=vi_VN" > /etc/default/locale
 echo "Asia/Ho_Chi_Minh" > /etc/timezone
 ln -sf /usr/share/zoneinfo/Asia/Ho_Chi_Minh /etc/localtime
 
-echo "[KaolaOS Hook] Applying KaolaOS 0.7 Alpha OS Branding..."
+echo "[KaolaOS Hook] Applying KaolaOS 0.8 Alpha OS Branding..."
 cat << 'EOF' > /etc/os-release
-PRETTY_NAME="KaolaOS 0.7 Alpha"
+PRETTY_NAME="KaolaOS 0.8 Alpha"
 NAME="KaolaOS"
-VERSION_ID="0.7"
-VERSION="0.7 (Alpha)"
+VERSION_ID="0.8"
+VERSION="0.8 (Alpha)"
 VERSION_CODENAME=bookworm
 ID=kaolaos
 ID_LIKE=debian
@@ -26,7 +26,7 @@ SUPPORT_URL="https://kaolaos.vn/support"
 BUG_REPORT_URL="https://github.com/kaolaos/kaolaOS/issues"
 EOF
 cp /etc/os-release /usr/lib/os-release || true
-echo "KaolaOS 0.7 Alpha \n \l" > /etc/issue
+echo "KaolaOS 0.8 Alpha \n \l" > /etc/issue
 
 echo "[KaolaOS Hook] Installing Authentic Windows 11 Theme (Fluent-teal) & Win11 Icon Theme..."
 export DEBIAN_FRONTEND=noninteractive
@@ -81,6 +81,14 @@ chmod 755 /usr/bin/kaola-init-folders || true
 git clone --depth=1 https://github.com/yeyushengfan258/Win11-icon-theme.git /tmp/kaola-themes/win11-icons
 (cd /tmp/kaola-themes/win11-icons && ./install.sh -d /usr/share/icons -t default) || true
 
+# Kế thừa Papirus làm fallback để KHÔNG BAO GIỜ bị mất icon trong Start Menu + cập nhật icon cache
+for idx in /usr/share/icons/Win11/index.theme /usr/share/icons/Win11-dark/index.theme; do
+    if [ -f "$idx" ]; then
+        sed -i 's/^Inherits=.*/Inherits=Papirus,Adwaita,hicolor/' "$idx" || true
+        gtk-update-icon-cache -f "$(dirname "$idx")" || true
+    fi
+done
+
 rm -rf /tmp/kaola-themes
 apt-get purge -y -qq git sassc || true
 apt-get autoremove -y -qq || true
@@ -134,7 +142,7 @@ fi
 cat << 'EOF' > /etc/skel/Desktop/install-kaolaos.desktop
 [Desktop Entry]
 Type=Application
-Name=Cài đặt KaolaOS
+Name=Cài KaolaOS lên ổ cứng
 Comment=Cài đặt KaolaOS lên ổ cứng (Hỗ trợ Dual-boot & Btrfs)
 Exec=pkexec calamares
 Icon=/usr/share/kaola/kaola-logo.svg
@@ -142,6 +150,13 @@ Terminal=false
 Categories=System;
 EOF
 chmod 755 /etc/skel/Desktop/install-kaolaos.desktop
+cp /etc/skel/Desktop/install-kaolaos.desktop /usr/share/applications/install-kaolaos.desktop
+
+# Cấu hình GRUB khởi động thẳng không chờ 5 giây (vẫn cho bấm Shift/Esc để mở menu khi cần)
+if [ -f /etc/default/grub ]; then
+    sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' /etc/default/grub || true
+    grep -q '^GRUB_TIMEOUT_STYLE=' /etc/default/grub || echo 'GRUB_TIMEOUT_STYLE=hidden' >> /etc/default/grub
+fi
 
 if command -v glib-compile-schemas >/dev/null 2>&1; then
     glib-compile-schemas /usr/share/glib-2.0/schemas/ || true

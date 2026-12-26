@@ -1,4 +1,6 @@
 usr/share/glib-2.0/schemas/99-kaola-windows-ux.gschema.override /usr/share/glib-2.0/schemas/
 usr/share/kaola/kaola-logo.svg /usr/share/kaola/
+usr/share/kaola/kaola-store.svg /usr/share/kaola/
+usr/share/kaola/kaola-welcome.svg /usr/share/kaola/
 usr/share/kaola/wallpapers /usr/share/kaola/
 usr/share/gnome-background-properties/kaolaos-wallpapers.xml /usr/share/gnome-background-properties/

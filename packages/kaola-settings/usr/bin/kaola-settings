@@ -6,6 +6,7 @@ import functools
 import http.server
 import json
 import os
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 import socketserver
 import subprocess
 import threading

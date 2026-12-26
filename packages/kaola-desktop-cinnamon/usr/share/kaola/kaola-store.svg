@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E64BC"/>
+      <stop offset="55%" stop-color="#20498B"/>
+      <stop offset="100%" stop-color="#153263"/>
+    </linearGradient>
+    <linearGradient id="handleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#20498B"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shopping bag handle -->
+  <path d="M22 20 V15 C22 9.5 26.5 6 32 6 C37.5 6 42 9.5 42 15 V20"
+        fill="none" stroke="url(#handleGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bag body -->
+  <rect x="8" y="18" width="48" height="40" rx="9" ry="9" fill="url(#bagGrad)"/>
+
+  <!-- Subtle top sheen -->
+  <path d="M17 18 H47 C52 18 56 22 56 27 V29 H8 V27 C8 22 12 18 17 18 Z" fill="url(#glossGrad)"/>
+
+  <!-- Handle anchor dots -->
+  <circle cx="22" cy="23.5" r="2.2" fill="#93C5FD"/>
+  <circle cx="42" cy="23.5" r="2.2" fill="#93C5FD"/>
+
+  <!-- 2x2 App Store Grid Emblem -->
+  <rect x="20" y="30" width="10.5" height="10.5" rx="2.6" fill="#FFFFFF"/>
+  <rect x="33.5" y="30" width="10.5" height="10.5" rx="2.6" fill="#38BDF8"/>
+  <rect x="20" y="43.5" width="10.5" height="10.5" rx="2.6" fill="#DBEAFE"/>
+  <rect x="33.5" y="43.5" width="10.5" height="10.5" rx="2.6" fill="#FFFFFF"/>
+</svg>

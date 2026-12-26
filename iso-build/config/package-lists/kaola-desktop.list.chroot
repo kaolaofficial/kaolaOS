@@ -41,9 +41,13 @@ apparmor-utils
 ufw
 ntfs-3g
 
-# 4. Installer (Calamares)
+# 4. Installer (Calamares) & Bootloader (UEFI + Dual-boot)
 calamares
 calamares-settings-debian
+grub-efi-amd64
+grub-efi-amd64-bin
+efibootmgr
+os-prober
 
 # 5. App Store Backends (Flatpak + APT + Cloud Mount)
 flatpak

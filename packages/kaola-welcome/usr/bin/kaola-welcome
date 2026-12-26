@@ -7,6 +7,7 @@ import functools
 import http.server
 import json
 import os
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 import socketserver
 import subprocess
 import sys
@@ -26,12 +27,32 @@ def apply_oobe_config(cfg: dict) -> dict:
     layout = cfg.get("layout", "win11")
     theme = cfg.get("theme", "light")
     wallpaper = cfg.get("wallpaper", "auto-24h")
+    browsers = cfg.get("browsers", [])
+    office = cfg.get("office", "kaola-office")
     vn_utils = cfg.get("vnUtilities", [])
 
     # 1. Áp dụng giao diện Win11 / Win10 / Sáng / Tối & Hình nền trực tiếp lên Cinnamon
     subprocess.run(["/usr/bin/kaola-layout-apply", layout, theme, wallpaper], check=False)
 
-    # 2. Tạo shortcut Zalo PWA nếu người dùng chọn
+    # 2. Cài đặt thật các trình duyệt & bộ văn phòng Flatpak người dùng đã chọn
+    flatpak_map = {
+        "google-chrome": "com.google.Chrome",
+        "microsoft-edge": "com.microsoft.Edge",
+        "brave": "com.brave.Browser",
+        "onlyoffice": "org.onlyoffice.desktopeditors",
+    }
+    to_install = [flatpak_map[b] for b in browsers if b in flatpak_map]
+    if office in flatpak_map:
+        to_install.append(flatpak_map[office])
+
+    if to_install:
+        subprocess.Popen(
+            ["flatpak", "install", "-y", "flathub", *to_install],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+    # 3. Tạo shortcut Zalo PWA nếu người dùng chọn
     if "zalo-pwa" in vn_utils:
         apps_dir = Path.home() / ".local/share/applications"
         apps_dir.mkdir(parents=True, exist_ok=True)
@@ -100,7 +121,7 @@ def main():
     win.set_position(Gtk.WindowPosition.CENTER)
     win.connect("destroy", Gtk.main_quit)
 
-    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    icon_path = "/usr/share/kaola/kaola-welcome.svg"
     if os.path.exists(icon_path):
         win.set_icon_from_file(icon_path)
 

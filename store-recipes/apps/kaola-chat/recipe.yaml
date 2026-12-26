@@ -1,0 +1,11 @@
+id: vn.kaola.chat
+name: Kaola Chat
+summary_vi: Ứng dụng nhắn tin nội bộ & trao đổi công việc siêu nhẹ viết bằng Rust + Tauri, đồng bộ Kaola ID và hỗ trợ thông báo native.
+category: communication
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaolaos.vn/apt/pool/main/k/kaola-chat/kaola-chat_0.1.0_amd64.deb"
