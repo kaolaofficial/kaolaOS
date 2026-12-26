@@ -15,6 +15,7 @@ import {
   Lock,
   MessageSquare,
   Package,
+  RefreshCw,
   Search,
   Shield,
   ShieldCheck,
@@ -32,9 +33,11 @@ import {
   executeInstall,
   executeLaunch,
   executeUninstall,
+  fetchRemoteCatalog,
   getInitialMdmPolicy,
   isTauriRuntime,
   loadStoreRecipes,
+  type CatalogSource,
 } from './services/kaolaBridge';
 import type { AppCategory, MdmStorePolicy, StoreRecipe, TrustTier } from './types';
 
@@ -73,7 +76,9 @@ const TIER_LABEL: Record<TrustTier, { label: string; desc: string; icon: React.R
 };
 
 export default function App() {
-  const allRecipes = useMemo(() => loadStoreRecipes(), []);
+  const [allRecipes, setAllRecipes] = useState<StoreRecipe[]>(() => loadStoreRecipes());
+  const [catalogSource, setCatalogSource] = useState<CatalogSource>('bundled');
+  const [syncingCatalog, setSyncingCatalog] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState<AppCategory | 'all'>('all');
   const [selectedTier, setSelectedTier] = useState<TrustTier | 'all'>('all');
@@ -91,14 +96,35 @@ export default function App() {
   const [showContribute, setShowContribute] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    getInitialMdmPolicy().then(setMdmPolicy);
-  }, []);
-
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg((prev) => (prev === msg ? null : prev)), 3600);
   };
+
+  const refreshCatalog = async (notify = false) => {
+    setSyncingCatalog(true);
+    try {
+      const result = await fetchRemoteCatalog();
+      setAllRecipes(result.apps);
+      setCatalogSource(result.source);
+      if (notify) {
+        if (result.source === 'online') {
+          showToast(`Đã đồng bộ kho ứng dụng trực tuyến (${result.apps.length} ứng dụng).`);
+        } else if (result.source === 'cache') {
+          showToast(`Đang dùng bản lưu đệm ngoại tuyến (${result.apps.length} ứng dụng).`);
+        } else {
+          showToast(`Không kết nối được máy chủ kho — đang dùng danh mục tích hợp sẵn.`);
+        }
+      }
+    } finally {
+      setSyncingCatalog(false);
+    }
+  };
+
+  useEffect(() => {
+    getInitialMdmPolicy().then(setMdmPolicy);
+    refreshCatalog(false);
+  }, []);
 
   // Lọc ứng dụng theo chính sách MDM, danh mục, tầng tin cậy và từ khóa
   const visibleRecipes = useMemo(() => {
@@ -279,6 +305,25 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
+            <button
+              className="pill-btn"
+              onClick={() => refreshCatalog(true)}
+              disabled={syncingCatalog}
+              title={
+                catalogSource === 'online'
+                  ? 'Đang đồng bộ trực tuyến từ repo.kaola.vn'
+                  : catalogSource === 'cache'
+                    ? 'Đang dùng bản lưu đệm cục bộ'
+                    : 'Đang dùng danh mục tích hợp sẵn (ngoại tuyến)'
+              }
+            >
+              <RefreshCw size={15} className={syncingCatalog ? 'spin' : ''} />
+              {syncingCatalog
+                ? 'Đang đồng bộ...'
+                : catalogSource === 'online'
+                  ? 'Làm mới kho'
+                  : 'Đồng bộ kho'}
+            </button>
             <button className="pill-btn" onClick={() => setShowContribute(true)}>
               <GitPullRequest size={15} />
               Đóng góp ứng dụng

@@ -8,4 +8,4 @@ license: MIT
 maintainer: "Kaola Official <official@kaolaos.vn>"
 source:
   type: upstream_deb
-  url: "https://repo.kaola.vn/pool/main/k/kaola-chat/kaola-chat_0.1.0_amd64.deb"
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-chat/kaola-chat_0.1.0_amd64.deb"

@@ -652,3 +652,16 @@ body {
     align-items: flex-start;
   }
 }
+
+@keyframes kaola-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: kaola-spin 0.9s linear infinite;
+}

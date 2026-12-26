@@ -1,11 +1,11 @@
 id: vn.kaola.office
-name: Kaola Office
-summary_vi: Bộ soạn thảo văn bản, bảng tính và trình chiếu chuẩn Việt Nam, đồng bộ trực tiếp với Kaola ID & Kaola Drive.
+name: Kaola Office 3.0
+summary_vi: Bộ soạn thảo văn bản (.docx), bảng tính (.xlsx), trình chiếu (.pptx) và PDF 100% độc lập viết bằng Rust + Tauri v2, siêu nhẹ, đồng bộ Kaola ID & Kaola Drive.
 category: office
-format: flatpak
+format: deb
 trust_tier: official
 license: Kaola-Commercial-FreeTier
 maintainer: "Kaola Official <official@kaolaos.vn>"
 source:
-  type: git_build
-  url: "https://repo.kaolaos.vn/flatpak/vn.kaola.office"
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-office/kaola-office_3.0.0_amd64.deb"

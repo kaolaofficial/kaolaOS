@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T14:54:29.545Z",
+  "count": 39,
+  "apps": [
+    {
+      "id": "vn.kaola.printers-vn",
+      "name": "Bộ Driver Máy in Việt Nam",
+      "summary_vi": "Hỗ trợ cắm là chạy cho Canon LBP 2900/6030, HP, Brother, máy in hóa đơn POS và máy scan văn phòng.",
+      "category": "utilities",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "GPL-3.0",
+      "maintainer": "Kaola Hardware Team <hardware@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-printers-vn/kaola-printers-vn_0.1.0_all.deb"
+      },
+      "slug": "kaola-printers-vn"
+    },
+    {
+      "id": "vn.kaola.chat",
+      "name": "Kaola Chat",
+      "summary_vi": "Ứng dụng nhắn tin nội bộ & trao đổi công việc siêu nhẹ viết bằng Rust + Tauri, đồng bộ Kaola ID và hỗ trợ thông báo native.",
+      "category": "communication",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-chat/kaola-chat_0.1.0_amd64.deb"
+      },
+      "slug": "kaola-chat"
+    },
+    {
+      "id": "vn.kaola.crm",
+      "name": "Kaola CRM (Quản lý Khách hàng Offline)",
+      "summary_vi": "Quản lý khách hàng, lịch sử giao dịch, công nợ và nhắc lịch chăm sóc lưu trực tiếp trên máy (tùy chọn đồng bộ Kaola Cloud).",
+      "category": "business",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "Kaola-Offline-Free",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-crm/kaola-crm_1.0.0_amd64.deb"
+      },
+      "slug": "kaola-crm"
+    },
+    {
+      "id": "vn.kaola.drive",
+      "name": "Kaola Drive",
+      "summary_vi": "Ổ đĩa đám mây tích hợp thẳng vào trình quản lý tệp, đồng bộ theo nhu cầu và hỗ trợ triển khai On-Premise cho B2G.",
+      "category": "utilities",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "Kaola-Commercial-FreeTier",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-drive/kaola-drive_1.0.0_amd64.deb"
+      },
+      "slug": "kaola-drive"
+    },
+    {
+      "id": "vn.kaola.office",
+      "name": "Kaola Office 3.0",
+      "summary_vi": "Bộ soạn thảo văn bản (.docx), bảng tính (.xlsx), trình chiếu (.pptx) và PDF 100% độc lập viết bằng Rust + Tauri v2, siêu nhẹ, đồng bộ Kaola ID & Kaola Drive.",
+      "category": "office",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "Kaola-Commercial-FreeTier",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-office/kaola-office_3.0.0_amd64.deb"
+      },
+      "slug": "kaola-office"
+    },
+    {
+      "id": "vn.kaola.pos",
+      "name": "Kaola POS (Bán hàng Offline)",
+      "summary_vi": "Phần mềm bán hàng lưu dữ liệu 100% cục bộ trên máy (miễn phí thuê bao), hỗ trợ in bill nhiệt POS và xuất hóa đơn TT78.",
+      "category": "business",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "Kaola-Offline-Free",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-pos/kaola-pos_1.0.0_amd64.deb"
+      },
+      "slug": "kaola-pos"
+    },
+    {
+      "id": "vn.kaola.xml-viewer",
+      "name": "Kaola XML Invoice Viewer",
+      "summary_vi": "Đọc, hiển thị bản thể hiện và xác thực chữ ký số trên tệp hóa đơn điện tử XML chuẩn Thông tư 78.",
+      "category": "gov-finance",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "Apache-2.0",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0_amd64.deb"
+      },
+      "slug": "kaola-xml-viewer"
+    },
+    {
+      "id": "com.dropbox.Client",
+      "name": "Dropbox",
+      "summary_vi": "Ứng dụng đồng bộ đám mây Dropbox bản Native Linux chính thức, tự động đồng bộ thư mục cục bộ.",
+      "category": "utilities",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.dropbox.Client"
+      },
+      "slug": "dropbox"
+    },
+    {
+      "id": "org.flameshot.Flameshot",
+      "name": "Flameshot",
+      "summary_vi": "Chụp màn hình chuyên nghiệp: vẽ mũi tên, ghi chú, làm mờ thông tin nhạy cảm trước khi gửi đối tác.",
+      "category": "utilities",
+      "format": "deb",
+      "trust_tier": "verified",
+      "license": "GPL-3.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/debian/pool/main/f/flameshot"
+      },
+      "slug": "flameshot"
+    },
+    {
+      "id": "com.google.Chrome",
+      "name": "Google Chrome",
+      "summary_vi": "Trình duyệt web phổ biến nhất, đồng bộ dấu trang, mật khẩu và tiện ích mở rộng từ tài khoản Google.",
+      "category": "utilities",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.google.Chrome"
+      },
+      "slug": "google-chrome"
+    },
+    {
+      "id": "org.libreoffice.LibreOffice",
+      "name": "LibreOffice (Đầy đủ)",
+      "summary_vi": "Bộ công cụ văn phòng mã nguồn mở đầy đủ (Writer, Calc, Impress, Draw) hỗ trợ chuẩn ODF & tiếng Việt.",
+      "category": "office",
+      "format": "deb",
+      "trust_tier": "verified",
+      "license": "MPL-2.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/debian/pool/main/libr/libreoffice"
+      },
+      "slug": "libreoffice"
+    },
+    {
+      "id": "com.microsoft.Edge",
+      "name": "Microsoft Edge",
+      "summary_vi": "Trình duyệt quen thuộc cho người dùng chuyển từ Windows 10/11, hỗ trợ đồng bộ tài khoản Microsoft.",
+      "category": "utilities",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.microsoft.Edge"
+      },
+      "slug": "microsoft-edge"
+    },
+    {
+      "id": "org.mozilla.firefox",
+      "name": "Mozilla Firefox ESR",
+      "summary_vi": "Trình duyệt bảo mật cấu hình sẵn Root CA Quốc gia và tự nhận USB Token chữ ký số PKCS#11.",
+      "category": "utilities",
+      "format": "deb",
+      "trust_tier": "verified",
+      "license": "MPL-2.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaolaos.vn/debian/pool/main/f/firefox-esr"
+      },
+      "slug": "firefox-esr"
+    },
+    {
+      "id": "md.obsidian.Obsidian",
+      "name": "Obsidian",
+      "summary_vi": "Ứng dụng ghi chú & xây dựng kho kiến thức cá nhân lưu trữ 100% cục bộ trên máy, bảo mật cao.",
+      "category": "office",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary-Free",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "md.obsidian.Obsidian"
+      },
+      "slug": "obsidian"
+    },
+    {
+      "id": "org.kde.okular",
+      "name": "Okular PDF & Ký số",
+      "summary_vi": "Trình đọc, ghi chú và hỗ trợ ký số trực tiếp lên tài liệu PDF bằng USB Token chữ ký số.",
+      "category": "office",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "GPL-2.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "org.kde.okular"
+      },
+      "slug": "okular-pdf"
+    },
+    {
+      "id": "org.onlyoffice.desktopeditors",
+      "name": "ONLYOFFICE Desktop Editors",
+      "summary_vi": "Bộ soạn thảo văn phòng tương thích cao với định dạng Microsoft Word, Excel, PowerPoint.",
+      "category": "office",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "AGPL-3.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "org.onlyoffice.desktopeditors"
+      },
+      "slug": "onlyoffice-desktop"
+    },
+    {
+      "id": "com.github.jeromerobert.pdfarranger",
+      "name": "PDF Arranger",
+      "summary_vi": "Ghép, tách, xoay và sắp xếp lại trang tài liệu PDF siêu nhanh — cực kỳ hữu ích cho hành chính & kế toán.",
+      "category": "office",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "GPL-3.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.github.jeromerobert.pdfarranger"
+      },
+      "slug": "pdf-arranger"
+    },
+    {
+      "id": "com.rustdesk.RustDesk",
+      "name": "RustDesk (Hỗ trợ từ xa)",
+      "summary_vi": "Thay thế UltraViewer/TeamViewer mã nguồn mở, hỗ trợ tự dựng máy chủ nội bộ tại Việt Nam cho IT & B2G.",
+      "category": "utilities",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "AGPL-3.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.rustdesk.RustDesk"
+      },
+      "slug": "rustdesk"
+    },
+    {
+      "id": "com.slack.Slack",
+      "name": "Slack",
+      "summary_vi": "Không gian giao tiếp nội bộ theo kênh chuyên nghiệp cho doanh nghiệp và đội ngũ kỹ thuật.",
+      "category": "communication",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.slack.Slack"
+      },
+      "slug": "slack"
+    },
+    {
+      "id": "org.telegram.desktop",
+      "name": "Telegram Desktop",
+      "summary_vi": "Ứng dụng nhắn tin siêu nhanh, hỗ trợ gửi tệp dung lượng lớn tới 2 GB và đồng bộ đa thiết bị.",
+      "category": "communication",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "GPL-3.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "org.telegram.desktop"
+      },
+      "slug": "telegram"
+    },
+    {
+      "id": "org.mozilla.thunderbird",
+      "name": "Thunderbird Mail & Calendar",
+      "summary_vi": "Ứng dụng Email, Lịch và Danh bạ tập trung thay thế Microsoft Outlook, hỗ trợ IMAP/Exchange.",
+      "category": "communication",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "MPL-2.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "org.mozilla.Thunderbird"
+      },
+      "slug": "thunderbird"
+    },
+    {
+      "id": "com.viber.Viber",
+      "name": "Viber Desktop",
+      "summary_vi": "Ứng dụng nhắn tin & gọi thoại/video miễn phí phổ biến cho văn phòng và doanh nghiệp, đồng bộ tin nhắn tức thì với điện thoại.",
+      "category": "communication",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "com.viber.Viber"
+      },
+      "slug": "viber"
+    },
+    {
+      "id": "com.visualstudio.code",
+      "name": "Visual Studio Code",
+      "summary_vi": "Trình soạn thảo mã nguồn phổ biến nhất cho lập trình viên, tích hợp Git, Debug và kho tiện ích mở rộng.",
+      "category": "developer",
+      "format": "deb",
+      "trust_tier": "verified",
+      "license": "MIT",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://packages.microsoft.com/repos/code"
+      },
+      "slug": "vscode"
+    },
+    {
+      "id": "org.videolan.vlc",
+      "name": "VLC Media Player",
+      "summary_vi": "Trình phát video và âm thanh mã nguồn mở hỗ trợ hầu hết mọi định dạng đa phương tiện phổ biến.",
+      "category": "media",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "GPL-2.0",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "org.videolan.VLC"
+      },
+      "slug": "vlc"
+    },
+    {
+      "id": "us.zoom.Zoom",
+      "name": "Zoom Workplace",
+      "summary_vi": "Nền tảng họp trực tuyến, đào tạo và chia sẻ màn hình phổ biến nhất cho doanh nghiệp & cơ quan.",
+      "category": "communication",
+      "format": "flatpak",
+      "trust_tier": "verified",
+      "license": "Proprietary",
+      "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
+      "source": {
+        "type": "flathub",
+        "ref": "us.zoom.Zoom"
+      },
+      "slug": "zoom"
+    },
+    {
+      "id": "vn.kaola.community.bhxh",
+      "name": "Bảo hiểm xã hội Điện tử (BHXH)",
+      "summary_vi": "Cổng Dịch vụ công Bảo hiểm xã hội Việt Nam đóng gói cửa sổ ứng dụng độc lập, tương thích Root CA VN.",
+      "category": "gov-finance",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Public-Portal",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://dichvucong.baohiemxahoi.gov.vn"
+      },
+      "slug": "bhxh-vn-pwa"
+    },
+    {
+      "id": "vn.kaola.community.canva",
+      "name": "Canva",
+      "summary_vi": "Thiết kế slide thuyết trình, poster và ấn phẩm truyền thông văn phòng nhanh chóng (cửa sổ PWA).",
+      "category": "office",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://www.canva.com"
+      },
+      "slug": "canva-pwa"
+    },
+    {
+      "id": "vn.kaola.community.chatgpt",
+      "name": "ChatGPT",
+      "summary_vi": "Trợ lý AI của OpenAI hỗ trợ soạn thảo văn bản, phân tích số liệu và lập trình (đóng gói cửa sổ PWA).",
+      "category": "ai",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://chatgpt.com"
+      },
+      "slug": "chatgpt-pwa"
+    },
+    {
+      "id": "vn.kaola.community.claude",
+      "name": "Claude AI",
+      "summary_vi": "Trợ lý AI chuyên sâu về soạn thảo văn bản dài, phân tích hợp đồng và viết mã nguồn (cửa sổ PWA).",
+      "category": "ai",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://claude.ai"
+      },
+      "slug": "claude-pwa"
+    },
+    {
+      "id": "vn.kaola.community.dichvucong",
+      "name": "Cổng Dịch vụ công Quốc gia",
+      "summary_vi": "Truy cập nhanh thủ tục hành chính công trực tuyến với chứng thư số Root CA Việt Nam cấu hình sẵn.",
+      "category": "gov-finance",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Public-Portal",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://dichvucong.gov.vn"
+      },
+      "slug": "dichvucong-pwa"
+    },
+    {
+      "id": "vn.kaola.community.google-drive",
+      "name": "Google Drive",
+      "summary_vi": "Truy cập và quản lý tệp lưu trữ trên Google Drive trong cửa sổ ứng dụng độc lập (PWA), hỗ trợ gắn ổ đĩa qua rclone.",
+      "category": "utilities",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://drive.google.com"
+      },
+      "slug": "google-drive-pwa"
+    },
+    {
+      "id": "vn.kaola.community.gemini",
+      "name": "Google Gemini",
+      "summary_vi": "Trợ lý AI của Google hỗ trợ tiếng Việt mượt mà, tổng hợp tài liệu và nghiên cứu công việc (cửa sổ PWA).",
+      "category": "ai",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://gemini.google.com"
+      },
+      "slug": "gemini-pwa"
+    },
+    {
+      "id": "vn.kaola.community.google-meet",
+      "name": "Google Meet",
+      "summary_vi": "Gọi video và họp trực tuyến nhanh gọn của Google trong cửa sổ ứng dụng độc lập.",
+      "category": "communication",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://meet.google.com"
+      },
+      "slug": "google-meet-pwa"
+    },
+    {
+      "id": "vn.kaola.community.notebooklm",
+      "name": "Google NotebookLM",
+      "summary_vi": "Trợ lý đọc hiểu tài liệu, báo cáo PDF và tạo tóm tắt theo nguồn tài liệu nội bộ của bạn (cửa sổ PWA).",
+      "category": "ai",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://notebooklm.google.com"
+      },
+      "slug": "notebooklm-pwa"
+    },
+    {
+      "id": "vn.kaola.community.onedrive",
+      "name": "Microsoft OneDrive",
+      "summary_vi": "Truy cập dữ liệu OneDrive từ hệ sinh thái Microsoft 365 trong cửa sổ ứng dụng riêng biệt (PWA).",
+      "category": "utilities",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://onedrive.live.com"
+      },
+      "slug": "onedrive-pwa"
+    },
+    {
+      "id": "vn.kaola.community.teams",
+      "name": "Microsoft Teams",
+      "summary_vi": "Họp trực tuyến và cộng tác nhóm với đối tác dùng hệ sinh thái Microsoft 365 (đóng gói cửa sổ PWA).",
+      "category": "communication",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://teams.microsoft.com"
+      },
+      "slug": "microsoft-teams-pwa"
+    },
+    {
+      "id": "vn.kaola.community.notion",
+      "name": "Notion",
+      "summary_vi": "Quản lý công việc, tài liệu quy trình và không gian làm việc nhóm linh hoạt (cửa sổ PWA).",
+      "category": "office",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://www.notion.so"
+      },
+      "slug": "notion-pwa"
+    },
+    {
+      "id": "vn.kaola.community.etax",
+      "name": "Thuế điện tử (eTax)",
+      "summary_vi": "Cổng dịch vụ Thuế điện tử của Tổng cục Thuế đóng gói dạng ứng dụng cửa sổ PWA độc lập.",
+      "category": "gov-finance",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Public-Portal",
+      "maintainer": "Cộng đồng Kế toán Linux VN <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://thuedientu.gdt.gov.vn"
+      },
+      "slug": "etax-vn-pwa"
+    },
+    {
+      "id": "vn.kaola.community.zalo-web",
+      "name": "Zalo (Web App)",
+      "summary_vi": "Ứng dụng nhắn tin và làm việc Zalo đóng gói dạng cửa sổ PWA độc lập, có thông báo hệ thống.",
+      "category": "communication",
+      "format": "pwa",
+      "trust_tier": "community",
+      "license": "Proprietary-Web",
+      "maintainer": "Kaola Community <community@kaolaos.vn>",
+      "source": {
+        "type": "pwa_url",
+        "url": "https://chat.zalo.me"
+      },
+      "slug": "zalo-web-pwa"
+    }
+  ]
+}

@@ -13,12 +13,82 @@ export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && Boolean(window.__TAURI_INTERNALS__);
 }
 
-export function loadStoreRecipes(): StoreRecipe[] {
-  const list = [...(recipesData as StoreRecipe[])];
+const DEFAULT_REMOTE_CATALOG_URL = 'https://repo.kaola.vn/store/catalog.json';
+
+function sortRecipes(raw: StoreRecipe[]): StoreRecipe[] {
   const order: Record<TrustTier, number> = { official: 0, verified: 1, community: 2 };
-  return list.sort((a, b) => {
-    return order[a.trust_tier] - order[b.trust_tier] || a.name.localeCompare(b.name, 'vi');
+  return [...raw].sort((a, b) => {
+    return (order[a.trust_tier] ?? 99) - (order[b.trust_tier] ?? 99) || a.name.localeCompare(b.name, 'vi');
   });
+}
+
+export function loadStoreRecipes(): StoreRecipe[] {
+  return sortRecipes(recipesData as StoreRecipe[]);
+}
+
+export type CatalogSource = 'online' | 'cache' | 'bundled';
+
+export interface CatalogFetchResult {
+  apps: StoreRecipe[];
+  source: CatalogSource;
+  generatedAt?: string;
+  url?: string;
+}
+
+export async function fetchRemoteCatalog(): Promise<CatalogFetchResult> {
+  if (isNativeLinuxHost()) {
+    try {
+      const resp = await fetch('/api/catalog', { cache: 'no-store' });
+      if (resp.ok) {
+        const data = (await resp.json()) as {
+          ok?: boolean;
+          source?: 'online' | 'cache' | 'offline';
+          apps?: StoreRecipe[];
+          generated_at?: string;
+          url?: string;
+        };
+        if (data.ok && Array.isArray(data.apps) && data.apps.length > 0) {
+          return {
+            apps: sortRecipes(data.apps),
+            source: data.source === 'cache' ? 'cache' : 'online',
+            generatedAt: data.generated_at,
+            url: data.url,
+          };
+        }
+      }
+    } catch {
+      // Fallback sang bản bundled offline bên dưới
+    }
+    return { apps: loadStoreRecipes(), source: 'bundled' };
+  }
+
+  // Khi chạy trên trình duyệt / Tauri: thử tải trực tiếp từ repo.kaola.vn
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const resp = await fetch(DEFAULT_REMOTE_CATALOG_URL, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (resp.ok) {
+      const data = (await resp.json()) as { apps?: StoreRecipe[]; generated_at?: string } | StoreRecipe[];
+      const list = Array.isArray(data) ? data : data.apps;
+      if (Array.isArray(list) && list.length > 0) {
+        return {
+          apps: sortRecipes(list),
+          source: 'online',
+          generatedAt: Array.isArray(data) ? undefined : data.generated_at,
+          url: DEFAULT_REMOTE_CATALOG_URL,
+        };
+      }
+    }
+  } catch {
+    // Fallback sang bản bundled offline
+  } finally {
+    clearTimeout(timer);
+  }
+
+  return { apps: loadStoreRecipes(), source: 'bundled' };
 }
 
 export function buildInstallCommand(app: StoreRecipe): string {

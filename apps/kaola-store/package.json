@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 1420",
-    "build": "tsc && vite build",
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "build": "node scripts/build-catalog.mjs && tsc && vite build",
     "preview": "vite preview --port 1420"
   },
   "dependencies": {

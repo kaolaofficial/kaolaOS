@@ -1,3 +1,9 @@
+kaola-store (0.9.1-1) bookworm; urgency=medium
+
+  * Update Kaola Office to 3.0 (Rust + Tauri v2, zero ONLYOFFICE), add Viber Desktop, and auto-run apt-get update before installing .deb apps.
+
+ -- Kaola Official <official@kaolaos.vn>  Sat, 26 Dec 2026 21:50:00 +0700
+
 kaola-store (0.9.0-1) bookworm; urgency=medium
 
   * Add Kaola Chat (Kaola Official) recipe, switch Store icon to kaola-store.svg, and sync 38 curated apps.
