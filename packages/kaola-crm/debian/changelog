@@ -1,0 +1,5 @@
+kaola-crm (1.0.0-1) bookworm; urgency=medium
+
+  * Initial release of Kaola CRM Offline with shared SQLite DB for Kaola POS, A4 Quotation module, Kanban Pipeline, and zero-conflict Kaola Drive team sync.
+
+ -- Kaola Official <official@kaolaos.vn>  Sat, 26 Dec 2026 22:50:00 +0700

@@ -10,11 +10,8 @@ fi
 aptly repo add kaola-main /incoming/*.deb
 rm -f /incoming/*.deb
 
-if aptly publish list -raw | grep -q "bookworm"; then
-    aptly publish update -batch -passphrase='' bookworm filesystem:public:apt
-else
-    mkdir -p /root/.aptly.conf.d
-    cat << 'EOF' > /root/.aptly.conf
+# Luôn đảm bảo cấu hình FileSystemPublishEndpoints tồn tại kể cả khi container vừa recreate
+cat << 'EOF' > /root/.aptly.conf
 {
   "FileSystemPublishEndpoints": {
     "public": {
@@ -24,6 +21,10 @@ else
   }
 }
 EOF
+
+if aptly publish list -raw | grep -q "bookworm"; then
+    aptly publish update -batch -passphrase='' bookworm filesystem:public:apt
+else
     aptly publish repo -batch -passphrase='' -architectures="amd64,all" kaola-main filesystem:public:apt
 fi
 

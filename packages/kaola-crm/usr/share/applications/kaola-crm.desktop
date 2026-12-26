@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola CRM
+Name[vi]=Kaola CRM — Quản lý Khách hàng & Báo giá
+Comment=Quản lý Khách hàng, Báo giá A4, Pipeline & Đồng bộ nhóm an toàn qua Kaola Drive (liên thông Kaola POS)
+Exec=/usr/bin/kaola-crm
+Icon=x-office-address-book
+Terminal=false
+Categories=Office;Finance;
+StartupNotify=true

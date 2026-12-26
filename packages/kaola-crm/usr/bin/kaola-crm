@@ -1,0 +1,478 @@
+#!/usr/bin/env python3
+"""
+Kaola CRM Offline — Native Desktop App (GTK3 + WebKit2GTK + Shared SQLite WAL)
+Database shared with Kaola POS: ~/.local/share/kaola-business/kaola_business.db
+Team Sync: Zero-conflict per-device JSONL files inside Kaola Drive Shared Folder.
+"""
+import functools
+import http.server
+import json
+import os
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
+import socket
+import socketserver
+import sqlite3
+import threading
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("WebKit2", "4.1")
+from gi.repository import Gtk, WebKit2  # noqa: E402
+
+DIST_DIR = Path("/usr/share/kaola-crm/dist")
+DATA_DIR = Path.home() / ".local/share/kaola-business"
+DB_PATH = DATA_DIR / "kaola_business.db"
+DEVICE_ID_FILE = DATA_DIR / "device_id.txt"
+
+SYNC_TABLES = ("customers", "products", "deals", "quotes", "activities")
+
+
+def get_device_id() -> str:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if DEVICE_ID_FILE.exists():
+        val = DEVICE_ID_FILE.read_text(encoding="utf-8").strip()
+        if val:
+            return val
+    host = "".join(c for c in socket.gethostname() if c.isalnum() or c in "-_")[:16] or "pc"
+    dev_id = f"{host}-{uuid.uuid4().hex[:6]}"
+    DEVICE_ID_FILE.write_text(dev_id, encoding="utf-8")
+    return dev_id
+
+
+def get_conn() -> sqlite3.Connection:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA foreign_keys=ON;")
+    return conn
+
+
+def init_db():
+    with get_conn() as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS customers (
+                id TEXT PRIMARY KEY,
+                code TEXT,
+                type TEXT DEFAULT 'business',
+                full_name TEXT NOT NULL,
+                company_name TEXT DEFAULT '',
+                tax_code TEXT DEFAULT '',
+                phone TEXT DEFAULT '',
+                zalo TEXT DEFAULT '',
+                email TEXT DEFAULT '',
+                address TEXT DEFAULT '',
+                source TEXT DEFAULT '',
+                segment TEXT DEFAULT 'Tiềm năng',
+                tags TEXT DEFAULT '',
+                note TEXT DEFAULT '',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS products (
+                id TEXT PRIMARY KEY,
+                sku TEXT,
+                name TEXT NOT NULL,
+                unit TEXT DEFAULT 'Cái',
+                price REAL DEFAULT 0,
+                vat_rate REAL DEFAULT 8,
+                stock REAL DEFAULT 0,
+                category TEXT DEFAULT 'Chung',
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS deals (
+                id TEXT PRIMARY KEY,
+                customer_id TEXT DEFAULT '',
+                title TEXT NOT NULL,
+                value_vnd REAL DEFAULT 0,
+                stage TEXT DEFAULT 'new',
+                expected_close_date TEXT DEFAULT '',
+                probability REAL DEFAULT 50,
+                note TEXT DEFAULT '',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS quotes (
+                id TEXT PRIMARY KEY,
+                quote_number TEXT,
+                customer_id TEXT DEFAULT '',
+                title TEXT NOT NULL,
+                issue_date TEXT DEFAULT '',
+                valid_until TEXT DEFAULT '',
+                status TEXT DEFAULT 'draft',
+                items_json TEXT DEFAULT '[]',
+                subtotal REAL DEFAULT 0,
+                vat_total REAL DEFAULT 0,
+                grand_total REAL DEFAULT 0,
+                note TEXT DEFAULT '',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS activities (
+                id TEXT PRIMARY KEY,
+                customer_id TEXT DEFAULT '',
+                deal_id TEXT DEFAULT '',
+                type TEXT DEFAULT 'call',
+                title TEXT NOT NULL,
+                content TEXT DEFAULT '',
+                due_date TEXT DEFAULT '',
+                is_done INTEGER DEFAULT 0,
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            -- Bảng đơn hàng POS (dùng chung với Kaola POS Offline)
+            CREATE TABLE IF NOT EXISTS pos_orders (
+                id TEXT PRIMARY KEY,
+                order_number TEXT,
+                customer_id TEXT DEFAULT '',
+                items_json TEXT DEFAULT '[]',
+                subtotal REAL DEFAULT 0,
+                discount REAL DEFAULT 0,
+                vat_total REAL DEFAULT 0,
+                grand_total REAL DEFAULT 0,
+                payment_method TEXT DEFAULT 'cash',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS company_settings (
+                k TEXT PRIMARY KEY,
+                v TEXT
+            );
+            """
+        )
+
+        # Seed default company settings once
+        defaults = {
+            "company_name": "CÔNG TY CỔ PHẦN CÔNG NGHỆ KAOLA VIỆT NAM",
+            "tax_code": "0316888999",
+            "address": "TP. Hồ Chí Minh, Việt Nam",
+            "phone": "028 3899 6868",
+            "email": "sales@kaola.vn",
+            "bank_info": "Techcombank — STK: 19036868888999",
+            "rep_name": "Phòng Kinh Doanh",
+            "drive_sync_dir": str(Path.home() / "KaolaDrive" / "KaolaBusiness"),
+            "last_sync_at": "",
+        }
+        for k, v in defaults.items():
+            conn.execute("INSERT OR IGNORE INTO company_settings (k, v) VALUES (?, ?)", (k, v))
+
+
+def get_company(conn: sqlite3.Connection) -> dict:
+    rows = conn.execute("SELECT k, v FROM company_settings").fetchall()
+    return {r["k"]: r["v"] for r in rows}
+
+
+def get_snapshot() -> dict:
+    with get_conn() as conn:
+        customers = [dict(r) for r in conn.execute("SELECT * FROM customers WHERE deleted_at='' ORDER BY updated_at DESC")]
+        products = [dict(r) for r in conn.execute("SELECT * FROM products WHERE deleted_at='' ORDER BY updated_at DESC")]
+        deals = [dict(r) for r in conn.execute("SELECT * FROM deals WHERE deleted_at='' ORDER BY updated_at DESC")]
+        quotes_raw = conn.execute("SELECT * FROM quotes WHERE deleted_at='' ORDER BY updated_at DESC").fetchall()
+        quotes = []
+        for r in quotes_raw:
+            d = dict(r)
+            try:
+                d["items"] = json.loads(d.pop("items_json", "[]") or "[]")
+            except Exception:
+                d["items"] = []
+            quotes.append(d)
+        activities = []
+        for r in conn.execute("SELECT * FROM activities WHERE deleted_at='' ORDER BY is_done ASC, due_date ASC"):
+            d = dict(r)
+            d["is_done"] = bool(d["is_done"])
+            activities.append(d)
+
+        pos_summary = {}
+        for r in conn.execute(
+            "SELECT customer_id, COUNT(*) AS cnt, COALESCE(SUM(grand_total), 0) AS total "
+            "FROM pos_orders WHERE deleted_at='' AND customer_id != '' GROUP BY customer_id"
+        ):
+            pos_summary[r["customer_id"]] = {"order_count": r["cnt"], "total_spent": r["total"]}
+
+        return {
+            "customers": customers,
+            "products": products,
+            "deals": deals,
+            "quotes": quotes,
+            "activities": activities,
+            "pos_summary": pos_summary,
+            "company": get_company(conn),
+            "db_path": str(DB_PATH),
+            "device_id": get_device_id(),
+        }
+
+
+def upsert_row(conn: sqlite3.Connection, table: str, record: dict):
+    cols = list(record.keys())
+    placeholders = ",".join(["?"] * len(cols))
+    updates = ",".join([f"{c}=excluded.{c}" for c in cols if c != "id"])
+    sql = f"INSERT INTO {table} ({','.join(cols)}) VALUES ({placeholders}) ON CONFLICT(id) DO UPDATE SET {updates}"
+    conn.execute(sql, [record[c] for c in cols])
+
+
+def sync_kaola_drive() -> dict:
+    dev_id = get_device_id()
+    with get_conn() as conn:
+        company = get_company(conn)
+        raw_dir = company.get("drive_sync_dir") or str(Path.home() / "KaolaDrive" / "KaolaBusiness")
+        sync_root = Path(os.path.expanduser(raw_dir)) / "sync"
+        sync_root.mkdir(parents=True, exist_ok=True)
+
+        # 1. Export all local records (including soft-deletes) to THIS device's own JSONL file (zero conflict!)
+        my_file = sync_root / f"device_{dev_id}.jsonl"
+        pushed = 0
+        lines = []
+        for tbl in SYNC_TABLES:
+            for r in conn.execute(f"SELECT * FROM {tbl}"):
+                lines.append(json.dumps({"table": tbl, "row": dict(r)}, ensure_ascii=False))
+                pushed += 1
+        my_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+        # 2. Merge peer devices' JSONL files (Last-Write-Wins by updated_at)
+        merged = 0
+        for peer_file in sorted(sync_root.glob("device_*.jsonl")):
+            if peer_file.name == my_file.name:
+                continue
+            for raw_line in peer_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if not raw_line.strip():
+                    continue
+                try:
+                    entry = json.loads(raw_line)
+                    tbl = entry.get("table")
+                    row = entry.get("row")
+                    if tbl not in SYNC_TABLES or not isinstance(row, dict) or not row.get("id"):
+                        continue
+                    cur = conn.execute(f"SELECT updated_at FROM {tbl} WHERE id=?", (row["id"],)).fetchone()
+                    peer_ts = str(row.get("updated_at") or "")
+                    if cur is None or peer_ts > str(cur["updated_at"] or ""):
+                        upsert_row(conn, tbl, row)
+                        merged += 1
+                except Exception:
+                    continue
+
+        now_str = datetime.now().strftime("%H:%M:%S %d/%m/%Y")
+        conn.execute("INSERT OR REPLACE INTO company_settings (k, v) VALUES ('last_sync_at', ?)", (now_str,))
+        return {"ok": True, "pushed": pushed, "merged": merged, "syncDir": str(sync_root), "lastSyncAt": now_str}
+
+
+def backup_database() -> dict:
+    with get_conn() as conn:
+        company = get_company(conn)
+        raw_dir = company.get("drive_sync_dir") or str(Path.home() / "KaolaDrive" / "KaolaBusiness")
+        backup_dir = Path(os.path.expanduser(raw_dir)) / "backups"
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        dest = backup_dir / f"kaola_business_{ts}.db"
+        with sqlite3.connect(str(dest)) as dst:
+            conn.backup(dst)
+        return {"ok": True, "backupPath": str(dest)}
+
+
+class KaolaCrmHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _send_json(self, code: int, data: dict):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        return json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+
+    def do_GET(self):
+        if self.path == "/api/crm/snapshot":
+            self._send_json(200, get_snapshot())
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        payload = self._read_json()
+        now = datetime.now(timezone.utc).isoformat()
+
+        if self.path == "/api/crm/customers/save":
+            row = {
+                "id": payload["id"],
+                "code": payload.get("code", ""),
+                "type": payload.get("type", "business"),
+                "full_name": payload.get("full_name", ""),
+                "company_name": payload.get("company_name", ""),
+                "tax_code": payload.get("tax_code", ""),
+                "phone": payload.get("phone", ""),
+                "zalo": payload.get("zalo", ""),
+                "email": payload.get("email", ""),
+                "address": payload.get("address", ""),
+                "source": payload.get("source", ""),
+                "segment": payload.get("segment", ""),
+                "tags": payload.get("tags", ""),
+                "note": payload.get("note", ""),
+                "created_at": payload.get("created_at") or now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "customers", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/products/save":
+            row = {
+                "id": payload["id"],
+                "sku": payload.get("sku", ""),
+                "name": payload.get("name", ""),
+                "unit": payload.get("unit", "Cái"),
+                "price": float(payload.get("price", 0)),
+                "vat_rate": float(payload.get("vat_rate", 8)),
+                "stock": float(payload.get("stock", 0)),
+                "category": payload.get("category", "Chung"),
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "products", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/deals/save":
+            row = {
+                "id": payload["id"],
+                "customer_id": payload.get("customer_id", ""),
+                "title": payload.get("title", ""),
+                "value_vnd": float(payload.get("value_vnd", 0)),
+                "stage": payload.get("stage", "new"),
+                "expected_close_date": payload.get("expected_close_date", ""),
+                "probability": float(payload.get("probability", 50)),
+                "note": payload.get("note", ""),
+                "created_at": payload.get("created_at") or now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "deals", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/quotes/save":
+            row = {
+                "id": payload["id"],
+                "quote_number": payload.get("quote_number", ""),
+                "customer_id": payload.get("customer_id", ""),
+                "title": payload.get("title", ""),
+                "issue_date": payload.get("issue_date", ""),
+                "valid_until": payload.get("valid_until", ""),
+                "status": payload.get("status", "draft"),
+                "items_json": json.dumps(payload.get("items", []), ensure_ascii=False),
+                "subtotal": float(payload.get("subtotal", 0)),
+                "vat_total": float(payload.get("vat_total", 0)),
+                "grand_total": float(payload.get("grand_total", 0)),
+                "note": payload.get("note", ""),
+                "created_at": payload.get("created_at") or now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "quotes", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/activities/save":
+            row = {
+                "id": payload["id"],
+                "customer_id": payload.get("customer_id", ""),
+                "deal_id": payload.get("deal_id", ""),
+                "type": payload.get("type", "call"),
+                "title": payload.get("title", ""),
+                "content": payload.get("content", ""),
+                "due_date": payload.get("due_date", ""),
+                "is_done": 1 if payload.get("is_done") else 0,
+                "created_at": payload.get("created_at") or now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "activities", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/delete":
+            tbl = payload.get("table", "")
+            rid = payload.get("id", "")
+            if tbl in SYNC_TABLES and rid:
+                with get_conn() as conn:
+                    conn.execute(f"UPDATE {tbl} SET deleted_at=?, updated_at=? WHERE id=?", (now, now, rid))
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/company/save":
+            with get_conn() as conn:
+                for k, v in payload.items():
+                    conn.execute("INSERT OR REPLACE INTO company_settings (k, v) VALUES (?, ?)", (str(k), str(v)))
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/crm/sync/kaola-drive":
+            try:
+                self._send_json(200, sync_kaola_drive())
+            except Exception as exc:
+                self._send_json(200, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/crm/backup":
+            try:
+                self._send_json(200, backup_database())
+            except Exception as exc:
+                self._send_json(200, {"ok": False, "error": str(exc)})
+            return
+
+        self.send_error(404)
+
+
+def start_server() -> int:
+    handler = functools.partial(KaolaCrmHandler, directory=str(DIST_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return port
+
+
+def main():
+    init_db()
+    port = start_server()
+    win = Gtk.Window(title="Kaola CRM — Quản lý Khách hàng & Báo giá (Offline)")
+    win.set_default_size(1280, 800)
+    win.set_position(Gtk.WindowPosition.CENTER)
+    win.connect("destroy", Gtk.main_quit)
+
+    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    if os.path.exists(icon_path):
+        win.set_icon_from_file(icon_path)
+
+    webview = WebKit2.WebView()
+    webview.load_uri(f"http://127.0.0.1:{port}/")
+    win.add(webview)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

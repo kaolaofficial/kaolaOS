@@ -1,0 +1,14 @@
+Source: kaola-crm
+Section: utils
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-crm
+Architecture: all
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, ${misc:Depends}
+Description: Kaola CRM Offline (Customers, A4 Quotations, Pipeline & Kaola Drive Sync)
+ Local-first offline CRM for Vietnamese SMEs and organizations. Shares an
+ atomic SQLite database with Kaola POS, includes A4 PDF quotation builder with
+ Vietnamese currency-to-words, and zero-conflict team sync via Kaola Drive.
