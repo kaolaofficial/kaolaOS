@@ -33,6 +33,8 @@ mkdir -p /root/kaolaos-build/packages/kaola-xml-viewer/usr/share/kaola-xml-viewe
 cp -r /mnt/c/laragon/www/kaolaOS/apps/kaola-xml-viewer/dist /root/kaolaos-build/packages/kaola-xml-viewer/usr/share/kaola-xml-viewer/
 mkdir -p /root/kaolaos-build/packages/kaola-crm/usr/share/kaola-crm
 cp -r /mnt/c/laragon/www/kaolaOS/apps/kaola-crm/dist /root/kaolaos-build/packages/kaola-crm/usr/share/kaola-crm/
+mkdir -p /root/kaolaos-build/packages/kaola-pos/usr/share/kaola-pos
+cp -r /mnt/c/laragon/www/kaolaOS/apps/kaola-pos/dist /root/kaolaos-build/packages/kaola-pos/usr/share/kaola-pos/
 
 # Chuẩn hóa quyền file (chép từ Windows NTFS sẽ bị 0777) và line endings
 find /root/kaolaos-build -type f -exec chmod 644 {} +
@@ -41,9 +43,9 @@ find /root/kaolaos-build -type f \( \
     -o -name 'changelog' -o -name 'install' -o -name '*.chroot' -o -name '*.conf' \
     -o -name '.hidden' -o -name '*.rules' -o -name '*.module' -o -name '*.toml' \
     -o -name '*.service' -o -name '*.override' -o -name '*.desktop' -o -name '*.desc' \
-    -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-xml-viewer' -o -name 'kaola-crm' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \
+    -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-xml-viewer' -o -name 'kaola-crm' -o -name 'kaola-pos' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \
 \) -exec sed -i 's/\r$//' {} +
-find /root/kaolaos-build -type f \( -name '*.sh' -o -name '*.hook.chroot' -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-xml-viewer' -o -name 'kaola-crm' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \) -exec chmod 755 {} +
+find /root/kaolaos-build -type f \( -name '*.sh' -o -name '*.hook.chroot' -o -name 'kaola-store' -o -name 'kaola-welcome' -o -name 'kaola-files' -o -name 'kaola-settings' -o -name 'kaola-xml-viewer' -o -name 'kaola-crm' -o -name 'kaola-pos' -o -name 'kaola-office' -o -name 'kaola-layout-apply' -o -name 'kaola-init-folders' \) -exec chmod 755 {} +
 
 mkdir -p /root/kaolaos-build/iso-build/config/packages.chroot
 mkdir -p /mnt/c/laragon/www/kaolaOS/iso-build/out/debs

@@ -1,0 +1,5 @@
+kaola-pos (1.0.0-1) bookworm; urgency=medium
+
+  * Initial release of Kaola POS Offline linked to shared kaola_business.db with Kaola CRM, K80 thermal receipt printing, and Kaola Drive sync.
+
+ -- Kaola Official <official@kaolaos.vn>  Sat, 26 Dec 2026 23:02:00 +0700

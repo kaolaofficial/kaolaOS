@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola POS
+Name[vi]=Kaola POS — Bán hàng Offline
+Comment=Phần mềm bán hàng tại quầy, quét mã vạch, in bill nhiệt K80, quản lý tồn kho & liên thông Kaola CRM
+Exec=/usr/bin/kaola-pos
+Icon=accessories-calculator
+Terminal=false
+Categories=Office;Finance;
+StartupNotify=true

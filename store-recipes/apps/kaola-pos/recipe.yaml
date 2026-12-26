@@ -8,4 +8,4 @@ license: Kaola-Offline-Free
 maintainer: "Kaola Official <official@kaolaos.vn>"
 source:
   type: upstream_deb
-  url: "https://repo.kaolaos.vn/pool/main/k/kaola-pos/kaola-pos_1.0.0_amd64.deb"
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-pos/kaola-pos_1.0.0-1_all.deb"

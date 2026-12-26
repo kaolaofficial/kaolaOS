@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""
+Kaola POS Offline — Native Desktop POS Terminal (GTK3 + WebKit2GTK + Shared SQLite WAL)
+Shares ~/.local/share/kaola-business/kaola_business.db directly with Kaola CRM Offline.
+"""
+import functools
+import http.server
+import json
+import os
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
+import socket
+import socketserver
+import sqlite3
+import threading
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("WebKit2", "4.1")
+from gi.repository import Gtk, WebKit2  # noqa: E402
+
+DIST_DIR = Path("/usr/share/kaola-pos/dist")
+DATA_DIR = Path.home() / ".local/share/kaola-business"
+DB_PATH = DATA_DIR / "kaola_business.db"
+DEVICE_ID_FILE = DATA_DIR / "device_id.txt"
+
+SYNC_TABLES = ("customers", "products", "pos_orders")
+
+
+def get_device_id() -> str:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if DEVICE_ID_FILE.exists():
+        val = DEVICE_ID_FILE.read_text(encoding="utf-8").strip()
+        if val:
+            return val
+    host = "".join(c for c in socket.gethostname() if c.isalnum() or c in "-_")[:16] or "pos"
+    dev_id = f"{host}-{uuid.uuid4().hex[:6]}"
+    DEVICE_ID_FILE.write_text(dev_id, encoding="utf-8")
+    return dev_id
+
+
+def get_conn() -> sqlite3.Connection:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    return conn
+
+
+def init_db():
+    with get_conn() as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS customers (
+                id TEXT PRIMARY KEY,
+                code TEXT,
+                type TEXT DEFAULT 'individual',
+                full_name TEXT NOT NULL,
+                company_name TEXT DEFAULT '',
+                tax_code TEXT DEFAULT '',
+                phone TEXT DEFAULT '',
+                zalo TEXT DEFAULT '',
+                email TEXT DEFAULT '',
+                address TEXT DEFAULT '',
+                source TEXT DEFAULT 'POS Quầy',
+                segment TEXT DEFAULT 'Khách lẻ',
+                tags TEXT DEFAULT '',
+                note TEXT DEFAULT '',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS products (
+                id TEXT PRIMARY KEY,
+                sku TEXT,
+                name TEXT NOT NULL,
+                unit TEXT DEFAULT 'Cái',
+                price REAL DEFAULT 0,
+                vat_rate REAL DEFAULT 8,
+                stock REAL DEFAULT 0,
+                category TEXT DEFAULT 'Chung',
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS pos_orders (
+                id TEXT PRIMARY KEY,
+                order_number TEXT,
+                customer_id TEXT DEFAULT '',
+                items_json TEXT DEFAULT '[]',
+                subtotal REAL DEFAULT 0,
+                discount REAL DEFAULT 0,
+                vat_total REAL DEFAULT 0,
+                grand_total REAL DEFAULT 0,
+                payment_method TEXT DEFAULT 'cash',
+                created_at TEXT,
+                updated_at TEXT,
+                deleted_at TEXT DEFAULT ''
+            );
+
+            CREATE TABLE IF NOT EXISTS company_settings (
+                k TEXT PRIMARY KEY,
+                v TEXT
+            );
+            """
+        )
+        defaults = {
+            "company_name": "CỬA HÀNG KAOLA RETAIL",
+            "address": "TP. Hồ Chí Minh, Việt Nam",
+            "phone": "028 3899 6868",
+            "bank_info": "Techcombank — STK: 19036868888999",
+            "drive_sync_dir": str(Path.home() / "KaolaDrive" / "KaolaBusiness"),
+        }
+        for k, v in defaults.items():
+            conn.execute("INSERT OR IGNORE INTO company_settings (k, v) VALUES (?, ?)", (k, v))
+
+
+def upsert_row(conn: sqlite3.Connection, table: str, record: dict):
+    cols = list(record.keys())
+    placeholders = ",".join(["?"] * len(cols))
+    updates = ",".join([f"{c}=excluded.{c}" for c in cols if c != "id"])
+    sql = f"INSERT INTO {table} ({','.join(cols)}) VALUES ({placeholders}) ON CONFLICT(id) DO UPDATE SET {updates}"
+    conn.execute(sql, [record[c] for c in cols])
+
+
+def get_snapshot() -> dict:
+    with get_conn() as conn:
+        customers = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, code, full_name, company_name, phone FROM customers WHERE deleted_at='' ORDER BY updated_at DESC"
+            )
+        ]
+        products = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, sku, name, unit, price, vat_rate, stock, category FROM products WHERE deleted_at='' ORDER BY name ASC"
+            )
+        ]
+        orders = []
+        for r in conn.execute("SELECT * FROM pos_orders WHERE deleted_at='' ORDER BY created_at DESC LIMIT 300"):
+            d = dict(r)
+            try:
+                d["items"] = json.loads(d.pop("items_json", "[]") or "[]")
+            except Exception:
+                d["items"] = []
+            orders.append(d)
+        company = {r["k"]: r["v"] for r in conn.execute("SELECT k, v FROM company_settings")}
+        return {"customers": customers, "products": products, "orders": orders, "company": company}
+
+
+def sync_kaola_drive() -> dict:
+    dev_id = get_device_id()
+    with get_conn() as conn:
+        company = {r["k"]: r["v"] for r in conn.execute("SELECT k, v FROM company_settings")}
+        raw_dir = company.get("drive_sync_dir") or str(Path.home() / "KaolaDrive" / "KaolaBusiness")
+        sync_root = Path(os.path.expanduser(raw_dir)) / "sync"
+        sync_root.mkdir(parents=True, exist_ok=True)
+
+        my_file = sync_root / f"pos_{dev_id}.jsonl"
+        lines = []
+        pushed = 0
+        for tbl in SYNC_TABLES:
+            for r in conn.execute(f"SELECT * FROM {tbl}"):
+                lines.append(json.dumps({"table": tbl, "row": dict(r)}, ensure_ascii=False))
+                pushed += 1
+        my_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+        merged = 0
+        for peer in sorted(sync_root.glob("*.jsonl")):
+            if peer.name == my_file.name:
+                continue
+            for raw_line in peer.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if not raw_line.strip():
+                    continue
+                try:
+                    entry = json.loads(raw_line)
+                    tbl = entry.get("table")
+                    row = entry.get("row")
+                    if tbl not in SYNC_TABLES or not isinstance(row, dict) or not row.get("id"):
+                        continue
+                    cur = conn.execute(f"SELECT updated_at FROM {tbl} WHERE id=?", (row["id"],)).fetchone()
+                    if cur is None or str(row.get("updated_at") or "") > str(cur["updated_at"] or ""):
+                        upsert_row(conn, tbl, row)
+                        merged += 1
+                except Exception:
+                    continue
+        return {"ok": True, "pushed": pushed, "merged": merged}
+
+
+class KaolaPosHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _send_json(self, code: int, data: dict):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        return json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+
+    def do_GET(self):
+        if self.path == "/api/pos/snapshot":
+            self._send_json(200, get_snapshot())
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        payload = self._read_json()
+        now = datetime.now(timezone.utc).isoformat()
+
+        if self.path == "/api/pos/orders/create":
+            items = payload.get("items", [])
+            row = {
+                "id": payload["id"],
+                "order_number": payload.get("order_number", ""),
+                "customer_id": payload.get("customer_id", ""),
+                "items_json": json.dumps(items, ensure_ascii=False),
+                "subtotal": float(payload.get("subtotal", 0)),
+                "discount": float(payload.get("discount", 0)),
+                "vat_total": float(payload.get("vat_total", 0)),
+                "grand_total": float(payload.get("grand_total", 0)),
+                "payment_method": payload.get("payment_method", "cash"),
+                "created_at": payload.get("created_at") or now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "pos_orders", row)
+                # Tự động trừ tồn kho sản phẩm dùng chung CRM + POS
+                for it in items:
+                    pid = it.get("product_id")
+                    qty = float(it.get("quantity", 0))
+                    if pid and qty > 0:
+                        conn.execute(
+                            "UPDATE products SET stock = MAX(0, stock - ?), updated_at = ? WHERE id = ?",
+                            (qty, now, pid),
+                        )
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/pos/products/save":
+            row = {
+                "id": payload["id"],
+                "sku": payload.get("sku", ""),
+                "name": payload.get("name", ""),
+                "unit": payload.get("unit", "Cái"),
+                "price": float(payload.get("price", 0)),
+                "vat_rate": float(payload.get("vat_rate", 8)),
+                "stock": float(payload.get("stock", 0)),
+                "category": payload.get("category", "Chung"),
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "products", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/pos/customers/quick-add":
+            row = {
+                "id": payload["id"],
+                "code": payload.get("code", ""),
+                "type": "individual",
+                "full_name": payload.get("full_name", ""),
+                "phone": payload.get("phone", ""),
+                "source": "POS Quầy",
+                "segment": "Khách lẻ",
+                "created_at": now,
+                "updated_at": now,
+                "deleted_at": "",
+            }
+            with get_conn() as conn:
+                upsert_row(conn, "customers", row)
+            self._send_json(200, {"ok": True})
+            return
+
+        if self.path == "/api/pos/sync/kaola-drive":
+            try:
+                self._send_json(200, sync_kaola_drive())
+            except Exception as exc:
+                self._send_json(200, {"ok": False, "error": str(exc)})
+            return
+
+        self.send_error(404)
+
+
+def start_server() -> int:
+    handler = functools.partial(KaolaPosHandler, directory=str(DIST_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return port
+
+
+def main():
+    init_db()
+    port = start_server()
+    win = Gtk.Window(title="Kaola POS — Phần mềm Bán hàng Offline")
+    win.set_default_size(1280, 800)
+    win.set_position(Gtk.WindowPosition.CENTER)
+    win.connect("destroy", Gtk.main_quit)
+
+    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    if os.path.exists(icon_path):
+        win.set_icon_from_file(icon_path)
+
+    webview = WebKit2.WebView()
+    webview.load_uri(f"http://127.0.0.1:{port}/")
+    win.add(webview)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()
