@@ -40,13 +40,13 @@ const STEPS = [
 const LAYOUT_OPTIONS: { id: DesktopLayout; name: string; desc: string; badge?: string }[] = [
   {
     id: 'win11',
-    name: 'Windows 11 (Hiện đại)',
-    desc: 'Taskbar căn giữa, bo góc mềm kính mờ, biểu tượng Win11 quen thuộc.',
+    name: 'Hiện đại (Thanh giữa)',
+    desc: 'Taskbar căn giữa, bo góc mềm kính mờ, phong cách Fluent hiện đại.',
     badge: 'Mặc định',
   },
   {
     id: 'win10',
-    name: 'Windows 10 (Cổ điển)',
+    name: 'Cổ điển (Thanh trái)',
     desc: 'Start Menu góc trái quen thuộc, tối ưu siêu nhẹ cho máy RAM 4GB.',
   },
   {
@@ -122,8 +122,8 @@ export default function App() {
     }
 
     const stages = [
-      'Áp dụng bố cục giao diện & bộ icon Win11 Fluent...',
-      'Cấu hình bộ gõ tiếng Việt & ánh xạ font chuẩn MS Office...',
+      'Áp dụng bố cục giao diện & bộ biểu tượng Fluent...',
+      'Cấu hình bộ gõ tiếng Việt & ánh xạ font văn phòng tương thích...',
       'Tải và cài đặt trình duyệt & bộ văn phòng đã chọn...',
       'Thiết lập tiện ích Việt Nam & hồ sơ Kaola ID...',
       'Hoàn tất tối ưu hệ thống!',
