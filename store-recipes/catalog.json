@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T14:54:29.545Z",
+  "generated_at": "2026-12-26T15:21:22.917Z",
   "count": 39,
   "apps": [
     {
@@ -59,7 +59,7 @@
       "maintainer": "Kaola Official <official@kaolaos.vn>",
       "source": {
         "type": "upstream_deb",
-        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-drive/kaola-drive_1.0.0_amd64.deb"
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-drive/kaola-drive_1.0.2_amd64.deb"
       },
       "slug": "kaola-drive"
     },
@@ -338,13 +338,13 @@
       "name": "Visual Studio Code",
       "summary_vi": "Trình soạn thảo mã nguồn phổ biến nhất cho lập trình viên, tích hợp Git, Debug và kho tiện ích mở rộng.",
       "category": "developer",
-      "format": "deb",
+      "format": "flatpak",
       "trust_tier": "verified",
       "license": "MIT",
       "maintainer": "KaolaOS Security Team <security@kaolaos.vn>",
       "source": {
-        "type": "upstream_deb",
-        "url": "https://packages.microsoft.com/repos/code"
+        "type": "flathub",
+        "ref": "com.visualstudio.code"
       },
       "slug": "vscode"
     },

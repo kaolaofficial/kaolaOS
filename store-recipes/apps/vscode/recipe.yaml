@@ -2,10 +2,10 @@ id: com.visualstudio.code
 name: Visual Studio Code
 summary_vi: Trình soạn thảo mã nguồn phổ biến nhất cho lập trình viên, tích hợp Git, Debug và kho tiện ích mở rộng.
 category: developer
-format: deb
+format: flatpak
 trust_tier: verified
 license: MIT
 maintainer: "KaolaOS Security Team <security@kaolaos.vn>"
 source:
-  type: upstream_deb
-  url: "https://packages.microsoft.com/repos/code"
+  type: flathub
+  ref: "com.visualstudio.code"

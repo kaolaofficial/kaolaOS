@@ -1,0 +1,5 @@
+kaola-xml-viewer (0.9.0-1) bookworm; urgency=medium
+
+  * Initial release of Kaola XML Invoice Viewer (TT78/ND123 XML parser, X.509 signature inspector, A4 print, and batch CSV export).
+
+ -- Kaola Official <official@kaolaos.vn>  Sat, 26 Dec 2026 22:35:00 +0700

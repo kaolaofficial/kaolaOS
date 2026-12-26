@@ -8,4 +8,4 @@ license: Apache-2.0
 maintainer: "Kaola Official <official@kaolaos.vn>"
 source:
   type: upstream_deb
-  url: "https://repo.kaolaos.vn/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0_amd64.deb"
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0-1_all.deb"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola XML Invoice Viewer
+Name[vi]=Kaola XML — Xem Hóa đơn điện tử
+Comment=Đọc, kiểm tra chữ ký số & xuất bảng kê Hóa đơn điện tử XML chuẩn TT78/NĐ123
+Exec=/usr/bin/kaola-xml-viewer %f
+Icon=text-xml
+Terminal=false
+Categories=Office;Finance;Utility;
+MimeType=application/xml;text/xml;
+StartupNotify=true

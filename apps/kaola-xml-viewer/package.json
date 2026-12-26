@@ -1,0 +1,24 @@
+{
+  "name": "kaola-xml-viewer",
+  "private": true,
+  "version": "0.9.0",
+  "description": "Kaola XML Invoice Viewer — Trình đọc, kiểm tra chữ ký số & xuất bảng kê Hóa đơn điện tử XML chuẩn TT78/NĐ123",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1424",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 1424"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

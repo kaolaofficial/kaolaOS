@@ -1,0 +1,14 @@
+Source: kaola-xml-viewer
+Section: utils
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-xml-viewer
+Architecture: all
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, ${misc:Depends}
+Description: Kaola XML Invoice Viewer (TT78 / ND123 e-Invoice Viewer)
+ Offline-first Vietnamese electronic invoice XML viewer compliant with
+ Circular 78/2021/TT-BTC and Decree 123/2020/ND-CP. Supports batch viewing,
+ XMLDSig signature inspection, A4 PDF printing, and Excel CSV export.
