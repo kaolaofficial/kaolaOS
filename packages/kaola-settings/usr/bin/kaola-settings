@@ -25,7 +25,7 @@ STATE_DIR = Path.home() / ".local/share/kaola-update"
 LAST_CHECK_FILE = STATE_DIR / "last_check.json"
 KAOLA_LIST_FILE = Path("/etc/apt/sources.list.d/kaolaos.list")
 AUTO_UPGRADE_FILE = Path("/etc/apt/apt.conf.d/20auto-upgrades")
-DEFAULT_REPO_URL = "https://repo.kaola.vn"
+DEFAULT_REPO_URL = "https://repo.kaola.vn/apt"
 
 
 def read_os_version() -> str:
@@ -217,8 +217,8 @@ class KaolaSettingsHandler(http.server.SimpleHTTPRequestHandler):
             if repo_url and (repo_url.startswith("http://") or repo_url.startswith("https://")):
                 # Use signed-by keyring when present; fallback to trusted=yes for local HTTP LAN test mirrors
                 opts = (
-                    "[signed-by=/usr/share/keyrings/kaolaos.gpg]"
-                    if Path("/usr/share/keyrings/kaolaos.gpg").exists() and repo_url.startswith("https://")
+                    "[signed-by=/usr/share/keyrings/kaolaos-archive-keyring.gpg]"
+                    if Path("/usr/share/keyrings/kaolaos-archive-keyring.gpg").exists() and repo_url.startswith("https://")
                     else "[trusted=yes]"
                 )
                 line = f"deb {opts} {repo_url} bookworm main"

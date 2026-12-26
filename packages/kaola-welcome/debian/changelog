@@ -1,3 +1,9 @@
+kaola-welcome (0.9.0-1) bookworm; urgency=medium
+
+  * Switch Welcome icon to kaola-welcome.svg and neutralize desktop layout labels for trademark compliance.
+
+ -- Kaola Official <official@kaolaos.vn>  Sat, 26 Dec 2026 11:55:00 +0700
+
 kaola-welcome (0.3.0-1) bookworm; urgency=medium
 
   * Initial Kaola Welcome (OOBE) and live Win11/Win10 layout switcher for KaolaOS 0.3-Alpha.

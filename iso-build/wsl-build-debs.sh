@@ -19,7 +19,8 @@ echo "[KaolaOS] Syncing workspace to native ext4 (/root/kaolaos-build)..."
 rm -rf /root/kaolaos-build
 mkdir -p /root/kaolaos-build
 cp -r /mnt/c/laragon/www/kaolaOS/packages /root/kaolaos-build/
-cp -r /mnt/c/laragon/www/kaolaOS/iso-build /root/kaolaos-build/
+mkdir -p /root/kaolaos-build/iso-build
+rsync -a --exclude 'out/' /mnt/c/laragon/www/kaolaOS/iso-build/ /root/kaolaos-build/iso-build/
 mkdir -p /root/kaolaos-build/packages/kaola-store/usr/share/kaola-store
 cp -r /mnt/c/laragon/www/kaolaOS/apps/kaola-store/dist /root/kaolaos-build/packages/kaola-store/usr/share/kaola-store/
 mkdir -p /root/kaolaos-build/packages/kaola-welcome/usr/share/kaola-welcome
