@@ -184,6 +184,9 @@ def handle_launch(payload: dict) -> dict:
         if slug == "kaola-chat":
             subprocess.Popen(["kaola-chat-desktop"])
             return {"ok": True, "message": f'Đang mở "{name}"...'}
+        if slug == "kaola-ai":
+            subprocess.Popen(["kaola-ai-desktop"])
+            return {"ok": True, "message": f'Đang mở "{name}"...'}
         subprocess.Popen([slug])
         return {"ok": True, "message": f'Đang mở "{name}"...'}
     except Exception as exc:

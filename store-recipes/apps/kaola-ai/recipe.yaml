@@ -1,0 +1,11 @@
+id: vn.kaola.ai
+name: Trợ Lý Kaola AI
+summary_vi: Trợ lý trí tuệ nhân tạo đa năng viết bằng Rust + Tauri v2 siêu nhẹ, tích hợp khay hệ thống và đồng bộ tài khoản Kaola ID.
+category: ai
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-ai/kaola-ai_3.1.0_amd64.deb"

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T15:21:22.917Z",
-  "count": 39,
+  "generated_at": "2026-12-27T07:31:51.510Z",
+  "count": 40,
   "apps": [
     {
       "id": "vn.kaola.printers-vn",
@@ -44,7 +44,7 @@
       "maintainer": "Kaola Official <official@kaolaos.vn>",
       "source": {
         "type": "upstream_deb",
-        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-crm/kaola-crm_1.0.0_amd64.deb"
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-crm/kaola-crm_1.0.0-1_all.deb"
       },
       "slug": "kaola-crm"
     },
@@ -89,7 +89,7 @@
       "maintainer": "Kaola Official <official@kaolaos.vn>",
       "source": {
         "type": "upstream_deb",
-        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-pos/kaola-pos_1.0.0_amd64.deb"
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-pos/kaola-pos_1.0.0-1_all.deb"
       },
       "slug": "kaola-pos"
     },
@@ -104,9 +104,24 @@
       "maintainer": "Kaola Official <official@kaolaos.vn>",
       "source": {
         "type": "upstream_deb",
-        "url": "https://repo.kaolaos.vn/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0_amd64.deb"
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-xml-viewer/kaola-xml-viewer_0.9.0-1_all.deb"
       },
       "slug": "kaola-xml-viewer"
+    },
+    {
+      "id": "vn.kaola.ai",
+      "name": "Trợ Lý Kaola AI",
+      "summary_vi": "Trợ lý trí tuệ nhân tạo đa năng viết bằng Rust + Tauri v2 siêu nhẹ, tích hợp khay hệ thống và đồng bộ tài khoản Kaola ID.",
+      "category": "ai",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-ai/kaola-ai_3.1.0_amd64.deb"
+      },
+      "slug": "kaola-ai"
     },
     {
       "id": "com.dropbox.Client",
