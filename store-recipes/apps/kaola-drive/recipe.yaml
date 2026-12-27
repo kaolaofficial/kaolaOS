@@ -1,11 +1,11 @@
 id: vn.kaola.drive
 name: Kaola Drive
-summary_vi: Ổ đĩa đám mây tích hợp thẳng vào trình quản lý tệp, đồng bộ theo nhu cầu và hỗ trợ triển khai On-Premise cho B2G.
+summary_vi: Ổ đĩa đám mây siêu nhẹ viết bằng Rust + Tauri v2 tích hợp thẳng vào trình quản lý tệp, đồng bộ theo nhu cầu và hỗ trợ On-Premise cho B2G.
 category: utilities
 format: deb
 trust_tier: official
-license: Kaola-Commercial-FreeTier
+license: MIT
 maintainer: "Kaola Official <official@kaolaos.vn>"
 source:
   type: upstream_deb
-  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-drive/kaola-drive_1.0.2_amd64.deb"
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-drive/kaola-drive_2.0.0_amd64.deb"
