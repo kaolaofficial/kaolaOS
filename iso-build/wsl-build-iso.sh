@@ -50,10 +50,10 @@ mkdir -p "${WORK_DIR}/cache/packages.chroot"
 cp -a "${BUILDER_DIR}/lb-pkg-cache/"* "${WORK_DIR}/cache/packages.chroot/" 2>/dev/null || true
 chmod +x "${WORK_DIR}/build-iso.sh"
 
-echo "[KaolaOS] Running Debian Bookworm live-build (kaolaos-0.8-alpha-amd64.iso)..."
-chroot "${BUILDER_DIR}" /bin/bash -c "cd /workspace && KAOLA_VERSION=0.8-alpha ./build-iso.sh"
+echo "[KaolaOS] Running Debian Bookworm live-build (kaolaos-0.9-alpha-amd64.iso)..."
+chroot "${BUILDER_DIR}" /bin/bash -c "cd /workspace && KAOLA_VERSION=0.9-alpha ./build-iso.sh"
 
 mkdir -p "${OUT_WIN}"
-cp "${WORK_DIR}"/kaolaos-0.8-alpha-amd64.iso* "${OUT_WIN}/"
+cp "${WORK_DIR}"/kaolaos-0.9-alpha-amd64.iso* "${OUT_WIN}/"
 echo "[KaolaOS] ISO build finished and copied to ${OUT_WIN}:"
-ls -lh "${OUT_WIN}"/kaolaos-0.8-alpha-amd64.iso*
+ls -lh "${OUT_WIN}"/kaolaos-0.9-alpha-amd64.iso*

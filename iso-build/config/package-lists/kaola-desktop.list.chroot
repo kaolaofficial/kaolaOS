@@ -8,9 +8,12 @@ linux-headers-amd64
 broadcom-sta-dkms
 firmware-linux
 firmware-linux-nonfree
+firmware-amd-graphics
+firmware-misc-nonfree
 firmware-realtek
 firmware-iwlwifi
 firmware-atheros
+brightnessctl
 network-manager
 network-manager-gnome
 # Tối ưu pin & nhiệt độ cho mọi laptop (Windows/ThinkPad/Dell/HP) + MacBook Intel
@@ -46,9 +49,10 @@ apparmor-utils
 ufw
 ntfs-3g
 
-# 4. Installer (Calamares) & Bootloader (UEFI + Dual-boot)
+# 4. Installer (Calamares) & Bootloader (Hybrid Legacy BIOS MBR + UEFI + Dual-boot)
 calamares
 calamares-settings-debian
+grub-pc-bin
 grub-efi-amd64
 grub-efi-amd64-bin
 efibootmgr
