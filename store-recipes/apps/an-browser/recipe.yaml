@@ -1,0 +1,11 @@
+id: vn.kaola.an-browser
+name: An Browser
+summary_vi: Trình duyệt thuần Việt an toàn & sạch quảng cáo với lõi bảo mật Rust cục bộ (chặn quảng cáo ABPVN, chống lừa đảo ngân hàng/dịch vụ công VN, Két Giao Dịch).
+category: utilities
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/a/an-browser/an-browser_0.1.0-beta_amd64.deb"

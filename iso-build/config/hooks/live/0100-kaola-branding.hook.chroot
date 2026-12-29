@@ -131,11 +131,14 @@ WantedBy=multi-user.target
 EOF
 systemctl enable kaola-enable-repo.service 2>/dev/null || true
 
-# Đặt Kaola Files làm trình quản lý tệp mặc định (Win+E & mở thư mục)
+# Đặt Kaola Files làm trình quản lý tệp mặc định & An Browser làm trình duyệt mặc định
 mkdir -p /etc/skel/.config
 cat << 'EOF' > /etc/skel/.config/mimeapps.list
 [Default Applications]
 inode/directory=kaola-files.desktop
+text/html=an-browser.desktop
+x-scheme-handler/http=an-browser.desktop
+x-scheme-handler/https=an-browser.desktop
 EOF
 
 echo "[KaolaOS Hook] Setting up Desktop shortcuts (Kaola Store & Cài đặt KaolaOS)..."

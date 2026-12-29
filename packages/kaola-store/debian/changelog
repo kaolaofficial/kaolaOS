@@ -1,3 +1,9 @@
+kaola-store (0.9.3-1) bookworm; urgency=medium
+
+  * Add An Browser 0.1.0-beta (Linux amd64) to Kaola Store (41 apps total) and pin default Kaola quartet on taskbar.
+
+ -- Kaola Official <official@kaolaos.vn>  Tue, 29 Dec 2026 12:59:00 +0700
+
 kaola-store (0.9.2-1) bookworm; urgency=medium
 
   * Add Trợ Lý Kaola AI 3.1.0 (Rust + Tauri v2) to Kaola Store (40 apps total).

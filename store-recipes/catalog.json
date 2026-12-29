@@ -1,8 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T07:31:51.510Z",
-  "count": 40,
+  "generated_at": "2026-12-29T05:59:35.192Z",
+  "count": 41,
   "apps": [
+    {
+      "id": "vn.kaola.an-browser",
+      "name": "An Browser",
+      "summary_vi": "Trình duyệt thuần Việt an toàn & sạch quảng cáo với lõi bảo mật Rust cục bộ (chặn quảng cáo ABPVN, chống lừa đảo ngân hàng/dịch vụ công VN, Két Giao Dịch).",
+      "category": "utilities",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/a/an-browser/an-browser_0.1.0-beta_amd64.deb"
+      },
+      "slug": "an-browser"
+    },
     {
       "id": "vn.kaola.printers-vn",
       "name": "Bộ Driver Máy in Việt Nam",
@@ -51,15 +66,15 @@
     {
       "id": "vn.kaola.drive",
       "name": "Kaola Drive",
-      "summary_vi": "Ổ đĩa đám mây tích hợp thẳng vào trình quản lý tệp, đồng bộ theo nhu cầu và hỗ trợ triển khai On-Premise cho B2G.",
+      "summary_vi": "Ổ đĩa đám mây siêu nhẹ viết bằng Rust + Tauri v2 tích hợp thẳng vào trình quản lý tệp, đồng bộ theo nhu cầu và hỗ trợ On-Premise cho B2G.",
       "category": "utilities",
       "format": "deb",
       "trust_tier": "official",
-      "license": "Kaola-Commercial-FreeTier",
+      "license": "MIT",
       "maintainer": "Kaola Official <official@kaolaos.vn>",
       "source": {
         "type": "upstream_deb",
-        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-drive/kaola-drive_1.0.2_amd64.deb"
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-drive/kaola-drive_2.0.0_amd64.deb"
       },
       "slug": "kaola-drive"
     },

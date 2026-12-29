@@ -3,14 +3,18 @@
     "type": "generic",
     "default": [
       "kaola-files.desktop",
-      "firefox-esr.desktop",
+      "an-browser.desktop",
       "kaola-store.desktop",
+      "Kaola Office.desktop",
+      "Kaola Chat.desktop",
       "kaola-settings.desktop"
     ],
     "value": [
       "kaola-files.desktop",
-      "firefox-esr.desktop",
+      "an-browser.desktop",
       "kaola-store.desktop",
+      "Kaola Office.desktop",
+      "Kaola Chat.desktop",
       "kaola-settings.desktop"
     ]
   },
