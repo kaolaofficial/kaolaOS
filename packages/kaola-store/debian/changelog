@@ -1,3 +1,9 @@
+kaola-store (0.9.6-1) bookworm; urgency=medium
+
+  * Refine Store UI to 60-30-10 neutral charcoal typography with Windows 11-style active sidebar indicator.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 10:45:00 +0700
+
 kaola-store (0.9.5-1) bookworm; urgency=medium
 
   * Expand Games & Entertainment category to 17 copyright-clean titles (58 apps total) and upgrade Kaola Mini Games to 6 games.

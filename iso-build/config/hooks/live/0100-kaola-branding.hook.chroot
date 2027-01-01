@@ -45,36 +45,9 @@ find /usr/share/themes/Fluent-round-teal-* -type f -name '*.css' -exec sed -i \
     -e 's/#00897b/#20498B/Ig' \
     -e 's/0, 150, 136/32, 73, 139/g' {} + || true
 
-# Ép màu nền thanh Taskbar đúng mã #EEEEEE + giãn cách Start Menu thoáng đẹp
-if [ -f /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css ]; then
-cat << 'EOF' >> /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css
-
-/* KaolaOS Custom Taskbar Color (#EEEEEE) & Start Menu Spacing */
-.panel-top, .panel-bottom, .panel-left, .panel-right {
-    background-color: #EEEEEE !important;
-    color: #1E293B !important;
-    border-top: 1px solid #D8D8D8 !important;
-    box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.06) !important;
-}
-.panel-bottom .applet-label,
-.panel-bottom .applet-box,
-.panel-bottom .window-list-item-label {
-    color: #1E293B !important;
-}
-.menu-application-button,
-.menu-application-button-selected,
-.menu-category-button,
-.menu-category-button-selected {
-    padding: 9px 14px !important;
-    margin: 2px 4px !important;
-    border-radius: 8px !important;
-}
-.menu-application-button-selected,
-.menu-category-button-selected {
-    background-color: #20498B !important;
-    color: #FFFFFF !important;
-}
-EOF
+# Áp dụng CSS Cinnamon sắc nét 60-30-10 (#EEEEEE taskbar, menu trắng sắc nét, chữ đen dịu)
+if [ -f /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css ] && [ -f /usr/share/kaola/kaola-cinnamon-crisp.css ]; then
+    cat /usr/share/kaola/kaola-cinnamon-crisp.css >> /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css
 fi
 chmod 755 /usr/bin/kaola-init-folders || true
 

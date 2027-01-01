@@ -1,4 +1,6 @@
 usr/share/glib-2.0/schemas/99-kaola-windows-ux.gschema.override /usr/share/glib-2.0/schemas/
+etc/fonts/conf.d/90-kaola-crisp-fonts.conf /etc/fonts/conf.d/
+usr/share/kaola/kaola-cinnamon-crisp.css /usr/share/kaola/
 usr/share/kaola/kaola-logo.svg /usr/share/kaola/
 usr/share/kaola/kaola-store.svg /usr/share/kaola/
 usr/share/kaola/kaola-welcome.svg /usr/share/kaola/

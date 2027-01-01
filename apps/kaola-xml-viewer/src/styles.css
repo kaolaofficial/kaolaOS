@@ -63,7 +63,7 @@ body {
 .brand-title {
   font-size: 14.5px;
   font-weight: 700;
-  color: var(--kaola);
+  color: var(--text);
 }
 
 .brand-sub {
@@ -195,7 +195,7 @@ body {
   align-items: center;
   font-size: 12px;
   font-weight: 700;
-  color: var(--kaola);
+  color: var(--text);
 }
 
 .item-seller {
@@ -257,7 +257,7 @@ body {
 
 .view-tab.active {
   background: #fff;
-  color: var(--kaola);
+  color: var(--text);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -345,8 +345,8 @@ body {
 }
 
 .items-table th {
-  background: var(--kaola-soft);
-  color: var(--kaola);
+  background: #f8fafc;
+  color: var(--text);
   font-weight: 700;
   text-align: center;
 }
@@ -444,7 +444,7 @@ body {
 
 .empty-state h2 {
   font-size: 18px;
-  color: var(--kaola);
+  color: var(--text);
   margin: 12px 0 6px;
 }
 

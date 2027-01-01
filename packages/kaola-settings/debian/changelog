@@ -1,3 +1,9 @@
+kaola-settings (0.9.1-1) bookworm; urgency=medium
+
+  * Refine UI to 60-30-10 neutral charcoal typography with restrained Kaola Blue accents.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 10:45:00 +0700
+
 kaola-settings (0.9.0-1) bookworm; urgency=medium
 
   * Add real Kaola Update (APT + Unattended Upgrades + repo.kaola.vn mirror config) section in Kaola Settings.

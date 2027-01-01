@@ -1,3 +1,9 @@
+kaola-files (0.9.1-1) bookworm; urgency=medium
+
+  * Refine Files UI to 60-30-10 neutral charcoal typography for active tabs and breadcrumb bar.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 10:45:00 +0700
+
 kaola-files (0.1.0-1) bookworm; urgency=medium
 
   * Initial Windows 11-style multi-tab Kaola Files explorer for KaolaOS.

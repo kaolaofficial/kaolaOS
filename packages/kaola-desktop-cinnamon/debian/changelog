@@ -1,3 +1,9 @@
+kaola-desktop-cinnamon (0.9.2-1) bookworm; urgency=medium
+
+  * Apply crisp 60-30-10 neutral Cinnamon shell theme (opaque white menus, charcoal #111827 text, soft gray hover) and subpixel RGB font rendering.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 10:50:00 +0700
+
 kaola-desktop-cinnamon (0.9.0-1) bookworm; urgency=medium
 
   * Add dedicated Fluent SVG icons for Kaola Store (kaola-store.svg) and Kaola Welcome (kaola-welcome.svg) to separate taskbar icons from Start Menu.

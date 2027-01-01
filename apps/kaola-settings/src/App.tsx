@@ -411,7 +411,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><RotateCcw size={20} color="#20498B" /></span>
+                    <span className="row-icon"><RotateCcw size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Khôi phục hệ thống 1-click (Btrfs Snapper)</div>
                       <div className="row-desc">Quay lại trạng thái ổn định trước đó nếu gặp lỗi cập nhật</div>
@@ -451,7 +451,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><Printer size={20} color="#20498B" /></span>
+                    <span className="row-icon"><Printer size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Máy in & Máy quét Việt Nam</div>
                       <div className="row-desc">Tự nhận Canon LBP 2900/6030, HP, Brother, POS & Scan</div>
@@ -467,7 +467,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><KeyRound size={20} color="#20498B" /></span>
+                    <span className="row-icon"><KeyRound size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">USB Token & Chữ ký số (PKCS#11)</div>
                       <div className="row-desc">
@@ -676,7 +676,7 @@ export default function App() {
               <div className="card-stack">
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><LayoutGrid size={20} color="#20498B" /></span>
+                    <span className="row-icon"><LayoutGrid size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Kaola Store — Kho ứng dụng</div>
                       <div className="row-desc">Cài/gỡ ứng dụng APT, Flatpak Sandbox & PWA có kiểm định 3 cấp</div>
@@ -705,7 +705,7 @@ export default function App() {
               <div className="card-stack">
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><Cloud size={20} color="#20498B" /></span>
+                    <span className="row-icon"><Cloud size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Chế độ định danh Kaola ID</div>
                       <div className="row-desc">1 tài khoản duy nhất cho Kaola Drive, Kaola Office & Kaola MDM</div>
@@ -746,7 +746,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><Keyboard size={20} color="#20498B" /></span>
+                    <span className="row-icon"><Keyboard size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Bộ gõ Tiếng Việt</div>
                       <div className="row-desc">Phím chuyển nhanh: Ctrl + Space · Bảng mã Unicode</div>
@@ -804,7 +804,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><Building2 size={20} color="#20498B" /></span>
+                    <span className="row-icon"><Building2 size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Chính sách quản trị B2G (Kaola MDM)</div>
                       <div className="row-desc">Khóa kho ứng dụng cộng đồng & đồng bộ chính sách cơ quan</div>
@@ -846,7 +846,7 @@ export default function App() {
                   <div className="row-left">
                     <span className="row-icon">
                       {upgradablePkgs.length > 0 ? (
-                        <Download size={22} color="#20498B" />
+                        <Download size={22} color="#374151" />
                       ) : (
                         <CheckCircle2 size={22} color="#16a34a" />
                       )}
@@ -932,7 +932,7 @@ export default function App() {
 
                 <div className="setting-row">
                   <div className="row-left">
-                    <span className="row-icon"><RefreshCw size={20} color="#20498B" /></span>
+                    <span className="row-icon"><RefreshCw size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Tự động cập nhật nền (Unattended Upgrades)</div>
                       <div className="row-desc">Tự động kiểm tra và cài đặt bản vá bảo mật & gói Kaola mới mỗi ngày</div>
@@ -950,7 +950,7 @@ export default function App() {
 
                 <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
                   <div className="row-left">
-                    <span className="row-icon"><Server size={20} color="#20498B" /></span>
+                    <span className="row-icon"><Server size={20} color="#374151" /></span>
                     <div>
                       <div className="row-title">Máy chủ kho cập nhật (APT Repo / Mirror nội bộ B2G & LAN)</div>
                       <div className="row-desc">

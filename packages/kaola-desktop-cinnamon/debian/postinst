@@ -5,6 +5,19 @@ if [ "$1" = "configure" ]; then
     if command -v glib-compile-schemas >/dev/null 2>&1; then
         glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
     fi
+
+    # Áp dụng CSS Cinnamon sắc nét 60-30-10 (loại bỏ khối xanh gắt cũ nếu có)
+    THEME_CSS="/usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css"
+    CRISP_CSS="/usr/share/kaola/kaola-cinnamon-crisp.css"
+    if [ -f "$THEME_CSS" ] && [ -f "$CRISP_CSS" ]; then
+        sed -i '/\/\* KaolaOS Custom Taskbar Color/,/^EOF$/d' "$THEME_CSS" 2>/dev/null || true
+        sed -i '/\/\* === KAOLAOS-CRISP-60-30-10-START === \*\//,/\/\* === KAOLAOS-CRISP-60-30-10-END === \*\//d' "$THEME_CSS" 2>/dev/null || true
+        cat "$CRISP_CSS" >> "$THEME_CSS"
+    fi
+
+    if command -v fc-cache >/dev/null 2>&1; then
+        fc-cache -f >/dev/null 2>&1 || true
+    fi
 fi
 
 #DEBHELPER#

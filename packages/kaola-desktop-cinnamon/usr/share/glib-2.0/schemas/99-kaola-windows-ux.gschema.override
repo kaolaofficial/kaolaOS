@@ -22,12 +22,20 @@ gtk-theme='Fluent-round-teal-Light'
 icon-theme='Win11'
 cursor-theme='Adwaita'
 clock-use-24h=true
+font-name='Noto Sans 10'
+document-font-name='Noto Sans 10'
+monospace-font-name='Liberation Mono 10'
+
+[org.cinnamon.settings-daemon.plugins.xsettings]
+antialiasing='rgba'
+hinting='slight'
 
 [org.cinnamon.theme]
 name='Fluent-round-teal-Light'
 
 [org.cinnamon.desktop.wm.preferences]
 theme='Fluent-round-teal-Light'
+titlebar-font='Noto Sans Semi-Bold 10'
 button-layout=':minimize,maximize,close'
 
 [org.cinnamon.desktop.keybindings.media-keys]
