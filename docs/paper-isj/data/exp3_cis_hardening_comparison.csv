@@ -1,0 +1,15 @@
+control_id,description,kaolaos_config,debian_default,verified_in_repo
+CIS-3.2.1,Chống giả mạo địa chỉ IP (rp_filter),net.ipv4.conf.all.rp_filter=1,0 (tắt mặc định),True
+CIS-3.2.2,Chống tấn công SYN flood,net.ipv4.tcp_syncookies=1,1 (bật),True
+CIS-3.2.3,Chặn ICMP Redirects (IPv4/IPv6),accept_redirects=0,1 (cho phép),True
+CIS-3.2.4,Chặn gửi ICMP Redirects,send_redirects=0,1 (cho phép),True
+CIS-3.2.5,Chặn Source Routing,accept_source_route=0,0 / không khóa,True
+CIS-1.5.x,Ẩn địa chỉ con trỏ kernel,kernel.kptr_restrict=2,0 (mở),True
+CIS-1.5.x,Hạn chế user thường đọc dmesg,kernel.dmesg_restrict=1,0 (mở),True
+CIS-1.5.x,Giới hạn ptrace chống tiêm tiến trình,kernel.yama.ptrace_scope=1,0 (mở),True
+CIS-3.5.1,Tường lửa mặc định chặn toàn bộ inbound,ufw default deny incoming + enable,Không cài/tắt,True
+CIS-1.6.1,Kiểm soát truy cập bắt buộc MAC,AppArmor Enforce,Cài nhưng ít profile,True
+B2G-Supply,Loại bỏ Snap / Telemetry nước ngoài,"Không cài snapd, Zero Telemetry",Ubuntu bật Snap+Telemetry,True
+B2G-Recovery,Khôi phục hệ thống 1-click CoW + Mã hóa,Btrfs + Snapper + grub-btrfs + LUKS2,ext4 không snapshot,True
+B2G-SBOM,Sinh SBOM chuẩn CycloneDX + SHA256 mỗi ISO,CycloneDX 1.7 (Syft) + SHA256,Không có mặc định,True
+B2G-PKI,Tích hợp PKCS#11 USB Token cho trình duyệt/Office,opensc-pkcs11.so via p11-kit,Chưa cấu hình,True

@@ -1,0 +1,59 @@
+app_dir,id,name,category,format,trust_tier,source_type,schema_valid,policy_valid,errors
+aisleriot,org.gnome.Aisleriot,Xếp bài Solitaire (AisleRiot),games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+an-browser,vn.kaola.an-browser,An Browser,utilities,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+bhxh-vn-pwa,vn.kaola.community.bhxh,Bảo hiểm xã hội Điện tử (BHXH),gov-finance,pwa,community,pwa_url,True,True,
+canva-pwa,vn.kaola.community.canva,Canva,office,pwa,community,pwa_url,True,True,
+chatgpt-pwa,vn.kaola.community.chatgpt,ChatGPT,ai,pwa,community,pwa_url,True,True,
+claude-pwa,vn.kaola.community.claude,Claude AI,ai,pwa,community,pwa_url,True,True,
+dichvucong-pwa,vn.kaola.community.dichvucong,Cổng Dịch vụ công Quốc gia,gov-finance,pwa,community,pwa_url,True,True,
+dropbox,com.dropbox.Client,Dropbox,utilities,flatpak,verified,flathub,True,True,
+etax-vn-pwa,vn.kaola.community.etax,Thuế điện tử (eTax),gov-finance,pwa,community,pwa_url,True,True,
+extremetuxracer,net.sourceforge.ExtremeTuxRacer,Extreme Tux Racer,games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+firefox-esr,org.mozilla.firefox,Mozilla Firefox ESR,utilities,deb,verified,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+flameshot,org.flameshot.Flameshot,Flameshot,utilities,deb,verified,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+frozen-bubble,org.frozenbubble.FrozenBubble,Frozen Bubble — Bắn bóng màu,games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+gemini-pwa,vn.kaola.community.gemini,Google Gemini,ai,pwa,community,pwa_url,True,True,
+gnome-chess,org.gnome.Chess,Cờ Vua 2D/3D (GNOME Chess),games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+gnome-mahjongg,org.gnome.Mahjongg,Mạt chược xếp hình (Mahjongg),games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+gnome-mines,org.gnome.Mines,Dò mìn cổ điển (GNOME Mines),games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+gnome-sudoku,org.gnome.Sudoku,Sudoku Trí tuệ,games,deb,verified,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+google-chrome,com.google.Chrome,Google Chrome,utilities,flatpak,verified,flathub,True,True,
+google-drive-pwa,vn.kaola.community.google-drive,Google Drive,utilities,pwa,community,pwa_url,True,True,
+google-meet-pwa,vn.kaola.community.google-meet,Google Meet,communication,pwa,community,pwa_url,True,True,
+kaola-ai,vn.kaola.ai,Trợ Lý Kaola AI,ai,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-chat,vn.kaola.chat,Kaola Chat,communication,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-crm,vn.kaola.crm,Kaola CRM (Quản lý Khách hàng Offline),business,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-drive,vn.kaola.drive,Kaola Drive,utilities,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-games,vn.kaola.games,Kaola Mini Games,games,deb,official,upstream_deb,False,False,Invalid category: games; Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-office,vn.kaola.office,Kaola Office 3.0,office,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-pos,vn.kaola.pos,Kaola POS (Bán hàng Offline),business,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-printers-vn,vn.kaola.printers-vn,Bộ Driver Máy in Việt Nam,utilities,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+kaola-xml-viewer,vn.kaola.xml-viewer,Kaola XML Invoice Viewer,gov-finance,deb,official,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+libreoffice,org.libreoffice.LibreOffice,LibreOffice (Đầy đủ),office,deb,verified,upstream_deb,True,False,Policy violation: upstream_deb missing sha256/ref integrity anchor
+lichess-pwa,org.lichess.pwa,Lichess — Cờ Vua Trực tuyến,games,pwa,verified,pwa_url,False,False,Invalid category: games
+luanti,org.luanti.luanti,Luanti — Xây dựng Khối vuông,games,flatpak,verified,flathub,False,False,Invalid category: games
+microsoft-edge,com.microsoft.Edge,Microsoft Edge,utilities,flatpak,verified,flathub,True,True,
+microsoft-teams-pwa,vn.kaola.community.teams,Microsoft Teams,communication,pwa,community,pwa_url,True,True,
+mindustry,com.github.Anuken.Mindustry,Mindustry — Thủ thành & Nhà máy,games,flatpak,verified,flathub,False,False,Invalid category: games
+notebooklm-pwa,vn.kaola.community.notebooklm,Google NotebookLM,ai,pwa,community,pwa_url,True,True,
+notion-pwa,vn.kaola.community.notion,Notion,office,pwa,community,pwa_url,True,True,
+obsidian,md.obsidian.Obsidian,Obsidian,office,flatpak,verified,flathub,True,True,
+okular-pdf,org.kde.okular,Okular PDF & Ký số,office,flatpak,verified,flathub,True,True,
+onedrive-pwa,vn.kaola.community.onedrive,Microsoft OneDrive,utilities,pwa,community,pwa_url,True,True,
+onlyoffice-desktop,org.onlyoffice.desktopeditors,ONLYOFFICE Desktop Editors,office,flatpak,verified,flathub,True,True,
+openttd,org.openttd.OpenTTD,OpenTTD — Mô phỏng Vận tải,games,flatpak,verified,flathub,False,False,Invalid category: games
+pdf-arranger,com.github.jeromerobert.pdfarranger,PDF Arranger,office,flatpak,verified,flathub,True,True,
+rustdesk,com.rustdesk.RustDesk,RustDesk (Hỗ trợ từ xa),utilities,flatpak,verified,flathub,True,True,
+slack,com.slack.Slack,Slack,communication,flatpak,verified,flathub,True,True,
+steam,com.valvesoftware.Steam,Steam,games,flatpak,verified,flathub,False,False,Invalid category: games
+supertux,org.supertuxproject.SuperTux,SuperTux — Phiêu lưu 2D,games,flatpak,verified,flathub,False,False,Invalid category: games
+supertuxkart,net.supertuxkart.SuperTuxKart,SuperTuxKart — Đua xe 3D,games,flatpak,verified,flathub,False,False,Invalid category: games
+telegram,org.telegram.desktop,Telegram Desktop,communication,flatpak,verified,flathub,True,True,
+thunderbird,org.mozilla.thunderbird,Thunderbird Mail & Calendar,communication,flatpak,verified,flathub,True,True,
+viber,com.viber.Viber,Viber Desktop,communication,flatpak,verified,flathub,True,True,
+vlc,org.videolan.vlc,VLC Media Player,media,flatpak,verified,flathub,True,True,
+vscode,com.visualstudio.code,Visual Studio Code,developer,flatpak,verified,flathub,True,True,
+wesnoth,org.wesnoth.Wesnoth,Battle for Wesnoth,games,flatpak,verified,flathub,False,False,Invalid category: games
+zalo-web-pwa,vn.kaola.community.zalo-web,Zalo (Web App),communication,pwa,community,pwa_url,True,True,
+zero-ad,com.play0ad.zeroad,0 A.D. — Đế chế Cổ đại,games,flatpak,verified,flathub,False,False,Invalid category: games
+zoom,us.zoom.Zoom,Zoom Workplace,communication,flatpak,verified,flathub,True,True,

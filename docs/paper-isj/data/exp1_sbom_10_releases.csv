@@ -1,0 +1,11 @@
+version,iso_mb,sbom_mb,sha256_valid,sha256_prefix,spec_version,total_components,deb_packages,npm_packages,python_packages,rust_cargo_packages,kaola_custom_pkgs,sbom_parse_s
+0.1-alpha,1726.31,35.07,True,22144f07a91a,1.7,95411,1637,0,32,0,12,0.41
+0.2-alpha,1754.84,51.35,True,7fb4e839802f,1.7,154459,1635,0,32,0,14,0.68
+0.3-alpha,1754.84,51.36,True,0ff70438d1be,1.7,154474,1637,0,32,0,16,0.67
+0.4-alpha,1765.59,51.36,True,37f068fcfaa5,1.7,154475,1637,0,32,0,16,0.62
+0.5-alpha,1763.86,51.36,True,1a5750e62fbb,1.7,154474,1637,0,32,0,16,0.67
+0.6-alpha,2219.66,52.65,True,2f4d9651d9d7,1.7,158646,1650,0,32,0,24,0.69
+0.7-alpha,2324.59,58.57,True,1206bc80796f,1.7,179553,1700,0,32,0,24,0.76
+0.8-alpha,2336.0,58.66,True,df344471f0f2,1.7,179886,1704,0,32,0,24,0.74
+0.9-alpha,1908.75,57.63,True,fb05aba4f91e,1.7,176485,1726,0,35,0,34,0.73
+1.0-beta,2083.72,57.64,True,fc48e1de9fae,1.7,176532,1730,0,35,0,36,0.62
