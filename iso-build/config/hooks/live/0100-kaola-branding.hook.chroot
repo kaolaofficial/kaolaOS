@@ -45,9 +45,15 @@ find /usr/share/themes/Fluent-round-teal-* -type f -name '*.css' -exec sed -i \
     -e 's/#00897b/#20498B/Ig' \
     -e 's/0, 150, 136/32, 73, 139/g' {} + || true
 
-# Áp dụng CSS Cinnamon sắc nét 60-30-10 (#EEEEEE taskbar, menu trắng sắc nét, chữ đen dịu)
+# Áp dụng CSS Cinnamon & GTK3 sắc nét theo bảng màu cloud.kaola.vn
 if [ -f /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css ] && [ -f /usr/share/kaola/kaola-cinnamon-crisp.css ]; then
     cat /usr/share/kaola/kaola-cinnamon-crisp.css >> /usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css
+fi
+if [ -f /usr/share/kaola/kaola-gtk3-crisp.css ]; then
+    for TARGET_GTK in /usr/share/themes/Fluent-round-teal-Light/gtk-3.0/gtk.css /etc/gtk-3.0/gtk.css; do
+        mkdir -p "$(dirname "$TARGET_GTK")" || true
+        cat /usr/share/kaola/kaola-gtk3-crisp.css >> "$TARGET_GTK" || true
+    done
 fi
 chmod 755 /usr/bin/kaola-init-folders || true
 
@@ -63,7 +69,7 @@ for idx in /usr/share/icons/Win11/index.theme /usr/share/icons/Win11-dark/index.
 done
 
 rm -rf /tmp/kaola-themes
-apt-get purge -y -qq git sassc || true
+apt-get purge -y -qq git sassc raspi-firmware || true
 apt-get autoremove -y -qq || true
 
 # Cấu hình màn hình đăng nhập LightDM Slick Greeter mang hình nền KaolaOS

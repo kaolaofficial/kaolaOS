@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Flameshot
+Name[vi]=Chụp ảnh màn hình (Flameshot)
+Comment=Powerful yet simple to use screenshot software
+Comment[vi]=Chụp ảnh màn hình nhanh, vẽ mũi tên, làm mờ và sao chép
+Exec=flameshot
+Icon=org.flameshot.Flameshot
+Terminal=false
+Categories=Graphics;Utility;
+X-GNOME-Autostart-enabled=true

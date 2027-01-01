@@ -82,6 +82,7 @@ export default function App() {
   const [catalogSource, setCatalogSource] = useState<CatalogSource>('bundled');
   const [syncingCatalog, setSyncingCatalog] = useState(false);
 
+  const [activeSection, setActiveSection] = useState<'apps' | 'games'>('apps');
   const [selectedCategory, setSelectedCategory] = useState<AppCategory | 'all'>('all');
   const [selectedTier, setSelectedTier] = useState<TrustTier | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -128,13 +129,17 @@ export default function App() {
     refreshCatalog(false);
   }, []);
 
-  // Lọc ứng dụng theo chính sách MDM, danh mục, tầng tin cậy và từ khóa
+  // Lọc ứng dụng theo khu vực (Ứng dụng / Trò chơi), chính sách MDM, danh mục, tầng tin cậy và từ khóa
   const visibleRecipes = useMemo(() => {
     return allRecipes.filter((app) => {
+      const isGame = app.category === 'games';
+      if (activeSection === 'apps' && isGame) return false;
+      if (activeSection === 'games' && !isGame) return false;
+
       if (mdmPolicy === 'verified_only' && app.trust_tier === 'community') {
         return false;
       }
-      if (selectedCategory !== 'all' && app.category !== selectedCategory) {
+      if (activeSection === 'apps' && selectedCategory !== 'all' && app.category !== selectedCategory) {
         return false;
       }
       if (selectedTier !== 'all' && app.trust_tier !== selectedTier) {
@@ -150,11 +155,22 @@ export default function App() {
       }
       return true;
     });
-  }, [allRecipes, mdmPolicy, selectedCategory, selectedTier, searchQuery]);
+  }, [allRecipes, activeSection, mdmPolicy, selectedCategory, selectedTier, searchQuery]);
+
+  const sectionCounts = useMemo(() => {
+    const allowed = allRecipes.filter(
+      (a) => !(mdmPolicy === 'verified_only' && a.trust_tier === 'community')
+    );
+    const games = allowed.filter((a) => a.category === 'games').length;
+    return {
+      apps: allowed.length - games,
+      games,
+    };
+  }, [allRecipes, mdmPolicy]);
 
   const countsByCategory = useMemo(() => {
     const base = allRecipes.filter(
-      (a) => !(mdmPolicy === 'verified_only' && a.trust_tier === 'community')
+      (a) => a.category !== 'games' && !(mdmPolicy === 'verified_only' && a.trust_tier === 'community')
     );
     const map: Record<string, number> = { all: base.length };
     for (const app of base) {
@@ -238,31 +254,97 @@ export default function App() {
           <div>
             <div className="brand-title">Kaola Store</div>
             <div className="brand-sub">
-              {isTauriRuntime() ? 'Native Tauri Engine' : 'KaolaOS 0.4 Alpha'}
+              {isTauriRuntime() ? 'Native Engine' : 'KaolaOS 1.0 Beta'}
             </div>
           </div>
         </div>
 
-        <div>
-          <div className="nav-section-label">Danh mục</div>
-          <nav className="nav-list">
-            {(
-              ['all', 'ai', 'office', 'business', 'gov-finance', 'communication', 'utilities', 'developer', 'media'] as const
-            ).map((cat) => (
+        {/* Chuyển đổi 2 khu vực chính: Ứng dụng & Trò chơi */}
+        <div className="section-switcher" role="tablist" aria-label="Khu vực kho">
+          <button
+            role="tab"
+            aria-selected={activeSection === 'apps'}
+            className={`section-tab ${activeSection === 'apps' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveSection('apps');
+              setSelectedCategory('all');
+            }}
+          >
+            <Layers size={15} />
+            <span>Ứng dụng</span>
+            <span className="section-tab-count">{sectionCounts.apps}</span>
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeSection === 'games'}
+            className={`section-tab ${activeSection === 'games' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveSection('games');
+              setSelectedCategory('games');
+            }}
+          >
+            <Gamepad2 size={15} />
+            <span>Trò chơi</span>
+            <span className="section-tab-count">{sectionCounts.games}</span>
+          </button>
+        </div>
+
+        {activeSection === 'apps' ? (
+          <div>
+            <div className="nav-section-label">Danh mục ứng dụng</div>
+            <nav className="nav-list">
+              {(
+                ['all', 'ai', 'office', 'business', 'gov-finance', 'communication', 'utilities', 'developer', 'media'] as const
+              ).map((cat) => (
+                <button
+                  key={cat}
+                  className={`nav-btn ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  <span className="nav-btn-left">
+                    {CATEGORY_META[cat].icon}
+                    {CATEGORY_META[cat].label}
+                  </span>
+                  <span className="nav-count">{countsByCategory[cat] || 0}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+        ) : (
+          <div>
+            <div className="nav-section-label">Khu Giải trí</div>
+            <nav className="nav-list">
               <button
-                key={cat}
-                className={`nav-btn ${selectedCategory === cat ? 'active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
+                className={`nav-btn ${selectedTier === 'all' ? 'active' : ''}`}
+                onClick={() => setSelectedTier('all')}
               >
                 <span className="nav-btn-left">
-                  {CATEGORY_META[cat].icon}
-                  {CATEGORY_META[cat].label}
+                  <Gamepad2 size={16} />
+                  Tất cả trò chơi
                 </span>
-                <span className="nav-count">{countsByCategory[cat] || 0}</span>
+                <span className="nav-count">{sectionCounts.games}</span>
               </button>
-            ))}
-          </nav>
-        </div>
+              <button
+                className={`nav-btn ${selectedTier === 'official' ? 'active' : ''}`}
+                onClick={() => setSelectedTier('official')}
+              >
+                <span className="nav-btn-left">
+                  <ShieldCheck size={16} />
+                  Kaola Mini Games
+                </span>
+              </button>
+              <button
+                className={`nav-btn ${selectedTier === 'verified' ? 'active' : ''}`}
+                onClick={() => setSelectedTier('verified')}
+              >
+                <span className="nav-btn-left">
+                  <BadgeCheck size={16} />
+                  Mã nguồn mở (B2G)
+                </span>
+              </button>
+            </nav>
+          </div>
+        )}
 
         {/* MDM B2G Policy Simulator */}
         <div className="mdm-card">
@@ -340,16 +422,21 @@ export default function App() {
         <div className="content-wrap">
           <section className="hero-banner">
             <div>
-              <h1>Kho ứng dụng mở & Chuẩn hóa cho Việt Nam</h1>
+              <h1>
+                {activeSection === 'apps'
+                  ? 'Kho ứng dụng chuẩn hóa cho Việt Nam'
+                  : 'Khu Giải trí & Trò chơi'}
+              </h1>
               <p>
-                Tự động điều phối APT, Flatpak Sandbox và PWA từ máy chủ Mirror đặt tại Việt Nam.
-                Mọi ứng dụng đều được quét lỗ hổng, ký số GPG và phân tầng tin cậy minh bạch.
+                {activeSection === 'apps'
+                  ? 'Tự động điều phối APT, Flatpak Sandbox và PWA từ máy chủ Mirror tại Việt Nam. Mọi gói đều được ký số GPG và phân tầng tin cậy minh bạch.'
+                  : 'Tách biệt hoàn toàn khỏi ứng dụng công việc. 100% trò chơi mã nguồn mở & bản quyền sạch, không quảng cáo, cài đặt 1 chạm.'}
               </p>
             </div>
             <div className="hero-stats">
               <div className="stat-chip">
-                <strong>{allRecipes.length}</strong>
-                <span>Recipes thật</span>
+                <strong>{activeSection === 'apps' ? sectionCounts.apps : sectionCounts.games}</strong>
+                <span>{activeSection === 'apps' ? 'Ứng dụng' : 'Trò chơi'}</span>
               </div>
               <div className="stat-chip">
                 <strong>{Object.keys(installedIds).length}</strong>
@@ -398,7 +485,8 @@ export default function App() {
               )}
             </div>
             <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-              Hiển thị <strong>{visibleRecipes.length}</strong> ứng dụng
+              Hiển thị <strong>{visibleRecipes.length}</strong>{' '}
+              {activeSection === 'apps' ? 'ứng dụng' : 'trò chơi'}
             </span>
           </div>
 

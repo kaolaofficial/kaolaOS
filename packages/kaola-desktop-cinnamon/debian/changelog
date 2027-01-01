@@ -1,3 +1,10 @@
+kaola-desktop-cinnamon (0.9.3-1) bookworm; urgency=medium
+
+  * Match https://cloud.kaola.vn/ minimal neutral palette across GTK3 windows and Cinnamon shell (eliminate excessive blue/teal blocks).
+  * Pre-install Flameshot screenshot tool with system tray autostart and Vietnamese Start Menu shortcut.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 13:25:00 +0700
+
 kaola-desktop-cinnamon (0.9.2-1) bookworm; urgency=medium
 
   * Apply crisp 60-30-10 neutral Cinnamon shell theme (opaque white menus, charcoal #111827 text, soft gray hover) and subpixel RGB font rendering.

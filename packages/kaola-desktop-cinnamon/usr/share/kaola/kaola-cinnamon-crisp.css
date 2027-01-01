@@ -1,25 +1,29 @@
 /* === KAOLAOS-CRISP-60-30-10-START === */
-/* KaolaOS Crisp Neutral 60-30-10 Shell Theme:
-   - Solid #EEEEEE taskbar, crisp #111827 charcoal typography
-   - Clean opaque #FFFFFF menus (no hazy blur)
-   - Soft neutral gray #E8ECF2 hover in Start Menu (no loud blue blocks)
-   - Subtle Kaola Blue #20498B only for focused input & active app indicator */
+/* KaolaOS Minimal Neutral Shell Theme (đồng bộ https://cloud.kaola.vn/):
+   - Taskbar #F8FAFC tinh gọn, viền #E2E8F0, chữ đen dịu #0F172A
+   - Menu trắng sắc nét #FFFFFF, không mờ đục, không mảng xanh gắt
+   - Hover/Selected dùng xám dịu #F1F5F9 / #E2E8F0 + chữ #0F172A
+   - Xanh thương hiệu #20498B chỉ xuất hiện tiết chế ở vạch active 2.5px & focus */
 .panel-top, .panel-bottom, .panel-left, .panel-right {
-    background-color: #EEEEEE !important;
-    color: #111827 !important;
-    border-top: 1px solid #D4D7DD !important;
-    box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.05) !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border-top: 1px solid #E2E8F0 !important;
+    box-shadow: 0 -1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 .panel-bottom .applet-label,
 .panel-bottom .applet-box,
 .panel-bottom .window-list-item-label {
-    color: #111827 !important;
+    color: #0F172A !important;
     font-weight: 500 !important;
+}
+.grouped-window-list-item-box:hover {
+    background-color: #E2E8F0 !important;
+    border-radius: 6px !important;
 }
 .grouped-window-list-item-box:active,
 .grouped-window-list-item-box:checked,
 .grouped-window-list-item-box:focus {
-    background-color: rgba(255, 255, 255, 0.85) !important;
+    background-color: #FFFFFF !important;
     box-shadow: inset 0 -2.5px 0 0 #20498B !important;
     border-radius: 6px !important;
 }
@@ -27,18 +31,18 @@
 .popup-menu-boxpointer,
 .popup-menu-content {
     background-color: #FFFFFF !important;
-    color: #111827 !important;
-    border: 1px solid #D4D7DD !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
     border-radius: 10px !important;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10) !important;
 }
 .popup-menu-item {
-    color: #111827 !important;
+    color: #0F172A !important;
 }
 .popup-menu-item:active,
 .popup-menu-item:hover {
-    background-color: #E8ECF2 !important;
-    color: #111827 !important;
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
     border-radius: 6px !important;
 }
 .menu-application-button,
@@ -48,18 +52,18 @@
     padding: 8px 14px !important;
     margin: 2px 4px !important;
     border-radius: 8px !important;
-    color: #111827 !important;
+    color: #0F172A !important;
 }
 .menu-application-button-selected,
 .menu-category-button-selected {
-    background-color: #E8ECF2 !important;
-    color: #111827 !important;
+    background-color: #E2E8F0 !important;
+    color: #0F172A !important;
     font-weight: 600 !important;
     box-shadow: inset 3px 0 0 0 #20498B !important;
 }
 #menu-search-entry {
     background-color: #F8FAFC !important;
-    color: #111827 !important;
+    color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
     border-radius: 8px !important;
 }

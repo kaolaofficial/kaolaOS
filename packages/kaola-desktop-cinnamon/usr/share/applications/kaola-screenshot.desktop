@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chụp ảnh màn hình
+GenericName=Screenshot Tool
+Comment=Chụp vùng màn hình, ghi chú mũi tên, làm mờ thông tin nhạy cảm (Flameshot)
+Exec=flameshot gui
+Icon=org.flameshot.Flameshot
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=screenshot;chup man hinh;flameshot;snipping;

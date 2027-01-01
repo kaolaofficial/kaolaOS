@@ -6,13 +6,24 @@ if [ "$1" = "configure" ]; then
         glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
     fi
 
-    # Áp dụng CSS Cinnamon sắc nét 60-30-10 (loại bỏ khối xanh gắt cũ nếu có)
+    # Áp dụng CSS Cinnamon sắc nét 60-30-10 theo bảng màu cloud.kaola.vn
     THEME_CSS="/usr/share/themes/Fluent-round-teal-Light/cinnamon/cinnamon.css"
     CRISP_CSS="/usr/share/kaola/kaola-cinnamon-crisp.css"
     if [ -f "$THEME_CSS" ] && [ -f "$CRISP_CSS" ]; then
         sed -i '/\/\* KaolaOS Custom Taskbar Color/,/^EOF$/d' "$THEME_CSS" 2>/dev/null || true
         sed -i '/\/\* === KAOLAOS-CRISP-60-30-10-START === \*\//,/\/\* === KAOLAOS-CRISP-60-30-10-END === \*\//d' "$THEME_CSS" 2>/dev/null || true
         cat "$CRISP_CSS" >> "$THEME_CSS"
+    fi
+
+    # Áp dụng CSS GTK3 tối giản (khử mảng xanh gắt trên cửa sổ, thanh bên, dòng chọn)
+    GTK3_CRISP="/usr/share/kaola/kaola-gtk3-crisp.css"
+    if [ -f "$GTK3_CRISP" ]; then
+        for TARGET_GTK in "/usr/share/themes/Fluent-round-teal-Light/gtk-3.0/gtk.css" "/etc/gtk-3.0/gtk.css"; do
+            mkdir -p "$(dirname "$TARGET_GTK")" || true
+            touch "$TARGET_GTK" || true
+            sed -i '/\/\* === KAOLAOS-GTK3-CLOUD-START === \*\//,/\/\* === KAOLAOS-GTK3-CLOUD-END === \*\//d' "$TARGET_GTK" 2>/dev/null || true
+            cat "$GTK3_CRISP" >> "$TARGET_GTK" || true
+        done
     fi
 
     if command -v fc-cache >/dev/null 2>&1; then
