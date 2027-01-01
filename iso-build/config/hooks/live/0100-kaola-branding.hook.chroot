@@ -12,12 +12,12 @@ update-locale LANG=vi_VN || echo "LANG=vi_VN" > /etc/default/locale
 echo "Asia/Ho_Chi_Minh" > /etc/timezone
 ln -sf /usr/share/zoneinfo/Asia/Ho_Chi_Minh /etc/localtime
 
-echo "[KaolaOS Hook] Applying KaolaOS 0.9 Alpha OS Branding..."
+echo "[KaolaOS Hook] Applying KaolaOS 1.0 Beta OS Branding..."
 cat << 'EOF' > /etc/os-release
-PRETTY_NAME="KaolaOS 0.9 Alpha"
+PRETTY_NAME="KaolaOS 1.0 Beta"
 NAME="KaolaOS"
-VERSION_ID="0.9"
-VERSION="0.9 (Alpha)"
+VERSION_ID="1.0"
+VERSION="1.0 (Beta)"
 VERSION_CODENAME=bookworm
 ID=kaolaos
 ID_LIKE=debian
@@ -26,7 +26,7 @@ SUPPORT_URL="https://os.kaola.vn"
 BUG_REPORT_URL="https://github.com/kaolaofficial/kaolaOS/issues"
 EOF
 cp /etc/os-release /usr/lib/os-release || true
-echo "KaolaOS 0.9 Alpha \n \l" > /etc/issue
+echo "KaolaOS 1.0 Beta \n \l" > /etc/issue
 
 echo "[KaolaOS Hook] Installing Authentic Windows 11 Theme (Fluent-teal) & Win11 Icon Theme..."
 export DEBIAN_FRONTEND=noninteractive

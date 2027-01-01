@@ -6,7 +6,7 @@ set -euo pipefail
 # ==============================================================================
 
 DISTRO_NAME="kaolaos"
-DISTRO_VERSION="${KAOLA_VERSION:-0.9-alpha}"
+DISTRO_VERSION="${KAOLA_VERSION:-1.0-beta}"
 DEBIAN_SUITE="${DEBIAN_SUITE:-bookworm}"
 ARCH="amd64"
 MIRROR_URL="${KAOLA_MIRROR:-http://deb.debian.org/debian}"

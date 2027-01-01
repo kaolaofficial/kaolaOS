@@ -9,15 +9,15 @@ windowPlacement: center
 strings:
     productName:         KaolaOS
     shortProductName:    KaolaOS
-    version:             0.8 Alpha
-    shortVersion:        0.8
-    versionedName:       KaolaOS 0.8 Alpha
-    shortVersionedName:  KaolaOS 0.8
+    version:             1.0 Beta
+    shortVersion:        1.0
+    versionedName:       KaolaOS 1.0 Beta
+    shortVersionedName:  KaolaOS 1.0
     bootloaderEntryName: KaolaOS
-    productUrl:          https://kaolaos.vn
-    supportUrl:          https://kaolaos.vn/support
-    knownIssuesUrl:      https://github.com/kaolaos/kaolaOS/issues
-    releaseNotesUrl:     https://kaolaos.vn
+    productUrl:          https://os.kaola.vn
+    supportUrl:          https://os.kaola.vn
+    knownIssuesUrl:      https://github.com/kaolaofficial/kaolaOS/issues
+    releaseNotesUrl:     https://os.kaola.vn
 
 images:
     productLogo:         "/usr/share/kaola/kaola-logo.svg"
