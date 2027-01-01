@@ -169,6 +169,25 @@ export default function App() {
     }
   };
 
+  const handleFastKaolaUpdate = async () => {
+    setInstallingUpdate(true);
+    setUpdateLog('Đang cập nhật nhanh riêng các gói Kaola & An Browser (~10 giây)...');
+    try {
+      const res = await fetch('/api/update/upgrade-kaola', { method: 'POST' });
+      const data = await res.json();
+      setUpdateLog(data.log || '');
+      if (data.ok) {
+        notify('Đã cập nhật nhanh các gói Kaola thành công!');
+      } else {
+        notify('Cập nhật nhanh gặp lỗi — vui lòng xem nhật ký bên dưới.');
+      }
+    } catch {
+      notify('Chức năng này chỉ chạy trực tiếp trên KaolaOS.');
+    } finally {
+      setInstallingUpdate(false);
+    }
+  };
+
   const handleSaveUpdateConfig = async (nextAuto = autoUpdate, nextRepo = repoUrl) => {
     try {
       const res = await fetch('/api/update/config', {
@@ -867,13 +886,21 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                  <div className="row-right" style={{ display: 'flex', gap: 8 }}>
+                  <div className="row-right" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <button
                       className="btn-kaola"
                       disabled={checkingUpdate || installingUpdate}
                       onClick={handleCheckUpdates}
                     >
                       {checkingUpdate ? 'Đang kiểm tra...' : 'Kiểm tra cập nhật'}
+                    </button>
+                    <button
+                      className="btn-kaola"
+                      style={{ backgroundColor: '#111827' }}
+                      disabled={checkingUpdate || installingUpdate}
+                      onClick={handleFastKaolaUpdate}
+                    >
+                      {installingUpdate ? 'Đang cập nhật...' : 'Cập nhật nhanh Kaola (~10s)'}
                     </button>
                     {upgradablePkgs.length > 0 && (
                       <button
@@ -882,7 +909,7 @@ export default function App() {
                         disabled={checkingUpdate || installingUpdate}
                         onClick={handleInstallUpdates}
                       >
-                        {installingUpdate ? 'Đang cài đặt...' : 'Cập nhật ngay'}
+                        {installingUpdate ? 'Đang cài đặt...' : 'Cập nhật toàn bộ OS'}
                       </button>
                     )}
                   </div>
@@ -979,6 +1006,38 @@ export default function App() {
                       Lưu nguồn kho
                     </button>
                   </div>
+                </div>
+
+                <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <div className="row-title">Mẹo: Lệnh cập nhật nhanh qua Terminal (~10 giây)</div>
+                      <div className="row-desc">Dành cho quản trị IT muốn chỉ nâng cấp riêng các gói Kaola &amp; An Browser đang cài sẵn</div>
+                    </div>
+                    <button
+                      className="btn-kaola"
+                      style={{ backgroundColor: '#111827', padding: '6px 12px', fontSize: 12 }}
+                      onClick={() => {
+                        navigator.clipboard?.writeText("sudo apt update && sudo apt install --only-upgrade -y 'kaola-*' an-browser");
+                        notify('Đã copy lệnh cập nhật nhanh vào bộ nhớ tạm!');
+                      }}
+                    >
+                      Copy lệnh
+                    </button>
+                  </div>
+                  <pre
+                    style={{
+                      margin: 0,
+                      padding: '10px 12px',
+                      borderRadius: 8,
+                      background: '#0f172a',
+                      color: '#e2e8f0',
+                      fontSize: 12,
+                      overflowX: 'auto',
+                    }}
+                  >
+                    sudo apt update &amp;&amp; sudo apt install --only-upgrade -y &apos;kaola-*&apos; an-browser
+                  </pre>
                 </div>
 
                 {updateLog && (

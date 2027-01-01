@@ -208,6 +208,21 @@ class KaolaSettingsHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(200, {"ok": ok, "log": out})
             return
 
+        if self.path == "/api/update/upgrade-kaola":
+            ok, out = run_privileged(
+                [
+                    "bash",
+                    "-c",
+                    "DEBIAN_FRONTEND=noninteractive apt-get update -qq && "
+                    "DEBIAN_FRONTEND=noninteractive apt-get install --only-upgrade -y "
+                    "-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "
+                    "'kaola-*' an-browser",
+                ],
+                timeout=180,
+            )
+            self._send_json(200, {"ok": ok, "log": out})
+            return
+
         if self.path == "/api/update/config":
             payload = self._read_json()
             repo_url = (payload.get("repoUrl") or "").strip().rstrip("/")

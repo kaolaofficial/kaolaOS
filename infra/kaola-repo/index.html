@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KaolaOS Official Repository — repo.kaola.vn</title>
   <style>
-    :root { --kaola: #20498B; --bg: #f4f6fa; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
+    :root { --kaola: #20498B; --bg: #f4f6fa; --card: #ffffff; --text: #111827; --muted: #64748b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -13,29 +13,38 @@
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .card {
-      background: var(--card); max-width: 680px; width: 100%; border-radius: 16px;
-      padding: 36px; box-shadow: 0 12px 36px rgba(32, 73, 139, 0.10); border: 1px solid #e2e8f0;
+      background: var(--card); max-width: 720px; width: 100%; border-radius: 16px;
+      padding: 34px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;
     }
-    .header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .badge-icon {
-      width: 48px; height: 48px; border-radius: 12px; background: var(--kaola); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px;
+      width: 46px; height: 46px; border-radius: 12px; background: var(--kaola); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 21px;
     }
-    h1 { font-size: 22px; font-weight: 700; color: var(--kaola); }
-    .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+    h1 { font-size: 21px; font-weight: 700; color: var(--text); }
+    .sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
     .pill {
       font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      background: #e0ecff; color: var(--kaola);
+      background: #f1f5f9; color: #334155;
     }
     .pill.ok { background: #dcfce7; color: #15803d; }
+    .block-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; color: var(--text); margin-top: 16px;
+    }
+    .copy-btn {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text);
+      padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { background: #f8fafc; border-color: var(--kaola); color: var(--kaola); }
     pre {
-      background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px;
-      font-size: 12.5px; line-height: 1.6; overflow-x: auto; margin: 12px 0 20px;
+      background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
+      font-size: 12.5px; line-height: 1.6; overflow-x: auto; margin: 8px 0 10px;
     }
     .footer {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: var(--muted);
+      gap: 10px; padding-top: 16px; margin-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: var(--muted);
     }
     a { color: var(--kaola); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
@@ -58,12 +67,17 @@
       <span class="pill">Zero Telemetry</span>
     </div>
 
-    <p style="font-size: 14px; line-height: 1.6;">
-      Máy chủ này phục vụ cập nhật tự động cho hệ điều hành <strong>KaolaOS</strong> và hệ sinh thái ứng dụng Kaola.
-      Để kết nối máy KaolaOS / Debian 12 vào kho chính thức, chạy lệnh sau:
-    </p>
+    <div class="block-head">
+      <span>1. Cập nhật nhanh riêng gói Kaola &amp; An Browser (~10 giây)</span>
+      <button class="copy-btn" onclick="copyCmd('cmd-fast', this)">Copy lệnh</button>
+    </div>
+    <pre id="cmd-fast">sudo apt update &amp;&amp; sudo apt install --only-upgrade -y 'kaola-*' an-browser</pre>
 
-    <pre>curl -fsSL https://repo.kaola.vn/kaolaos-archive-keyring.gpg | sudo tee /usr/share/keyrings/kaolaos-archive-keyring.gpg &gt;/dev/null
+    <div class="block-head">
+      <span>2. Kết nối lần đầu (dành cho máy KaolaOS 0.8 cũ hoặc Debian 12)</span>
+      <button class="copy-btn" onclick="copyCmd('cmd-init', this)">Copy lệnh</button>
+    </div>
+    <pre id="cmd-init">curl -fsSL https://repo.kaola.vn/kaolaos-archive-keyring.gpg | sudo tee /usr/share/keyrings/kaolaos-archive-keyring.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/kaolaos-archive-keyring.gpg] https://repo.kaola.vn/apt bookworm main" | sudo tee /etc/apt/sources.list.d/kaolaos.list
 sudo apt update &amp;&amp; sudo apt upgrade -y</pre>
 
@@ -72,5 +86,13 @@ sudo apt update &amp;&amp; sudo apt upgrade -y</pre>
       <span><a href="https://os.kaola.vn">os.kaola.vn</a> · <a href="https://github.com/kaolaofficial/kaolaOS">GitHub</a></span>
     </div>
   </main>
+  <script>
+    function copyCmd(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      const old = btn.innerText;
+      btn.innerText = 'Đã copy!';
+      setTimeout(() => (btn.innerText = old), 1500);
+    }
+  </script>
 </body>
 </html>
