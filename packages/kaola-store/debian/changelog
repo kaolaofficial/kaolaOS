@@ -1,3 +1,15 @@
+kaola-store (0.9.9-1) bookworm; urgency=medium
+
+  * Split bundled Kaola Mini Games into 6 standalone installable game entries (Cờ Caro AI, Cờ Tướng, 2048 Cổ Điển, Xếp Gạch Cổ Điển, Rắn Săn Mồi, Lật Hình Trí Nhớ) — 63 apps total (41 apps + 22 games).
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 15:13:00 +0700
+
+kaola-store (0.9.8-1) bookworm; urgency=medium
+
+  * Move dedicated "Giải trí -> Trò chơi" section cleanly below "Đa phương tiện" with a subtle divider (eliminating cramped 2-line top switcher).
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 15:08:00 +0700
+
 kaola-store (0.9.7-1) bookworm; urgency=medium
 
   * Separate Store into two clean top-level tabs: "Ứng dụng" (41 work/utility apps) and "Trò chơi" (17 copyright-clean games).

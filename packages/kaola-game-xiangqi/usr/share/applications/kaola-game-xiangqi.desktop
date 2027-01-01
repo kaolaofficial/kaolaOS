@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cờ Tướng
+Comment=Bàn Cờ Tướng truyền thống Việt Nam nhẹ mượt, hỗ trợ chơi 100% offline ngay trên máy.
+Exec=/usr/bin/kaola-game-xiangqi
+Icon=applications-games
+Terminal=false
+Categories=Game;BoardGame;
+StartupNotify=true

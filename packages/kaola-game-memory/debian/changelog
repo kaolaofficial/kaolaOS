@@ -1,0 +1,5 @@
+kaola-game-memory (1.0.0-1) bookworm; urgency=medium
+
+  * Standalone KaolaOS package for Lật Hình Trí Nhớ (100% offline, MIT licensed).
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 15:12:00 +0700

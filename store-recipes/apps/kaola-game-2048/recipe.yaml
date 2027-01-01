@@ -1,0 +1,11 @@
+id: vn.kaola.game.2048
+name: 2048 Cổ Điển
+summary_vi: "Trò chơi ghép số 2048 kinh điển giúp giải trí thư giãn, dung lượng siêu nhẹ chạy offline."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-2048/kaola-game-2048_1.0.0-1_all.deb"

@@ -65,6 +65,13 @@ export const INPUT_METHODS: ChoiceOption[] = [
 
 export const BROWSERS: ChoiceOption[] = [
   {
+    id: 'an-browser',
+    name: 'An Browser',
+    subtitle: 'Trình duyệt mặc định của KaolaOS — nhanh, riêng tư, tích hợp sẵn hệ sinh thái Kaola',
+    badge: 'Đã cài sẵn · Mặc định',
+    installCmd: 'apt-get install -y an-browser',
+  },
+  {
     id: 'firefox-esr',
     name: 'Firefox ESR',
     subtitle: 'Tích hợp sẵn Root CA Quốc gia & USB Token PKCS#11',
@@ -94,10 +101,10 @@ export const BROWSERS: ChoiceOption[] = [
 export const OFFICE_SUITES: ChoiceOption[] = [
   {
     id: 'kaola-office',
-    name: 'Kaola Office',
-    subtitle: 'Bộ văn phòng tối ưu cho tiếng Việt, đồng bộ Kaola Drive',
+    name: 'Kaola Office 3.0',
+    subtitle: 'Bộ văn phòng thuần Rust siêu nhẹ, tối ưu tiếng Việt & đồng bộ Kaola Drive',
     badge: 'Kaola Official',
-    installCmd: 'flatpak install -y kaola vn.kaola.office',
+    installCmd: 'apt-get install -y kaola-office',
   },
   {
     id: 'onlyoffice',

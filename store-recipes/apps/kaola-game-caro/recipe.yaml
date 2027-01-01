@@ -1,0 +1,11 @@
+id: vn.kaola.game.caro
+name: Cờ Caro AI
+summary_vi: "Trò chơi Cờ Caro 15x15 đấu trí với máy AI thông minh, chạy 100% offline không quảng cáo."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-caro/kaola-game-caro_1.0.0-1_all.deb"

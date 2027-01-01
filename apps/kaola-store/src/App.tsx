@@ -259,92 +259,48 @@ export default function App() {
           </div>
         </div>
 
-        {/* Chuyển đổi 2 khu vực chính: Ứng dụng & Trò chơi */}
-        <div className="section-switcher" role="tablist" aria-label="Khu vực kho">
-          <button
-            role="tab"
-            aria-selected={activeSection === 'apps'}
-            className={`section-tab ${activeSection === 'apps' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveSection('apps');
-              setSelectedCategory('all');
-            }}
-          >
-            <Layers size={15} />
-            <span>Ứng dụng</span>
-            <span className="section-tab-count">{sectionCounts.apps}</span>
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeSection === 'games'}
-            className={`section-tab ${activeSection === 'games' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveSection('games');
-              setSelectedCategory('games');
-            }}
-          >
-            <Gamepad2 size={15} />
-            <span>Trò chơi</span>
-            <span className="section-tab-count">{sectionCounts.games}</span>
-          </button>
-        </div>
+        <div>
+          <div className="nav-section-label">Danh mục ứng dụng</div>
+          <nav className="nav-list">
+            {(
+              ['all', 'ai', 'office', 'business', 'gov-finance', 'communication', 'utilities', 'developer', 'media'] as const
+            ).map((cat) => (
+              <button
+                key={cat}
+                className={`nav-btn ${activeSection === 'apps' && selectedCategory === cat ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveSection('apps');
+                  setSelectedCategory(cat);
+                }}
+              >
+                <span className="nav-btn-left">
+                  {CATEGORY_META[cat].icon}
+                  {CATEGORY_META[cat].label}
+                </span>
+                <span className="nav-count">{countsByCategory[cat] || 0}</span>
+              </button>
+            ))}
+          </nav>
 
-        {activeSection === 'apps' ? (
-          <div>
-            <div className="nav-section-label">Danh mục ứng dụng</div>
-            <nav className="nav-list">
-              {(
-                ['all', 'ai', 'office', 'business', 'gov-finance', 'communication', 'utilities', 'developer', 'media'] as const
-              ).map((cat) => (
-                <button
-                  key={cat}
-                  className={`nav-btn ${selectedCategory === cat ? 'active' : ''}`}
-                  onClick={() => setSelectedCategory(cat)}
-                >
-                  <span className="nav-btn-left">
-                    {CATEGORY_META[cat].icon}
-                    {CATEGORY_META[cat].label}
-                  </span>
-                  <span className="nav-count">{countsByCategory[cat] || 0}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-        ) : (
-          <div>
-            <div className="nav-section-label">Khu Giải trí</div>
-            <nav className="nav-list">
-              <button
-                className={`nav-btn ${selectedTier === 'all' ? 'active' : ''}`}
-                onClick={() => setSelectedTier('all')}
-              >
-                <span className="nav-btn-left">
-                  <Gamepad2 size={16} />
-                  Tất cả trò chơi
-                </span>
-                <span className="nav-count">{sectionCounts.games}</span>
-              </button>
-              <button
-                className={`nav-btn ${selectedTier === 'official' ? 'active' : ''}`}
-                onClick={() => setSelectedTier('official')}
-              >
-                <span className="nav-btn-left">
-                  <ShieldCheck size={16} />
-                  Kaola Mini Games
-                </span>
-              </button>
-              <button
-                className={`nav-btn ${selectedTier === 'verified' ? 'active' : ''}`}
-                onClick={() => setSelectedTier('verified')}
-              >
-                <span className="nav-btn-left">
-                  <BadgeCheck size={16} />
-                  Mã nguồn mở (B2G)
-                </span>
-              </button>
-            </nav>
-          </div>
-        )}
+          <div className="nav-divider" />
+
+          <div className="nav-section-label">Giải trí</div>
+          <nav className="nav-list">
+            <button
+              className={`nav-btn ${activeSection === 'games' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveSection('games');
+                setSelectedCategory('games');
+              }}
+            >
+              <span className="nav-btn-left">
+                <Gamepad2 size={16} />
+                Trò chơi
+              </span>
+              <span className="nav-count">{sectionCounts.games}</span>
+            </button>
+          </nav>
+        </div>
 
         {/* MDM B2G Policy Simulator */}
         <div className="mdm-card">

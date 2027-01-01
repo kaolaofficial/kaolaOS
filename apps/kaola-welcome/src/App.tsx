@@ -63,7 +63,7 @@ export default function App() {
     theme: 'light',
     wallpaper: 'auto-24h',
     inputMethod: 'fcitx5-bamboo',
-    browsers: ['firefox-esr'],
+    browsers: ['an-browser'],
     office: 'kaola-office',
     vnUtilities: ['zalo-pwa', 'kaola-printers-vn'],
     kaolaIdMode: 'offline',

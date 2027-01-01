@@ -1,0 +1,11 @@
+id: vn.kaola.game.snake
+name: Rắn Săn Mồi
+summary_vi: "Trò chơi Rắn săn mồi kinh điển, lưu điểm cao cục bộ, không quảng cáo và chạy offline."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-snake/kaola-game-snake_1.0.0-1_all.deb"

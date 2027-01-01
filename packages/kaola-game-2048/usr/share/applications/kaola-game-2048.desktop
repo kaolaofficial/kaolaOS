@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=2048 Cổ Điển
+Comment=Trò chơi ghép số 2048 kinh điển giúp giải trí thư giãn, dung lượng siêu nhẹ chạy offline.
+Exec=/usr/bin/kaola-game-2048
+Icon=applications-games
+Terminal=false
+Categories=Game;LogicGame;
+StartupNotify=true

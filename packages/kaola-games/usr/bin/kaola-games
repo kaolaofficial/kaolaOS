@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Kaola Mini Games — Native Desktop Launcher (GTK3 + WebKit2GTK)
+Kaola Games — Native Desktop Launcher (GTK3 + WebKit2GTK)
+Hỗ trợ chạy độc lập từng trò chơi qua cờ --game=<caro|xiangqi|2048|blocks|snake|memory>.
 """
+import argparse
 import functools
 import http.server
 import os
@@ -16,6 +18,15 @@ gi.require_version("WebKit2", "4.1")
 from gi.repository import Gtk, WebKit2  # noqa: E402
 
 DIST_DIR = Path("/usr/share/kaola-games/dist")
+
+GAME_TITLES = {
+    "caro": "Cờ Caro AI — KaolaOS",
+    "xiangqi": "Cờ Tướng — KaolaOS",
+    "2048": "2048 Cổ Điển — KaolaOS",
+    "blocks": "Xếp Gạch Cổ Điển — KaolaOS",
+    "snake": "Rắn Săn Mồi — KaolaOS",
+    "memory": "Lật Hình Trí Nhớ — KaolaOS",
+}
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -32,9 +43,16 @@ def start_server() -> int:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Kaola Games Launcher")
+    parser.add_argument("--game", choices=list(GAME_TITLES.keys()), default=None)
+    args, _ = parser.parse_known_args()
+
     port = start_server()
-    win = Gtk.Window(title="Kaola Mini Games — Giải trí Offline")
-    win.set_default_size(920, 720)
+    title = GAME_TITLES.get(args.game, "Kaola Mini Games — Giải trí Offline")
+    url = f"http://127.0.0.1:{port}/?game={args.game}" if args.game else f"http://127.0.0.1:{port}/"
+
+    win = Gtk.Window(title=title)
+    win.set_default_size(900, 720)
     win.set_position(Gtk.WindowPosition.CENTER)
     win.connect("destroy", Gtk.main_quit)
 
@@ -43,7 +61,7 @@ def main():
         win.set_icon_from_file(icon_path)
 
     webview = WebKit2.WebView()
-    webview.load_uri(f"http://127.0.0.1:{port}/")
+    webview.load_uri(url)
     win.add(webview)
     win.show_all()
     Gtk.main()

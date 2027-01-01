@@ -54,15 +54,16 @@ def apply_oobe_config(cfg: dict) -> dict:
 
     # 3. Tạo shortcut Zalo PWA nếu người dùng chọn
     if "zalo-pwa" in vn_utils:
+        browser_bin = "an-browser" if Path("/usr/bin/an-browser").exists() else "firefox-esr"
         apps_dir = Path.home() / ".local/share/applications"
         apps_dir.mkdir(parents=True, exist_ok=True)
         zalo_desktop = apps_dir / "vn.kaola.community.zalo-web.desktop"
         zalo_desktop.write_text(
-            """[Desktop Entry]
+            f"""[Desktop Entry]
 Type=Application
 Name=Zalo
 Comment=Ứng dụng nhắn tin Zalo (PWA)
-Exec=firefox-esr --new-window "https://chat.zalo.me"
+Exec={browser_bin} --new-window "https://chat.zalo.me"
 Icon=/usr/share/kaola/kaola-logo.svg
 Terminal=false
 Categories=Network;InstantMessaging;

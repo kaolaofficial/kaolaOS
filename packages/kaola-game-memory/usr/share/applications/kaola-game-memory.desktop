@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lật Hình Trí Nhớ
+Comment=Trò chơi lật thẻ rèn luyện trí nhớ nhẹ nhàng, phù hợp giải trí nhanh 100% offline.
+Exec=/usr/bin/kaola-game-memory
+Icon=applications-games
+Terminal=false
+Categories=Game;LogicGame;
+StartupNotify=true

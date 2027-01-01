@@ -1,0 +1,12 @@
+Source: kaola-game-memory
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-memory
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: Lật Hình Trí Nhớ — KaolaOS Offline Game
+ Trò chơi lật thẻ rèn luyện trí nhớ nhẹ nhàng, phù hợp giải trí nhanh 100% offline.

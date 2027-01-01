@@ -1,0 +1,12 @@
+Source: kaola-game-snake
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-snake
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: Rắn Săn Mồi — KaolaOS Offline Game
+ Trò chơi Rắn săn mồi kinh điển, lưu điểm cao cục bộ, không quảng cáo và chạy offline.

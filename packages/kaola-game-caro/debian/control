@@ -1,0 +1,12 @@
+Source: kaola-game-caro
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-caro
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: Cờ Caro AI — KaolaOS Offline Game
+ Trò chơi Cờ Caro 15x15 đấu trí với máy AI thông minh, chạy 100% offline không quảng cáo.

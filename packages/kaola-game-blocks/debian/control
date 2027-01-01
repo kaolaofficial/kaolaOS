@@ -1,0 +1,12 @@
+Source: kaola-game-blocks
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-blocks
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: Xếp Gạch Cổ Điển — KaolaOS Offline Game
+ Trò chơi xếp khối cổ điển mượt mà, điều khiển bằng phím mũi tên, 100% offline.

@@ -7,4 +7,5 @@ Exec=/usr/bin/kaola-games
 Icon=applications-games
 Terminal=false
 Categories=Game;BoardGame;LogicGame;
+NoDisplay=true
 StartupNotify=true

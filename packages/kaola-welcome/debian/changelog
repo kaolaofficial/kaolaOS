@@ -1,3 +1,9 @@
+kaola-welcome (0.9.1-1) bookworm; urgency=medium
+
+  * Add An Browser as the default #1 browser option in Kaola Welcome (OOBE) and update Kaola Office 3.0 command to native APT package.
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 14:56:00 +0700
+
 kaola-welcome (0.9.0-1) bookworm; urgency=medium
 
   * Switch Welcome icon to kaola-welcome.svg and neutralize desktop layout labels for trademark compliance.

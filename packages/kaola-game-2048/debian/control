@@ -1,0 +1,12 @@
+Source: kaola-game-2048
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-2048
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: 2048 Cổ Điển — KaolaOS Offline Game
+ Trò chơi ghép số 2048 kinh điển giúp giải trí thư giãn, dung lượng siêu nhẹ chạy offline.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Xếp Gạch Cổ Điển
+Comment=Trò chơi xếp khối cổ điển mượt mà, điều khiển bằng phím mũi tên, 100% offline.
+Exec=/usr/bin/kaola-game-blocks
+Icon=applications-games
+Terminal=false
+Categories=Game;BlocksGame;
+StartupNotify=true

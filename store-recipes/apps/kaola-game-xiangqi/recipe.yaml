@@ -1,0 +1,11 @@
+id: vn.kaola.game.xiangqi
+name: Cờ Tướng
+summary_vi: "Bàn Cờ Tướng truyền thống Việt Nam nhẹ mượt, hỗ trợ chơi 100% offline ngay trên máy."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-xiangqi/kaola-game-xiangqi_1.0.0-1_all.deb"

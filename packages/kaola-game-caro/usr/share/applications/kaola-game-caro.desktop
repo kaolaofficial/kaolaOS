@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cờ Caro AI
+Comment=Trò chơi Cờ Caro 15x15 đấu trí với máy AI thông minh, chạy 100% offline không quảng cáo.
+Exec=/usr/bin/kaola-game-caro
+Icon=applications-games
+Terminal=false
+Categories=Game;BoardGame;
+StartupNotify=true

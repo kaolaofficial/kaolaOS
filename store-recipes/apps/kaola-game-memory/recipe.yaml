@@ -1,0 +1,11 @@
+id: vn.kaola.game.memory
+name: Lật Hình Trí Nhớ
+summary_vi: "Trò chơi lật thẻ rèn luyện trí nhớ nhẹ nhàng, phù hợp giải trí nhanh 100% offline."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-memory/kaola-game-memory_1.0.0-1_all.deb"

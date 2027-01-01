@@ -1,8 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T06:23:29.193Z",
-  "count": 58,
+  "generated_at": "2027-01-01T08:10:28.880Z",
+  "count": 63,
   "apps": [
+    {
+      "id": "vn.kaola.game.2048",
+      "name": "2048 Cổ Điển",
+      "summary_vi": "Trò chơi ghép số 2048 kinh điển giúp giải trí thư giãn, dung lượng siêu nhẹ chạy offline.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-2048/kaola-game-2048_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-2048"
+    },
     {
       "id": "vn.kaola.an-browser",
       "name": "An Browser",
@@ -32,6 +47,36 @@
         "url": "https://repo.kaolaos.vn/pool/main/k/kaola-printers-vn/kaola-printers-vn_0.1.0_all.deb"
       },
       "slug": "kaola-printers-vn"
+    },
+    {
+      "id": "vn.kaola.game.caro",
+      "name": "Cờ Caro AI",
+      "summary_vi": "Trò chơi Cờ Caro 15x15 đấu trí với máy AI thông minh, chạy 100% offline không quảng cáo.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-caro/kaola-game-caro_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-caro"
+    },
+    {
+      "id": "vn.kaola.game.xiangqi",
+      "name": "Cờ Tướng",
+      "summary_vi": "Bàn Cờ Tướng truyền thống Việt Nam nhẹ mượt, hỗ trợ chơi 100% offline ngay trên máy.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-xiangqi/kaola-game-xiangqi_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-xiangqi"
     },
     {
       "id": "vn.kaola.chat",
@@ -79,21 +124,6 @@
       "slug": "kaola-drive"
     },
     {
-      "id": "vn.kaola.games",
-      "name": "Kaola Mini Games",
-      "summary_vi": "Bộ 6 game trí tuệ thuần Việt siêu nhẹ chạy 100% offline: Cờ Caro AI, Cờ Tướng, 2048, Xếp gạch, Rắn săn mồi và Lật thẻ trí nhớ.",
-      "category": "games",
-      "format": "deb",
-      "trust_tier": "official",
-      "license": "MIT",
-      "maintainer": "Kaola Official <official@kaolaos.vn>",
-      "source": {
-        "type": "upstream_deb",
-        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-games/kaola-games_1.1.0-1_all.deb"
-      },
-      "slug": "kaola-games"
-    },
-    {
       "id": "vn.kaola.office",
       "name": "Kaola Office 3.0",
       "summary_vi": "Bộ soạn thảo văn bản (.docx), bảng tính (.xlsx), trình chiếu (.pptx) và PDF 100% độc lập viết bằng Rust + Tauri v2, siêu nhẹ, đồng bộ Kaola ID & Kaola Drive.",
@@ -139,6 +169,36 @@
       "slug": "kaola-xml-viewer"
     },
     {
+      "id": "vn.kaola.game.memory",
+      "name": "Lật Hình Trí Nhớ",
+      "summary_vi": "Trò chơi lật thẻ rèn luyện trí nhớ nhẹ nhàng, phù hợp giải trí nhanh 100% offline.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-memory/kaola-game-memory_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-memory"
+    },
+    {
+      "id": "vn.kaola.game.snake",
+      "name": "Rắn Săn Mồi",
+      "summary_vi": "Trò chơi Rắn săn mồi kinh điển, lưu điểm cao cục bộ, không quảng cáo và chạy offline.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-snake/kaola-game-snake_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-snake"
+    },
+    {
       "id": "vn.kaola.ai",
       "name": "Trợ Lý Kaola AI",
       "summary_vi": "Trợ lý trí tuệ nhân tạo đa năng viết bằng Rust + Tauri v2 siêu nhẹ, tích hợp khay hệ thống và đồng bộ tài khoản Kaola ID.",
@@ -152,6 +212,21 @@
         "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-ai/kaola-ai_3.1.0_amd64.deb"
       },
       "slug": "kaola-ai"
+    },
+    {
+      "id": "vn.kaola.game.blocks",
+      "name": "Xếp Gạch Cổ Điển",
+      "summary_vi": "Trò chơi xếp khối cổ điển mượt mà, điều khiển bằng phím mũi tên, 100% offline.",
+      "category": "games",
+      "format": "deb",
+      "trust_tier": "official",
+      "license": "MIT",
+      "maintainer": "Kaola Official <official@kaolaos.vn>",
+      "source": {
+        "type": "upstream_deb",
+        "url": "https://repo.kaola.vn/apt/pool/main/k/kaola-game-blocks/kaola-game-blocks_1.0.0-1_all.deb"
+      },
+      "slug": "kaola-game-blocks"
     },
     {
       "id": "com.play0ad.zeroad",

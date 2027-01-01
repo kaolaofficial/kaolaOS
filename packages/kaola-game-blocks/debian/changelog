@@ -1,0 +1,5 @@
+kaola-game-blocks (1.0.0-1) bookworm; urgency=medium
+
+  * Standalone KaolaOS package for Xếp Gạch Cổ Điển (100% offline, MIT licensed).
+
+ -- Kaola Official <official@kaolaos.vn>  Fri, 01 Jan 2027 15:12:00 +0700

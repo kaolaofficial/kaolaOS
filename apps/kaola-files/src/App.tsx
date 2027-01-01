@@ -112,7 +112,7 @@ function renderFileIcon(item: FsItem, size = 34) {
 
 export default function App() {
   const [tabs, setTabs] = useState<ExplorerTab[]>([
-    { id: 'tab-1', title: 'Trang chủ', location: 'quick-access', history: ['quick-access'], historyIdx: 0 },
+    { id: 'tab-1', title: 'Máy tính của tôi', location: 'home', history: ['home'], historyIdx: 0 },
     { id: 'tab-2', title: 'Tài liệu', location: 'documents', history: ['documents'], historyIdx: 0 },
   ]);
   const [activeTabId, setActiveTabId] = useState('tab-1');
@@ -177,7 +177,7 @@ export default function App() {
     );
   };
 
-  const openNewTab = (loc = 'quick-access') => {
+  const openNewTab = (loc = 'home') => {
     const id = `tab-${Date.now()}`;
     setTabs((prev) => [
       ...prev,

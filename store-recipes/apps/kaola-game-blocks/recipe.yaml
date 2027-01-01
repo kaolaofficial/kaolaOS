@@ -1,0 +1,11 @@
+id: vn.kaola.game.blocks
+name: Xếp Gạch Cổ Điển
+summary_vi: "Trò chơi xếp khối cổ điển mượt mà, điều khiển bằng phím mũi tên, 100% offline."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-game-blocks/kaola-game-blocks_1.0.0-1_all.deb"

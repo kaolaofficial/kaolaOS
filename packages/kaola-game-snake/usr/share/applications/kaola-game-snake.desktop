@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rắn Săn Mồi
+Comment=Trò chơi Rắn săn mồi kinh điển, lưu điểm cao cục bộ, không quảng cáo và chạy offline.
+Exec=/usr/bin/kaola-game-snake
+Icon=applications-games
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupNotify=true

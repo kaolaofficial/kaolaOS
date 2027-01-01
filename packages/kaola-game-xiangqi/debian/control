@@ -1,0 +1,12 @@
+Source: kaola-game-xiangqi
+Section: games
+Priority: optional
+Maintainer: Kaola Official <official@kaolaos.vn>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: kaola-game-xiangqi
+Architecture: all
+Depends: ${misc:Depends}, kaola-games (>= 1.2.0-1)
+Description: Cờ Tướng — KaolaOS Offline Game
+ Bàn Cờ Tướng truyền thống Việt Nam nhẹ mượt, hỗ trợ chơi 100% offline ngay trên máy.
