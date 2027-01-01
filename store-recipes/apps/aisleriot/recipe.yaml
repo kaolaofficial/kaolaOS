@@ -1,0 +1,11 @@
+id: org.gnome.Aisleriot
+name: Xếp bài Solitaire (AisleRiot)
+summary_vi: Bộ hơn 80 kiểu xếp bài Solitaire văn phòng kinh điển, mã nguồn mở, siêu nhẹ và chạy offline 100%.
+category: games
+format: deb
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/a/aisleriot"

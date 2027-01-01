@@ -1,0 +1,11 @@
+id: org.luanti.luanti
+name: Luanti — Xây dựng Khối vuông
+summary_vi: Thế giới mở xây dựng khối vuông 3D mã nguồn mở (trước là Minetest), siêu nhẹ cho máy cũ và rất phù hợp cho trẻ em sáng tạo.
+category: games
+format: flatpak
+trust_tier: verified
+license: LGPL-2.1
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.luanti.luanti"

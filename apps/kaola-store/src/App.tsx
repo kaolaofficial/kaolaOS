@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileSpreadsheet,
   Film,
+  Gamepad2,
   GitPullRequest,
   Globe,
   Landmark,
@@ -54,6 +55,7 @@ const CATEGORY_META: Record<
   utilities: { label: 'Tiện ích & Driver', icon: <Wrench size={16} /> },
   developer: { label: 'Lập trình viên', icon: <Code2 size={16} /> },
   media: { label: 'Đa phương tiện', icon: <Film size={16} /> },
+  games: { label: 'Giải trí & Game', icon: <Gamepad2 size={16} /> },
   education: { label: 'Giáo dục', icon: <Globe size={16} /> },
 };
 

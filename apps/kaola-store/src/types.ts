@@ -9,7 +9,8 @@ export type AppCategory =
   | 'developer'
   | 'education'
   | 'utilities'
-  | 'media';
+  | 'media'
+  | 'games';
 
 export interface AppSource {
   type: 'flathub' | 'pwa_url' | 'git_build' | 'upstream_deb';

@@ -1,0 +1,11 @@
+id: org.gnome.Mines
+name: Dò mìn cổ điển (GNOME Mines)
+summary_vi: Trò chơi dò mìn logic kinh điển cho giờ giải lao văn phòng, nhiều cấp độ dễ đến khó, mã nguồn mở GPL.
+category: games
+format: deb
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/g/gnome-mines"

@@ -1,3 +1,15 @@
+kaola-store (0.9.5-1) bookworm; urgency=medium
+
+  * Expand Games & Entertainment category to 17 copyright-clean titles (58 apps total) and upgrade Kaola Mini Games to 6 games.
+
+ -- Kaola Official <official@kaolaos.vn>  Thu, 31 Dec 2026 19:42:00 +0700
+
+kaola-store (0.9.4-1) bookworm; urgency=medium
+
+  * Add Games & Entertainment category with Kaola Mini Games + 10 open-source/official games (52 apps total).
+
+ -- Kaola Official <official@kaolaos.vn>  Thu, 31 Dec 2026 19:36:00 +0700
+
 kaola-store (0.9.3-1) bookworm; urgency=medium
 
   * Add An Browser 0.1.0-beta (Linux amd64) to Kaola Store (41 apps total) and pin default Kaola quartet on taskbar.

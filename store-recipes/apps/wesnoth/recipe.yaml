@@ -1,0 +1,11 @@
+id: org.wesnoth.Wesnoth
+name: Battle for Wesnoth
+summary_vi: "Game chiến thuật đánh theo lượt huyền thoại với hàng chục chiến dịch sử thi, hỗ trợ tiếng Việt và mã nguồn mở GPL."
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.wesnoth.Wesnoth"

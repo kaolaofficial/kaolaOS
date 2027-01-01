@@ -1,0 +1,11 @@
+id: com.play0ad.zeroad
+name: 0 A.D. — Đế chế Cổ đại
+summary_vi: Game chiến thuật thời gian thực (RTS) xây dựng đế chế & dàn trận đồ họa 3D tuyệt đẹp, mã nguồn mở miễn phí 100%.
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.play0ad.zeroad"

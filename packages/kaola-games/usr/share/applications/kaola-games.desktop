@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kaola Mini Games
+Name[vi]=Kaola Mini Games — Giải trí Offline
+Comment=Bộ 4 game trí tuệ thuần Việt siêu nhẹ: Cờ Caro AI, Cờ Tướng, 2048 và Xếp gạch cổ điển
+Exec=/usr/bin/kaola-games
+Icon=applications-games
+Terminal=false
+Categories=Game;BoardGame;LogicGame;
+StartupNotify=true

@@ -1,0 +1,11 @@
+id: org.gnome.Chess
+name: Cờ Vua 2D/3D (GNOME Chess)
+summary_vi: Cờ Vua quốc tế giao diện 2D và 3D sắc nét, hỗ trợ đấu với máy nhiều cấp độ hoặc 2 người chơi cùng máy.
+category: games
+format: deb
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/g/gnome-chess"

@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""
+Kaola Mini Games — Native Desktop Launcher (GTK3 + WebKit2GTK)
+"""
+import functools
+import http.server
+import os
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
+import socketserver
+import threading
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("WebKit2", "4.1")
+from gi.repository import Gtk, WebKit2  # noqa: E402
+
+DIST_DIR = Path("/usr/share/kaola-games/dist")
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def start_server() -> int:
+    handler = functools.partial(QuietHandler, directory=str(DIST_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return port
+
+
+def main():
+    port = start_server()
+    win = Gtk.Window(title="Kaola Mini Games — Giải trí Offline")
+    win.set_default_size(920, 720)
+    win.set_position(Gtk.WindowPosition.CENTER)
+    win.connect("destroy", Gtk.main_quit)
+
+    icon_path = "/usr/share/kaola/kaola-logo.svg"
+    if os.path.exists(icon_path):
+        win.set_icon_from_file(icon_path)
+
+    webview = WebKit2.WebView()
+    webview.load_uri(f"http://127.0.0.1:{port}/")
+    win.add(webview)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

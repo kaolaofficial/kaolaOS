@@ -1,0 +1,11 @@
+id: com.valvesoftware.Steam
+name: Steam
+summary_vi: Nền tảng phân phối game lớn nhất thế giới của Valve, hỗ trợ chơi hàng nghìn tựa game Windows trên Linux qua Proton.
+category: games
+format: flatpak
+trust_tier: verified
+license: Proprietary
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.valvesoftware.Steam"

@@ -1,0 +1,11 @@
+id: vn.kaola.games
+name: Kaola Mini Games
+summary_vi: "Bộ 6 game trí tuệ thuần Việt siêu nhẹ chạy 100% offline: Cờ Caro AI, Cờ Tướng, 2048, Xếp gạch, Rắn săn mồi và Lật thẻ trí nhớ."
+category: games
+format: deb
+trust_tier: official
+license: MIT
+maintainer: "Kaola Official <official@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://repo.kaola.vn/apt/pool/main/k/kaola-games/kaola-games_1.1.0-1_all.deb"

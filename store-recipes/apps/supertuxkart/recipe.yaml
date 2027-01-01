@@ -1,0 +1,11 @@
+id: net.supertuxkart.SuperTuxKart
+name: SuperTuxKart — Đua xe 3D
+summary_vi: Game đua xe 3D vui nhộn nhiều đường đua & vật phẩm, hỗ trợ chơi 2-4 người chia màn hình trên cùng một máy.
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "net.supertuxkart.SuperTuxKart"

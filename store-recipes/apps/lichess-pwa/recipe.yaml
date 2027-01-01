@@ -1,0 +1,11 @@
+id: org.lichess.pwa
+name: Lichess — Cờ Vua Trực tuyến
+summary_vi: "Nền tảng chơi Cờ Vua trực tuyến mã nguồn mở miễn phí 100%, không quảng cáo, đấu hạng và giải thế cờ cùng hàng triệu kỳ thủ."
+category: games
+format: pwa
+trust_tier: verified
+license: AGPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: pwa_url
+  url: "https://lichess.org"

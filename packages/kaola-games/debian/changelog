@@ -1,0 +1,11 @@
+kaola-games (1.1.0-1) bookworm; urgency=medium
+
+  * Add Snake and Memory Flip games to Kaola Mini Games (6 offline games total).
+
+ -- Kaola Official <official@kaolaos.vn>  Thu, 31 Dec 2026 19:41:00 +0700
+
+kaola-games (1.0.0-1) bookworm; urgency=medium
+
+  * Initial release of Kaola Mini Games (Caro AI, Xiangqi, 2048, and Classic Blocks).
+
+ -- Kaola Official <official@kaolaos.vn>  Thu, 31 Dec 2026 19:37:00 +0700

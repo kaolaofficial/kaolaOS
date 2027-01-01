@@ -1,0 +1,11 @@
+id: org.openttd.OpenTTD
+name: OpenTTD — Mô phỏng Vận tải
+summary_vi: Game mô phỏng kinh doanh & xây dựng mạng lưới đường sắt, hàng không, đường thủy kinh điển, mã nguồn mở GPL.
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.openttd.OpenTTD"

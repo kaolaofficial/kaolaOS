@@ -1,0 +1,11 @@
+id: org.supertuxproject.SuperTux
+name: SuperTux — Phiêu lưu 2D
+summary_vi: "Game đi cảnh 2D chạy nhảy cổ điển vui nhộn dành cho mọi lứa tuổi, nhiều màn chơi sáng tạo và mã nguồn mở GPL."
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "org.supertuxproject.SuperTux"

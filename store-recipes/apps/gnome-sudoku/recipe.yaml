@@ -1,0 +1,11 @@
+id: org.gnome.Sudoku
+name: Sudoku Trí tuệ
+summary_vi: Trò chơi điền số Sudoku rèn luyện tư duy logic với gợi ý thông minh, ghi chú nhanh và lưu tiến độ tự động.
+category: games
+format: deb
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/g/gnome-sudoku"

@@ -1,0 +1,11 @@
+id: org.gnome.Mahjongg
+name: Mạt chược xếp hình (Mahjongg)
+summary_vi: Trò chơi tìm cặp quân mạt chược thư giãn cổ điển với nhiều kiểu xếp bàn đa dạng, siêu nhẹ và chạy offline.
+category: games
+format: deb
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/g/gnome-mahjongg"

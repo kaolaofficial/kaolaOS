@@ -1,0 +1,11 @@
+id: org.frozenbubble.FrozenBubble
+name: Frozen Bubble — Bắn bóng màu
+summary_vi: "Trò chơi bắn bóng màu giải trí kinh điển của dân văn phòng, hỗ trợ 1 người hoặc 2 người đấu nhau trên cùng bàn phím."
+category: games
+format: deb
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/f/frozen-bubble"

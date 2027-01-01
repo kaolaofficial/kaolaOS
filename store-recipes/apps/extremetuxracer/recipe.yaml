@@ -1,0 +1,11 @@
+id: net.sourceforge.ExtremeTuxRacer
+name: Extreme Tux Racer
+summary_vi: "Game trượt tuyết 3D vượt địa hình ăn cá vui nhộn, đồ họa tươi sáng, siêu nhẹ cho cả laptop đời 2011."
+category: games
+format: deb
+trust_tier: verified
+license: GPL-2.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: upstream_deb
+  url: "https://deb.debian.org/debian/pool/main/e/extremetuxracer"

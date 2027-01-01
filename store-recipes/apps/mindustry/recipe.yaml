@@ -1,0 +1,11 @@
+id: com.github.Anuken.Mindustry
+name: Mindustry — Thủ thành & Nhà máy
+summary_vi: "Game thủ thành kết hợp xây dựng dây chuyền tự động hóa cực cuốn, chạy mượt trên máy cấu hình nhẹ, mã nguồn mở GPL."
+category: games
+format: flatpak
+trust_tier: verified
+license: GPL-3.0
+maintainer: "KaolaOS Community <store@kaolaos.vn>"
+source:
+  type: flathub
+  ref: "com.github.Anuken.Mindustry"
